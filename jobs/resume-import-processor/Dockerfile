@@ -1,61 +1,42 @@
-# ── Stage 1: Build ───────────────────────────────────────────────────────────
+# syntax=docker/dockerfile:1
+# Resume import processor worker (Cloud Run Job).
+# Build from the monorepo root:  docker build -f jobs/resume-import-processor/Dockerfile .
+
+# ── Stage 0: workspace manifests only ───────────────────────────────────────
+# Yarn needs every workspace's package.json (plus yarn.lock and the vendored
+# motion-plus tarball) to resolve the lockfile. Copying only those into /out
+# keeps the install layer below cached until a manifest actually changes.
+FROM node:22-alpine AS manifests
+WORKDIR /src
+COPY . .
+RUN mkdir /out \
+ && find . -name node_modules -prune -o -name package.json -print | tar -cf - -T - | tar -xf - -C /out \
+ && cp yarn.lock .yarnrc.yml /out/ \
+ && cp -R vendor /out/vendor
+
+# ── Stage 1: build ──────────────────────────────────────────────────────────
 FROM node:22-alpine AS builder
-
 WORKDIR /app
-
 RUN corepack enable && corepack prepare yarn@4.12.0 --activate
+COPY --from=manifests /out/ ./
+RUN yarn workspaces focus @tucaken/ai-shared @tucaken/resume-import-processor
+COPY tsconfig.workers.json ./
+COPY packages/ai-shared ./packages/ai-shared
+COPY jobs/resume-import-processor ./jobs/resume-import-processor
+# Project references build ai-shared first; fail the image if the entrypoint
+# was not emitted.
+RUN node_modules/.bin/tsc -b jobs/resume-import-processor && test -f jobs/resume-import-processor/dist/run-import.js
+RUN yarn workspaces focus @tucaken/ai-shared @tucaken/resume-import-processor --production
 
-COPY package.json yarn.lock .yarnrc.yml ./
-COPY tsconfig.base.json ./
-
-COPY applications/tsconfig.json ./applications/
-
-COPY applications/resume-import-processor/package.json ./applications/resume-import-processor/
-
-# Sibling workspace manifests for lockfile resolution
-COPY applications/shared/package.json              ./applications/shared/
-COPY applications/ontology-importer/package.json   ./applications/ontology-importer/
-COPY applications/synthetic-monitor/package.json   ./applications/synthetic-monitor/
-COPY applications/ingestion/package.json           ./applications/ingestion/
-COPY api/public-api/package.json                   ./api/public-api/
-COPY applications/article-pipeline/package.json    ./applications/article-pipeline/
-COPY applications/job-strategist/package.json      ./applications/job-strategist/
-COPY applications/chatbot-public/package.json      ./applications/chatbot-public/
-COPY applications/chatbot-authenticated/package.json ./applications/chatbot-authenticated/
-COPY applications/self-healing/package.json              ./applications/self-healing/
-COPY applications/platform-job-watcher/package.json     ./applications/platform-job-watcher/
-COPY packages/script-utils/package.json                 ./packages/script-utils/
-COPY infra/package.json                                 ./infra/
-COPY mcp-servers/tucaken-smoke/package.json     ./mcp-servers/tucaken-smoke/
-RUN yarn install --immutable
-
-COPY applications/resume-import-processor/tsconfig.json ./applications/resume-import-processor/
-COPY applications/resume-import-processor/src            ./applications/resume-import-processor/src/
-
-# shared source required by tsc -b project references
-COPY applications/shared/tsconfig.json ./applications/shared/
-COPY applications/shared/src           ./applications/shared/src/
-
-RUN node_modules/.bin/tsc -b applications/resume-import-processor
-
-RUN yarn workspaces focus @tucaken/resume-import-processor --production
-
-# ── Stage 2: Runtime ─────────────────────────────────────────────────────────
+# ── Stage 2: runtime ────────────────────────────────────────────────────────
 FROM node:22-alpine AS runtime
-
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup -u 1001
-
 WORKDIR /app
-
-COPY --from=builder --chown=appuser:appgroup /app/applications/resume-import-processor/dist     ./applications/resume-import-processor/dist
-COPY --from=builder --chown=appuser:appgroup /app/applications/resume-import-processor/package.json ./applications/resume-import-processor/
-COPY --from=builder --chown=appuser:appgroup /app/node_modules                                  ./node_modules
-# @tucaken/ai-shared is a workspace package — node_modules symlink resolves to this path
-COPY --from=builder --chown=appuser:appgroup /app/applications/shared/dist                      ./applications/shared/dist
-COPY --from=builder --chown=appuser:appgroup /app/applications/shared/package.json              ./applications/shared/package.json
-
+COPY --from=builder --chown=appuser:appgroup /app/node_modules ./node_modules
+COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/package.json ./packages/ai-shared/
+COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/dist ./packages/ai-shared/dist
+COPY --from=builder --chown=appuser:appgroup /app/jobs/resume-import-processor/package.json ./jobs/resume-import-processor/
+COPY --from=builder --chown=appuser:appgroup /app/jobs/resume-import-processor/dist ./jobs/resume-import-processor/dist
 USER appuser
-
-WORKDIR /app/applications/resume-import-processor
-
+WORKDIR /app/jobs/resume-import-processor
 CMD ["node", "dist/run-import.js"]

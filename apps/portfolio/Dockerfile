@@ -1,29 +1,25 @@
-# Dockerfile for Next.js Standalone Application
-# Multi-stage build using Amazon Linux 2023 for K8s parity
-#
-# The runner stage uses amazonlinux:2023 to match the
-# Kubernetes worker node OS, ensuring identical runtime
-# behavior between local Docker and production pods.
+# Dockerfile for the portfolio site (Next.js standalone, apps/portfolio)
+# Build from the monorepo root:  docker build -f apps/portfolio/Dockerfile .
+# Multi-stage build on node:22-slim (Cloud Run; the Amazon Linux 2023
+# base existed only for parity with the retired EKS nodes).
 
-# ── Stage 1: Dependencies (Node.js on Amazon Linux 2023) ──────────
-FROM amazonlinux:2023 AS base
-
-# Install Node.js 22 LTS and shadow-utils (groupadd/useradd) via dnf
-RUN dnf install -y nodejs22 nodejs22-npm shadow-utils && \
-  dnf clean all && \
-  npm install -g corepack && \
-  corepack enable
+# ── Stage 1: Base ──────────────────────────────────────────────────
+FROM node:22-slim AS base
+RUN corepack enable && corepack prepare yarn@4.12.0 --activate
 
 # ── Stage 2: Install dependencies ─────────────────────────────────
 FROM base AS deps
 WORKDIR /app
 
 COPY package.json yarn.lock .yarnrc.yml ./
+# Vendored motion-plus tarball (root file: dep) — Yarn resolves the whole
+# lockfile during focus install, so the tarball must exist even here.
+COPY vendor/ ./vendor/
+COPY apps/portfolio/package.json ./apps/portfolio/package.json
 
-# Copy all workspace package.json files so Yarn 4 can resolve the workspace graph
-COPY apps/site/package.json ./apps/site/package.json
-
-RUN yarn install --immutable
+# Monorepo: install only the portfolio workspace's dependencies.
+RUN yarn workspaces focus @tucaken/portfolio \
+ && mkdir -p apps/portfolio/node_modules
 
 # ── Stage 3: Build the Next.js application ────────────────────────
 FROM base AS builder
@@ -31,10 +27,12 @@ WORKDIR /app
 
 # Copy dependencies from deps stage
 COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+COPY --from=deps /app/apps/portfolio/node_modules ./apps/portfolio/node_modules
+COPY package.json yarn.lock .yarnrc.yml ./
+COPY apps/portfolio ./apps/portfolio
 
 # Select application to build (default to site)
-ARG APP_NAME=site
+ARG APP_NAME=portfolio
 ENV APP_NAME=$APP_NAME
 
 # Inject API URL at build time (Next.js inlines NEXT_PUBLIC_* during build)
@@ -57,18 +55,14 @@ ENV USE_FILE_FALLBACK=true
 
 # Build Next.js application. Next 16 removed the --no-lint flag (next build
 # no longer runs ESLint at all); lint/typecheck are validated in CI.
-RUN yarn workspace ${APP_NAME} build
+RUN yarn workspace @tucaken/portfolio build
 
-# ── Stage 4: Production runner (Amazon Linux 2023) ────────────────
-FROM amazonlinux:2023 AS runner
+# ── Stage 4: Production runner ─────────────────────────────────────
+FROM node:22-slim AS runner
 WORKDIR /app
 
-ARG APP_NAME=site
+ARG APP_NAME=portfolio
 ENV APP_NAME=$APP_NAME
-
-# Install Node.js runtime and shadow-utils (groupadd/useradd)
-RUN dnf install -y nodejs22 shadow-utils && \
-  dnf clean all
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
