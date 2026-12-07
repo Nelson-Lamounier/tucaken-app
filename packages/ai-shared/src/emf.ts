@@ -19,7 +19,7 @@
  *
  * @example
  * ```typescript
- * import { emitEmfMetric } from '@bedrock/shared';
+ * import { emitEmfMetric } from '@tucaken/ai-shared';
  *
  * emitEmfMetric(
  *     'BedrockChatbot',

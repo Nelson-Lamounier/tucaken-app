@@ -14,7 +14,7 @@ jest.mock('@aws-sdk/client-bedrock-runtime', () => ({
 
 import { coachAgent, CoachAgent, coachToolForStage } from '../coach-agent';
 import type { CoachAgentInput } from '../coach-agent';
-import type { StrategistPipelineContext, StrategistAnalysisResult } from '@bedrock/shared';
+import type { StrategistPipelineContext, StrategistAnalysisResult } from '@tucaken/ai-shared';
 
 class TestableCoach extends CoachAgent {
     public parse(text: string, ctx: StrategistPipelineContext) {

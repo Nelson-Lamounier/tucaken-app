@@ -12,7 +12,7 @@ import type {
     parseWriterResponse as ParseWriterResponseFn,
     buildWriterSystemPrompt as BuildWriterSystemPromptFn,
 } from './writer-agent.js';
-import type { EvidenceInventory, ResearchResult } from '@bedrock/shared';
+import type { EvidenceInventory, ResearchResult } from '@tucaken/ai-shared';
 
 process.env['WRITER_MODEL'] = 'eu.anthropic.claude-sonnet-4-6';
 

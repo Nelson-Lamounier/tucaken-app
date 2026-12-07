@@ -40,7 +40,7 @@
  * failure / sanity check violated.
  */
 import { Pool } from 'pg';
-import { SkillOntologyRepository } from '@bedrock/shared';
+import { SkillOntologyRepository } from '@tucaken/ai-shared';
 
 import { classifyConceptCoverage, type ConceptCoverageKind } from './concept-coverage-classify.js';
 

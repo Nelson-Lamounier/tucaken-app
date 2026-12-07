@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
 import { generateAliases } from './AliasGenerator.js';
-import type { RawImportEntry } from '@bedrock/shared';
+import type { RawImportEntry } from '@tucaken/ai-shared';
 
 const e = (o: Partial<RawImportEntry>): RawImportEntry =>
     ({ source_identifier: '', proposed_canonical_name: '', proposed_display_name: '', source_metadata: {}, ...o });

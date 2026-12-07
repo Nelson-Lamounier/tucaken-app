@@ -25,8 +25,8 @@
  *      keeping every borrow of a pooled connection starting clean.
  *
  * This module is a thin re-export of the canonical `withUserRls` in
- * `@bedrock/shared` (`applications/shared/src/rds/with-user-rls.ts`), kept
+ * `@tucaken/ai-shared` (`applications/shared/src/rds/with-user-rls.ts`), kept
  * here so the 9 existing call sites in this package do not need to change
  * their import path.
  */
-export { withUserRls } from '@bedrock/shared';
+export { withUserRls } from '@tucaken/ai-shared';

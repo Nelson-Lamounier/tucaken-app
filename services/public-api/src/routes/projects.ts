@@ -50,7 +50,7 @@
 
 import { Hono } from 'hono';
 
-import { projectCaseStudyKey, projectOwnerPublicListKey } from '@bedrock/shared';
+import { projectCaseStudyKey, projectOwnerPublicListKey } from '@tucaken/ai-shared';
 import { loadConfig } from '../lib/config.js';
 import type { Config } from '../lib/config.js';
 import { getPool } from '../lib/pg.js';

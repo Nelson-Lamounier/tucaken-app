@@ -1,7 +1,7 @@
 /** @format */
 import { honestyGrader } from './honesty-grader.js';
 import type { EvalInput } from '../graders.js';
-import type { InterviewCoachResult, SkillCandidateSet } from '@bedrock/shared';
+import type { InterviewCoachResult, SkillCandidateSet } from '@tucaken/ai-shared';
 
 const SETS: SkillCandidateSet[] = [
     { jdSkill: 'K8s', candidates: [{ projectId: 'p1', projectName: 'A', source: 'component', tier: 'demonstrated', id: 'c1', label: 'EKS' }] },

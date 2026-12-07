@@ -1,5 +1,5 @@
 /** @format */
-import type { SkillEvidenceEntry } from '@bedrock/shared';
+import type { SkillEvidenceEntry } from '@tucaken/ai-shared';
 import { parseKbPassages, attachPassageProvenance } from '../ledger-provenance.js';
 
 const SEP = '\n\n---\n\n';

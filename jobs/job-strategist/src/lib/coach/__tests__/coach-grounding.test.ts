@@ -1,6 +1,6 @@
 /** @format */
 import { buildCoachContextChunks, extractCoachClaims } from '../coach-grounding.js';
-import type { InterviewCoachResult } from '@bedrock/shared';
+import type { InterviewCoachResult } from '@tucaken/ai-shared';
 
 describe('buildCoachContextChunks', () => {
     it('keeps each non-empty source as its own chunk', () => {

@@ -1,6 +1,6 @@
 /** @format */
 import { extractProseSections } from '../coach-prose.js';
-import type { InterviewCoachResult } from '@bedrock/shared';
+import type { InterviewCoachResult } from '@tucaken/ai-shared';
 
 const coaching = {
     stage: 'phone_screen',

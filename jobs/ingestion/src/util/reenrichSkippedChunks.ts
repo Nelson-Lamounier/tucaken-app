@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
-import { type IChunkEnricher, tier1SkillsFromTech, withUserRls } from '@bedrock/shared';
+import { type IChunkEnricher, tier1SkillsFromTech, withUserRls } from '@tucaken/ai-shared';
 
 /** Filter + bounds for a re-enrich run. */
 export interface ReenrichOptions {

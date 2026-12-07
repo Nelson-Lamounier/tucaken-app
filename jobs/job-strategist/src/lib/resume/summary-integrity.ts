@@ -18,8 +18,8 @@
  *   3. deterministic sentence-level pruning of the offending sentences
  *      (sentence removal is grammatical; token surgery is not).
  */
-import type { AgentConfig } from '@bedrock/shared';
-import { runAgent, log } from '@bedrock/shared';
+import type { AgentConfig } from '@tucaken/ai-shared';
+import { runAgent, log } from '@tucaken/ai-shared';
 import { extractNumbers } from '../../ats/grounding/number-provenance.js';
 import { CLAIM_STRENGTH_RULE } from './claim-strength.js';
 

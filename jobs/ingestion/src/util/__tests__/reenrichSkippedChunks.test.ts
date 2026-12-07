@@ -1,7 +1,7 @@
 /** @format */
 import { reenrichSkippedChunks } from '../reenrichSkippedChunks.js';
 import type { Pool } from 'pg';
-import type { IChunkEnricher } from '@bedrock/shared';
+import type { IChunkEnricher } from '@tucaken/ai-shared';
 
 function makePool(skippedRows: Array<{ id: string; file_path: string; heading: string | null; content: string; file_tech_stack?: string[] | null }>) {
     const updates: Array<{ skills: string[]; id: string }> = [];

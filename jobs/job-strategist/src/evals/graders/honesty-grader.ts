@@ -1,8 +1,8 @@
 /** @format */
-import { validateSkillTransfer } from '@bedrock/shared';
+import { validateSkillTransfer } from '@tucaken/ai-shared';
 import { mkResult } from '../graders.js';
 import type { Grader } from '../graders.js';
-import type { SkillTransferEntry } from '@bedrock/shared';
+import type { SkillTransferEntry } from '@tucaken/ai-shared';
 
 /**
  * Honesty tripwire. Runs the production validateSkillTransfer over the emitted

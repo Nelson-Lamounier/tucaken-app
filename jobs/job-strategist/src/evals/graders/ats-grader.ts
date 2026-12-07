@@ -1,5 +1,5 @@
 /** @format */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 import { buildAtsCheck } from '../../ats/gate/checks.js';
 import { parsePdfBack } from '../../ats/gate/parse-back.js';

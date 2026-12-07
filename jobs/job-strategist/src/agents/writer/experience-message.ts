@@ -7,7 +7,7 @@
  * targets, the verified-match evidence, the grounded metrics, the code stack,
  * and -- on a re-write pass -- the previous draft plus the targets it missed.
  */
-import type { StrategistResearchResult } from '@bedrock/shared';
+import type { StrategistResearchResult } from '@tucaken/ai-shared';
 import type { ExperienceAtsTarget } from '../../ats/gate/experience-ats-targets.js';
 import type { IndexedCareerLine, RosterEntry } from './experience-provenance.js';
 

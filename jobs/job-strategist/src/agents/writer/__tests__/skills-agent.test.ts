@@ -1,10 +1,10 @@
 /** @format */
-jest.mock('@bedrock/shared', () => ({
-    ...jest.requireActual('@bedrock/shared'),
+jest.mock('@tucaken/ai-shared', () => ({
+    ...jest.requireActual('@tucaken/ai-shared'),
     runAgent: jest.fn(),
     log: () => undefined,
 }));
-import { runAgent } from '@bedrock/shared';
+import { runAgent } from '@tucaken/ai-shared';
 import { executeSkillsAgent } from '../skills-agent.js';
 import type { SkillsMessageInput } from '../skills-message.js';
 

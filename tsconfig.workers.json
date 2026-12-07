@@ -3,7 +3,9 @@
     "target": "ES2023",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "lib": ["ES2023"],
+    "lib": [
+      "ES2023"
+    ],
     "composite": true,
     "declaration": true,
     "declarationMap": true,
@@ -19,20 +21,30 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "paths": {
-      "@bedrock/shared": ["./shared/src/index.ts"]
+      "@tucaken/ai-shared": [
+        "./packages/ai-shared/src/index.ts"
+      ]
     }
   },
   "files": [],
   "references": [
-    { "path": "shared" },
-    { "path": "article-pipeline" },
-    { "path": "self-healing" },
-    { "path": "chatbot" },
-    { "path": "chatbot-public" },
-    { "path": "chatbot-authenticated" },
-    { "path": "job-strategist" },
-    { "path": "ingestion" },
-    { "path": "resume-import-processor" },
-    { "path": "ontology-importer" }
+    {
+      "path": "packages/ai-shared"
+    },
+    {
+      "path": "jobs/article-pipeline"
+    },
+    {
+      "path": "jobs/job-strategist"
+    },
+    {
+      "path": "jobs/ingestion"
+    },
+    {
+      "path": "jobs/resume-import-processor"
+    },
+    {
+      "path": "jobs/ontology-importer"
+    }
   ]
 }

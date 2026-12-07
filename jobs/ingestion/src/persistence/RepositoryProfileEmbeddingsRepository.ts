@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Pool } from 'pg';
-import { PiiScrubber, withUserRls } from '@bedrock/shared';
+import { PiiScrubber, withUserRls } from '@tucaken/ai-shared';
 
 const piiScrubber = new PiiScrubber();
 

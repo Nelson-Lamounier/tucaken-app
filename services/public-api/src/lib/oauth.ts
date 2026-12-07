@@ -17,7 +17,7 @@ import {
     RdsOAuthConnectionsRepository,
     type KmsEnvelope,
     type IOAuthConnectionsRepository,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { getPool } from './pg.js';
 import type { Config } from './config.js';
 

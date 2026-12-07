@@ -58,7 +58,7 @@ import {
     TechnologyEvidenceRepository,
     RdsDsaEvidenceRepository,
     RdsAiEvidenceRepository,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { GitHubAdapter } from './acquisition/GitHubAdapter.js';
 import { FileFilter } from './knowledge/FileFilter.js';
 import { ChunkerRegistry } from './knowledge/ChunkerRegistry.js';
@@ -99,7 +99,7 @@ import { applyPostSyncProjectAction } from './util/applyPostSyncProjectAction.js
 import { normalizeEnrichmentMode } from './util/enrichmentMode.js';
 import { friendlyIngestionError } from './friendly-error.js';
 import { buildRepoFacts } from './facts/build-repo-facts.js';
-import type { RepoFile } from '@bedrock/shared';
+import type { RepoFile } from '@tucaken/ai-shared';
 import { RepositoryProfileRepository } from './persistence/RepositoryProfileRepository.js';
 import { RepositoryProfileEmbeddingsRepository } from './persistence/RepositoryProfileEmbeddingsRepository.js';
 import type { ExtractedRepoData } from './narrative/ProfileExtractor.js';

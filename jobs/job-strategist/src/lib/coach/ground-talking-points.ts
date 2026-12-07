@@ -1,5 +1,5 @@
 /** @format */
-import type { PhoneScreenTalkingPoint } from '@bedrock/shared';
+import type { PhoneScreenTalkingPoint } from '@tucaken/ai-shared';
 
 /**
  * Fail-closed grounding for phone-screen talking points: every matchedSkills

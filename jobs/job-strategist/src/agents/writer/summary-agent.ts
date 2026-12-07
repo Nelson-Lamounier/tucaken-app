@@ -13,7 +13,7 @@ import {
     type AgentName,
     type AgentResult,
     type StrategistPipelineContext,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { STRATEGIST_SUMMARY_META, STRATEGIST_SUMMARY_SYSTEM_PROMPT } from '../../prompts/strategist-summary.js';
 import { SummaryBeatsSchema, SUMMARY_EMIT_INPUT_SCHEMA, assembleSummary, type SummaryBeats } from './summary-schema.js';
 import { buildSummaryMessage, type SummaryMessageInput } from './summary-message.js';

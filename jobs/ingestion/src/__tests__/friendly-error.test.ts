@@ -1,6 +1,6 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
-import { RepoNotFoundError, GitHubResponseShapeError } from '@bedrock/shared';
+import { RepoNotFoundError, GitHubResponseShapeError } from '@tucaken/ai-shared';
 import { friendlyIngestionError } from '../friendly-error.js';
 
 describe('friendlyIngestionError', () => {

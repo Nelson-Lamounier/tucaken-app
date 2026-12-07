@@ -9,7 +9,7 @@
  * Tucaken by bullet overlap).
  */
 import { describe, it, expect } from '@jest/globals';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import { relocateProjectExperience, restoreProjectHighlights } from '../relocate-project-experience.js';
 import type { ProjectResumeBulletSet } from '../../evidence/project-evidence-block.js';
 

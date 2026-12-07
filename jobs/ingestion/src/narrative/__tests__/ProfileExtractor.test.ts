@@ -24,7 +24,7 @@ const mockRunAgent = jest.fn(async (opts: any) => {
     return { data, tokenUsage: { inputTokens: 500, outputTokens: 200, thinkingTokens: 0 }, durationMs: 1, agentName: opts.config.agentName, modelId: opts.config.modelId, costUsd: 0 };
 });
 
-jest.mock('@bedrock/shared', () => ({
+jest.mock('@tucaken/ai-shared', () => ({
     recordBedrockCost: mockRecordBedrockCost,
     runAgent: (opts: unknown) => mockRunAgent(opts),
 }));

@@ -2,7 +2,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import type { Source, RawImportEntry } from './Source.js';
-import type { OntologyCategory } from '@bedrock/shared';
+import type { OntologyCategory } from '@tucaken/ai-shared';
 
 interface AzureServicesDoc { services?: string[] }
 

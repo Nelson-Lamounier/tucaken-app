@@ -9,7 +9,7 @@
  * the Writer/QA agents in a loop) lives in run-pipeline.ts and consumes these;
  * keeping the logic here makes it unit-testable without invoking Bedrock.
  */
-import type { QaValidationResult } from '@bedrock/shared';
+import type { QaValidationResult } from '@tucaken/ai-shared';
 
 /** Absolute ceiling on retries — the pipeline can never exceed this. */
 export const QA_RETRY_HARD_CAP = 2;

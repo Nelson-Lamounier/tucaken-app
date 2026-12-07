@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
 import { Categorizer } from './Categorizer.js';
-import type { RawImportEntry } from '@bedrock/shared';
+import type { RawImportEntry } from '@tucaken/ai-shared';
 
 function entry(name: string, extra: Partial<RawImportEntry> = {}): RawImportEntry {
     return { source_identifier: name, proposed_canonical_name: name, proposed_display_name: name, source_metadata: {}, ...extra };

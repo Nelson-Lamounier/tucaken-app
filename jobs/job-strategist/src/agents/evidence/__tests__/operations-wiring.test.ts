@@ -15,7 +15,7 @@
  * reimplementation of the ordering it is meant to prove.
  */
 import { describe, it, expect, jest } from '@jest/globals';
-import type { JdSignal } from '@bedrock/shared';
+import type { JdSignal } from '@tucaken/ai-shared';
 import { buildProjectAgentInputsFromMeta, jdStringsForThemes, type WiringLogger } from '../operations-wiring.js';
 import type { ProjectAgentMeta, RepoLookupRow, VerifiedMatch } from '../project-agent-inputs.js';
 import type { RetrievedPassage } from '../operations-evidence.js';

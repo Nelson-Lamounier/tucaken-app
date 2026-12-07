@@ -1,7 +1,7 @@
 /** @format */
 import { JUDGE_AXES, buildJudgePrompt, JUDGE_TOOL, formatReport } from './judge.js';
 import type { EvalInput } from '../graders.js';
-import type { InterviewCoachResult } from '@bedrock/shared';
+import type { InterviewCoachResult } from '@tucaken/ai-shared';
 
 const input = { analysisXml: '<a/>', candidateSets: [], stage: 'technical-1' } as unknown as EvalInput;
 const output = { stage: 'technical-1', coachingNotes: 'n' } as unknown as InterviewCoachResult;

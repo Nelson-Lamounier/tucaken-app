@@ -24,7 +24,7 @@ import {
     assignSkillsToChunks,
     bootstrapK8sObservability,
     type RawChunk,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { Pool } from 'pg';
 
 import { computeEnrichEvalMetrics } from './util/enrichEvalMetrics.js';

@@ -1,5 +1,5 @@
 /** @format */
-import type { StrategistAnalysisResult } from '@bedrock/shared';
+import type { StrategistAnalysisResult } from '@tucaken/ai-shared';
 
 /**
  * Shared observability for the three PR-B section agents that do NOT already

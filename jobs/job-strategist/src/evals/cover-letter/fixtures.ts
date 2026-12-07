@@ -7,7 +7,7 @@
  * mention at all. Each adversarial variant breaks exactly one grader's
  * invariant while leaving the other four untouched.
  */
-import type { CoverLetter } from '@bedrock/shared';
+import type { CoverLetter } from '@tucaken/ai-shared';
 import type { CoverLetterEvalInput } from './cover-letter-graders.js';
 
 const SIGNOFF = { name: 'Jane Doe', email: 'jane@example.com', linkedin: 'linkedin.com/in/janedoe', github: 'github.com/janedoe' };

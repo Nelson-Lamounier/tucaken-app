@@ -3,7 +3,7 @@ jest.mock('../role-classifier.js', () => ({ classifyRole: jest.fn() }));
 import type { Pool } from 'pg';
 import { classifyRole } from '../role-classifier.js';
 import { resolveRoleFamilies, stageJdLearning } from '../resolve-role-families.js';
-import { RoleOntologyRepository } from '@bedrock/shared';
+import { RoleOntologyRepository } from '@tucaken/ai-shared';
 
 const FAM = { familyKey: 'technical-support', displayName: 'Technical Support', roleClass: 'customer_facing', canonicalResponsibilities: ['Triage queues'], vocabulary: ['SLA'], transferableSkills: ['empathy'], industryNotes: 'AWS≈SaaS' };
 
@@ -138,7 +138,7 @@ describe('stageJdLearning', () => {
     }
 
     const resolvedWithFamily: import('../resolve-role-families.js').ResolvedRole[] = [
-        { title: 'Support Engineer', company: 'AWS', family: FAM as import('@bedrock/shared').RoleFamily, matchVia: 'classifier' },
+        { title: 'Support Engineer', company: 'AWS', family: FAM as import('@tucaken/ai-shared').RoleFamily, matchVia: 'classifier' },
     ];
     const resolvedNoFamily: import('../resolve-role-families.js').ResolvedRole[] = [
         { title: 'Unknown', company: 'X', family: null, matchVia: 'none' },
@@ -179,9 +179,9 @@ describe('stageJdLearning', () => {
     });
 
     it('stages for each grounded family independently', async () => {
-        const FAM2 = { ...FAM, familyKey: 'data-science' } as import('@bedrock/shared').RoleFamily;
+        const FAM2 = { ...FAM, familyKey: 'data-science' } as import('@tucaken/ai-shared').RoleFamily;
         const twoFamilies: import('../resolve-role-families.js').ResolvedRole[] = [
-            { title: 'Support Engineer', company: 'AWS', family: FAM as import('@bedrock/shared').RoleFamily, matchVia: 'classifier' },
+            { title: 'Support Engineer', company: 'AWS', family: FAM as import('@tucaken/ai-shared').RoleFamily, matchVia: 'classifier' },
             { title: 'Data Analyst', company: 'Stripe', family: FAM2, matchVia: 'alias' },
         ];
         const repo = repoStubForJd();

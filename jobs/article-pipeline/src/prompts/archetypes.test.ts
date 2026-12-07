@@ -7,7 +7,7 @@
  * refuse to generate.
  */
 import { describe, it, expect } from '@jest/globals';
-import type { EvidenceInventory } from '@bedrock/shared';
+import type { EvidenceInventory } from '@tucaken/ai-shared';
 import { selectArchetype } from './archetypes.js';
 import { buildPromptFromBrief, type ResearchBrief } from './prompt-assembler.js';
 

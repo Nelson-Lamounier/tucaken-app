@@ -21,7 +21,7 @@
  */
 import type { Pool } from 'pg';
 import type { ExtractedCareerData } from './bedrock/extract-career.js';
-import { jobLogger } from '@bedrock/shared';
+import { jobLogger } from '@tucaken/ai-shared';
 
 const log = jobLogger();
 

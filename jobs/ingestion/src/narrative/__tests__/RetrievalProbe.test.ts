@@ -1,5 +1,5 @@
 import { RetrievalProbe, type IProbeQuestionGenerator } from '../RetrievalProbe.js';
-import type { RawChunk, RetrievalProbeArgs } from '@bedrock/shared';
+import type { RawChunk, RetrievalProbeArgs } from '@tucaken/ai-shared';
 
 type Embedder    = RetrievalProbeArgs['embedder'];
 type VectorStore = RetrievalProbeArgs['vectorStore'];

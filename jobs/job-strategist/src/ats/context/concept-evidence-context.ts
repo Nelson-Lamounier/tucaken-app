@@ -12,7 +12,7 @@
  *
  * Pure function — no I/O. Returns '' when no JD concept has evidence.
  */
-import type { RepoConceptRow } from '@bedrock/shared';
+import type { RepoConceptRow } from '@tucaken/ai-shared';
 
 export type { RepoConceptRow };
 

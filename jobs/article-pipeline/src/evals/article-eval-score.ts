@@ -13,7 +13,7 @@
  * on every prompt or retrieval change.
  */
 
-import type { PipelineMode } from '@bedrock/shared';
+import type { PipelineMode } from '@tucaken/ai-shared';
 
 export interface GoldenArticleQuery {
     readonly id: string;

@@ -22,13 +22,13 @@
  *   deterministic despite concurrency.
  */
 
-import type { IngestionReport, RawChunk } from '@bedrock/shared';
+import type { IngestionReport, RawChunk } from '@tucaken/ai-shared';
 import type { IFileFilter }   from './knowledge/IFileFilter.js';
 import type { IRepoAdapter, RepoCommit, RepoPullRequest, RepoContributor, RepoFile, CommitDetail }  from './acquisition/IRepoAdapter.js';
 import type { ChunkerRegistry }    from './knowledge/ChunkerRegistry.js';
 import type { IngestionPipeline, StampProvider }  from './knowledge/IngestionPipeline.js';
 import { CommitChunker }      from './activity/CommitChunker.js';
-import { deriveRepoSignals, deriveEvidenceTopology } from '@bedrock/shared';
+import { deriveRepoSignals, deriveEvidenceTopology } from '@tucaken/ai-shared';
 
 /** Cap on package.json manifests fetched per repo for evidence-topology (monorepo-safe). */
 const MAX_PACKAGE_JSON_FETCHES = 25;

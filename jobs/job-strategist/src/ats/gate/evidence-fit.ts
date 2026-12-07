@@ -14,7 +14,7 @@
  * paid matcher's verified/partial/gap ledger: there is no `partial` verdict
  * (that needs the LLM's judgement), so this is honest binary "evidence present".
  */
-import type { JdSignal } from '@bedrock/shared';
+import type { JdSignal } from '@tucaken/ai-shared';
 
 export interface EvidenceFit {
 	/** Weighted blend of required (0.7) and preferred (0.3); 0..1. Headline score. */

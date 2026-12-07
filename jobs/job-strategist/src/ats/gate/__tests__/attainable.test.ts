@@ -1,6 +1,6 @@
 /** @format */
 import { splitAttainable } from '../attainable.js';
-import type { SkillEvidenceEntry } from '@bedrock/shared';
+import type { SkillEvidenceEntry } from '@tucaken/ai-shared';
 
 const entry = (
     tool: string,

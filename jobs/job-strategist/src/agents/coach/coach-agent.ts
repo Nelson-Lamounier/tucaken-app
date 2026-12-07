@@ -13,7 +13,7 @@
  */
 
 import { z } from 'zod';
-import { BaseAgent, parseJsonResponse, log, validateSkillTransfer } from '@bedrock/shared';
+import { BaseAgent, parseJsonResponse, log, validateSkillTransfer } from '@tucaken/ai-shared';
 import { assembleCoachSystemPrompt } from '../../prompts/coach/stages/index.js';
 import { deepStripCdata } from '../../lib/text/strip-cdata.js';
 import { groundTalkingPoints } from '../../lib/coach/ground-talking-points.js';
@@ -27,7 +27,7 @@ import type {
     SkillTransferEntry,
     ConcernCoverage,
     SystemDesignConcern,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 
 // =============================================================================
 // INPUT TYPE
@@ -387,7 +387,7 @@ const FinalPrepSchema = z.object({
     longTermFraming:        z.string(),
 }).strict();
 
-/** One composable coaching section — mirrors CoachingSection in @bedrock/shared. */
+/** One composable coaching section — mirrors CoachingSection in @tucaken/ai-shared. */
 const CoachingSectionSchema = z.object({
     key:       z.string(),
     title:     z.string(),

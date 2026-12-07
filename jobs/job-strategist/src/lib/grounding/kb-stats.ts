@@ -1,5 +1,5 @@
 /** @format */
-import type { KbRetrievalStats, KbRetrievalSource } from '@bedrock/shared';
+import type { KbRetrievalStats, KbRetrievalSource } from '@tucaken/ai-shared';
 
 /**
  * Parse the per-passage headers in an assembled kbContext into a retrieval-health

@@ -10,7 +10,7 @@
  * plausible reading time. They are signals a deterministic checker can verify
  * without a judge; semantic faithfulness is left to the grounding verifier.
  */
-import type { ArticleMetadata, OutlineSection, WriterResult } from '@bedrock/shared';
+import type { ArticleMetadata, OutlineSection, WriterResult } from '@tucaken/ai-shared';
 
 // ── Prose extraction ─────────────────────────────────────────────────────────
 // Spelling/coverage checks must read PROSE only. Fenced code, inline code and

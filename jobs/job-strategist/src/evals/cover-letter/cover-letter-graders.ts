@@ -11,7 +11,7 @@
  * "STANDALONE RULE PREDICATES" section added to cover-letter-guard.ts. No
  * Bedrock call - pure, deterministic checks against a fixed CoverLetterEvalInput.
  */
-import type { CoverLetter } from '@bedrock/shared';
+import type { CoverLetter } from '@tucaken/ai-shared';
 import {
     checkParagraphCount,
     checkSignoffComplete,

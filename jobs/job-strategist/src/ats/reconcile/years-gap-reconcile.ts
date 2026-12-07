@@ -19,7 +19,7 @@
  * REACH (a disqualifying hard-bar miss cannot read better than REACH). Pure +
  * idempotent; a no-op when there's no disqualifying years gap.
  */
-import type { SkillGap, FitRating, VerifiedMatch, PartialMatch } from '@bedrock/shared';
+import type { SkillGap, FitRating, VerifiedMatch, PartialMatch } from '@tucaken/ai-shared';
 
 /** The subset of YearsGap this guard reads (kept structural to avoid an agent import cycle). */
 export interface YearsGapSignal {

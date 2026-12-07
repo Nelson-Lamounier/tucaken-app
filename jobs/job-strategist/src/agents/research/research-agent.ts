@@ -25,7 +25,7 @@ import {
     TitanEmbeddingProvider,
     RdsDsaTopicRepository,
     log,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { loadCareerHistory, formatCareerHistory, type CareerEntry } from '../evidence/career-history.js';
 import { jdRetrievalQueries, formatJdExtraction } from '../jd/jd-extractor.js';
 import { assessmentsToMatching } from './research-assessment.js';
@@ -47,7 +47,7 @@ import type {
     StructuredResumeData,
     StrategistPipelineContext,
     TechTransferGroup,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { formatResumeForPrompt } from '../../services/resume-service.js';
 import { RESEARCH_PERSONA_META, RESEARCH_PERSONA_SYSTEM_PROMPT } from '../../prompts/research-persona.js';
 import { RESUME_CONSTRAINTS } from '../../prompts/resume-constraints.js';

@@ -14,7 +14,7 @@
  *   AWS_PROFILE=dev-account AWS_REGION=eu-west-1 \
  *   npx tsx applications/article-pipeline/src/evals/run-qa-eval.ts
  */
-import type { PipelineContext } from '@bedrock/shared';
+import type { PipelineContext } from '@tucaken/ai-shared';
 
 import { executeQaAgent } from '../agents/qa-agent.js';
 import { GOLDEN_QA_CASES } from './golden-qa-cases.js';

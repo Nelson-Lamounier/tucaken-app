@@ -4,8 +4,8 @@
  * metric-stuffed bullets, prohibited / bridge-required claims, scoped-claim
  * qualifiers, the keyAchievements section drop, and em-dash normalisation.
  */
-import { normalizeProse } from '@bedrock/shared';
-import type { StructuredResumeData } from '@bedrock/shared';
+import { normalizeProse } from '@tucaken/ai-shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import type { ResumeViolation } from './types.js';
 import { SENTENCE_SPLIT, numbersIn } from './text.js';
 

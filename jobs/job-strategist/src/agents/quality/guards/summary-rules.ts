@@ -8,7 +8,7 @@
  * read as AWS platform work) and re-used the companyProblem's "cross-functional
  * teams … bottleneck" phrasing as the candidate's own identity claim.
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import type { ResumeViolation, ResumeGuardCtx } from './types.js';
 import {
     SENTENCE_SPLIT, numbersIn, contentTokens, contentBigrams,

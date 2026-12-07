@@ -1,6 +1,6 @@
 /** @format */
 import type { SystemContentBlock } from '@aws-sdk/client-bedrock-runtime';
-import type { InterviewStage } from '@bedrock/shared';
+import type { InterviewStage } from '@tucaken/ai-shared';
 import { COACH_BASE_TEXT } from '../base.js';
 import { PHONE_SCREEN_DELTA } from './phone-screen.js';
 import { TECHNICAL_DELTA } from './technical.js';

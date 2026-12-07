@@ -4,7 +4,7 @@
  * career facts, project descriptions must open on their documented pitch, and
  * bullets must not lean on JD vocabulary absent from the employer's record.
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import type { ResumeViolation, VerifiedEmployer } from './types.js';
 import { distinctiveTokens, stemmedTokens } from './text.js';
 

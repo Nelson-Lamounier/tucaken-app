@@ -18,7 +18,7 @@
  * Pure + deterministic + unit-tested. No LLM involved.
  */
 
-import type { SkillEvidenceEntry, VerifiedMatch, PartialMatch, SkillGap } from '@bedrock/shared';
+import type { SkillEvidenceEntry, VerifiedMatch, PartialMatch, SkillGap } from '@tucaken/ai-shared';
 import { matchTier1, matchTechTransfer, tokenOverlapMatch } from '../matching/keyword-match.js';
 
 /**

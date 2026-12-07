@@ -6,7 +6,7 @@
 import { randomUUID } from 'node:crypto';
 
 import type { Pool } from 'pg';
-import type { InterviewCoachResult } from '@bedrock/shared';
+import type { InterviewCoachResult } from '@tucaken/ai-shared';
 
 import { stampCanonicalSectionOrder } from '../resume/section-order.js';
 import { StructuredResumeDataSchema } from '../../schemas/resume-data.schema.js';

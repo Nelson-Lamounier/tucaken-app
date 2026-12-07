@@ -1,5 +1,5 @@
 # ── Stage 1: Build ───────────────────────────────────────────────────────────
-# Compiles @bedrock/shared and @bedrock/article-pipeline, then prunes devDeps.
+# Compiles @tucaken/ai-shared and @tucaken/article-pipeline, then prunes devDeps.
 FROM node:22-alpine AS builder
 
 WORKDIR /app
@@ -41,10 +41,10 @@ COPY applications/article-pipeline/src           ./applications/article-pipeline
 RUN node_modules/.bin/tsc -b applications/shared applications/article-pipeline --force \
  || [ -f applications/article-pipeline/dist/run-pipeline.js ]
 
-# Patch @bedrock/shared/package.json so runtime require() resolves to dist/index.js
+# Patch @tucaken/ai-shared/package.json so runtime require() resolves to dist/index.js
 RUN node -e "const f='applications/shared/package.json';const p=require('./'+f);p.main='dist/index.js';p.types='dist/index.d.ts';require('fs').writeFileSync(f,JSON.stringify(p,null,2));"
 
-RUN yarn workspaces focus @bedrock/shared @bedrock/article-pipeline --production
+RUN yarn workspaces focus @tucaken/ai-shared @tucaken/article-pipeline --production
 
 # ── Stage 2: Runtime ─────────────────────────────────────────────────────────
 FROM node:22-alpine AS runtime

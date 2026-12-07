@@ -11,7 +11,7 @@
  *
  * See docs/superpowers/specs/2026-07-16-projects-operations-evidence-design.md.
  */
-import type { JdSignal, JobRequirement } from '@bedrock/shared';
+import type { JdSignal, JobRequirement } from '@tucaken/ai-shared';
 import { activateThemes, type TieredJdString } from './operations-themes.js';
 import { gatherOperationsEvidence, type RetrievedPassage } from './operations-evidence.js';
 import { buildProjectPool, type ProjectAgentBulletSet, type ProjectAgentInputs, type ProjectAgentMeta, type RepoLookupRow, type VerifiedMatch } from './project-agent-inputs.js';

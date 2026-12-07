@@ -20,7 +20,7 @@
 import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
 import { Pool } from 'pg';
 import { Counter, Histogram } from 'prom-client';
-import { bootstrapK8sObservability, pushFinalMetrics, recordBedrockCost, PiiScrubber } from '@bedrock/shared';
+import { bootstrapK8sObservability, pushFinalMetrics, recordBedrockCost, PiiScrubber } from '@tucaken/ai-shared';
 import {
   careerEntriesTotal,
   seedZeroSeries as seedSubStepSeries,

@@ -4,7 +4,7 @@
  * defect in a known dimension (or none, for the clean control). Typed against
  * WriterResult so the QA agent receives exactly the shape it gets in production.
  */
-import type { ArticleMetadata, WriterResult } from '@bedrock/shared';
+import type { ArticleMetadata, WriterResult } from '@tucaken/ai-shared';
 import type { QaGoldenCase } from './qa-eval-score.js';
 
 const baseMeta = (over: Partial<ArticleMetadata> = {}): ArticleMetadata => ({

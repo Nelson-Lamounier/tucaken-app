@@ -9,7 +9,7 @@
  * Pure function — no I/O. Returns '' when no groups intersect.
  */
 
-import type { TechTransferGroup } from '@bedrock/shared';
+import type { TechTransferGroup } from '@tucaken/ai-shared';
 import { resolveCanonical } from '../matching/keyword-match.js';
 
 /**

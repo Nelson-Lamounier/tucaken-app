@@ -18,7 +18,7 @@
  * skipped and the persona falls back to the achievement-evidence block for
  * its lead.
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 export interface CoverLetterMessageInput {
     readonly targetRole: string;

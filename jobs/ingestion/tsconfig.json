@@ -1,12 +1,12 @@
 {
-  "extends": "../tsconfig.json",
+  "extends": "../../tsconfig.workers.json",
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src",
     "resolveJsonModule": true
   },
   "references": [
-    { "path": "../shared" }
+    { "path": "../../packages/ai-shared" }
   ],
   "include": [
     "src/**/*.ts"

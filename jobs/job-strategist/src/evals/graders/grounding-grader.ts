@@ -1,7 +1,7 @@
 /** @format */
 import { mkResult, allowedIds, allowedProjectIds } from '../graders.js';
 import type { Grader } from '../graders.js';
-import type { SkillTransferEntry } from '@bedrock/shared';
+import type { SkillTransferEntry } from '@tucaken/ai-shared';
 
 /**
  * Core grounding axis. Every emitted citation must trace to a real candidate id

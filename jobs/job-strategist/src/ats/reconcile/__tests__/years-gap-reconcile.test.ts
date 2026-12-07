@@ -1,6 +1,6 @@
 /** @format */
 import { applyYearsGapReconcile, type YearsGapSignal } from '../years-gap-reconcile.js';
-import type { SkillGap, FitRating, VerifiedMatch, PartialMatch } from '@bedrock/shared';
+import type { SkillGap, FitRating, VerifiedMatch, PartialMatch } from '@tucaken/ai-shared';
 
 interface M { verifiedMatches: VerifiedMatch[]; partialMatches: PartialMatch[]; gaps: SkillGap[]; overallFitRating: FitRating }
 const base = (over: Partial<M> = {}): M => ({

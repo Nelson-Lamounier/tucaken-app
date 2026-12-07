@@ -52,9 +52,9 @@ const groundingVerifyMock = jest.fn();
 const cacheGetMock = jest.fn();
 const cachePutMock = jest.fn();
 
-jest.mock('@bedrock/shared', () => {
+jest.mock('@tucaken/ai-shared', () => {
     // eslint-disable-next-line @typescript-eslint/consistent-type-imports -- jest.requireActual<typeof import(...)> needs module-shape generic
-    const actual = jest.requireActual<typeof import('@bedrock/shared')>('@bedrock/shared');
+    const actual = jest.requireActual<typeof import('@tucaken/ai-shared')>('@tucaken/ai-shared');
     return {
         ...actual,
         BedrockGroundingVerifier: jest.fn().mockImplementation(() => ({

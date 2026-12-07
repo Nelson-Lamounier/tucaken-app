@@ -13,7 +13,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { parseJsonResponse } from '../../../../../shared/src/agent-runner';
+import { parseJsonResponse } from '../../../../../../packages/ai-shared/src/agent-runner';
 
 // =============================================================================
 // TEST CONSTANTS
@@ -183,9 +183,9 @@ async function runResearchAgentForTest(
         process.env['RESEARCH_MODEL'] = 'eu.anthropic.claude-haiku-4-5-20251001-v1:0';
         process.env['RERANKER_DISABLED'] = '1'; // Disable reranker to simplify mock surface.
 
-        // Mock @bedrock/shared — keep real PiiScrubber + InputSanitiser; stub infra.
-        jest.mock('@bedrock/shared', () => {
-            const actual = jest.requireActual<Record<string, unknown>>('@bedrock/shared');
+        // Mock @tucaken/ai-shared — keep real PiiScrubber + InputSanitiser; stub infra.
+        jest.mock('@tucaken/ai-shared', () => {
+            const actual = jest.requireActual<Record<string, unknown>>('@tucaken/ai-shared');
             return {
                 ...actual,
                 runAgent:     mockRunAgent,

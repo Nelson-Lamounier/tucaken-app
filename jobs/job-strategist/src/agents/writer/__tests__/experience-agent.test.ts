@@ -1,11 +1,11 @@
 /** @format */
-jest.mock('@bedrock/shared', () => ({
-    ...jest.requireActual('@bedrock/shared'),
+jest.mock('@tucaken/ai-shared', () => ({
+    ...jest.requireActual('@tucaken/ai-shared'),
     runAgent: jest.fn(),
     log: () => undefined,
 }));
-import { runAgent } from '@bedrock/shared';
-import type { StrategistResearchResult } from '@bedrock/shared';
+import { runAgent } from '@tucaken/ai-shared';
+import type { StrategistResearchResult } from '@tucaken/ai-shared';
 import { executeExperienceAgent } from '../experience-agent.js';
 import type { ExperienceMessageInput } from '../experience-message.js';
 

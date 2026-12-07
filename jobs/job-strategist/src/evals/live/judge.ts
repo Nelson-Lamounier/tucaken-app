@@ -1,6 +1,6 @@
 /** @format */
 import type { EvalInput } from '../graders.js';
-import type { InterviewCoachResult } from '@bedrock/shared';
+import type { InterviewCoachResult } from '@tucaken/ai-shared';
 
 export const JUDGE_AXES = ['narrative-faithfulness', 'stage-focus', 'hallucination-scan'] as const;
 export type JudgeAxis = (typeof JUDGE_AXES)[number];

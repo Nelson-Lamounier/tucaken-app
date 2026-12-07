@@ -4,7 +4,7 @@
  * prompt-block rendering, and anti-invention validation. Mirrors the
  * System Design grounding tests (concern-detection / system-design-walkthrough).
  */
-import type { ProjectEvidenceInput } from '@bedrock/shared';
+import type { ProjectEvidenceInput } from '@tucaken/ai-shared';
 import type { LeadershipPrinciple } from '../leadership-principles-repository.js';
 import {
   detectPrincipleEvidence,

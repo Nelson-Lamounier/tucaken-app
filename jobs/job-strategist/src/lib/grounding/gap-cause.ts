@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
-import type { SkillGap } from '@bedrock/shared';
+import type { SkillGap } from '@tucaken/ai-shared';
 
 /**
  * Why a JD skill ended up in the research `gaps` list — the demand-side

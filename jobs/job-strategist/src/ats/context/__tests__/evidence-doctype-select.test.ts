@@ -1,6 +1,6 @@
 /** @format */
 import { deriveEvidenceDocTypes } from '../evidence-doctype-select.js';
-import type { JdSignal } from '@bedrock/shared';
+import type { JdSignal } from '@tucaken/ai-shared';
 
 type Jd = Parameters<typeof deriveEvidenceDocTypes>[0];
 

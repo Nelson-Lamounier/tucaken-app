@@ -21,7 +21,7 @@
  * same resume-guard.js module used here.
  */
 import { describe, it, expect } from '@jest/globals';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import { restoreExperienceAfter } from '../agents/quality/resume-guard.js';
 
 function baseResume(): StructuredResumeData {

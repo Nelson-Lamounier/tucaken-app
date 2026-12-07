@@ -1,6 +1,6 @@
 /** @format */
 import type { Source, RawImportEntry } from './Source.js';
-import type { OntologyCategory } from '@bedrock/shared';
+import type { OntologyCategory } from '@tucaken/ai-shared';
 
 const E = (o: Partial<RawImportEntry>): RawImportEntry => ({
     source_identifier: '',

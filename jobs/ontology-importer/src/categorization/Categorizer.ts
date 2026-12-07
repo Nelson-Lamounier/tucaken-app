@@ -1,6 +1,6 @@
 /** @format */
-import type { OntologyCategory, CategorizationResult, RawImportEntry } from '@bedrock/shared';
-import { ONTOLOGY_CATEGORIES } from '@bedrock/shared';
+import type { OntologyCategory, CategorizationResult, RawImportEntry } from '@tucaken/ai-shared';
+import { ONTOLOGY_CATEGORIES } from '@tucaken/ai-shared';
 import patterns from './patterns.json';
 import overrides from './overrides.json';
 

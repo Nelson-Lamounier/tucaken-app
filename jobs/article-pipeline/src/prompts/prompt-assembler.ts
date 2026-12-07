@@ -24,7 +24,7 @@
  * after it (uncached). assembleDynamicBlock() returns exactly that suffix.
  */
 
-import type { EvidenceInventory } from '@bedrock/shared';
+import type { EvidenceInventory } from '@tucaken/ai-shared';
 import type { Archetype, SelectionResult } from './archetypes.js';
 import { selectArchetype } from './archetypes.js';
 

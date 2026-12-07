@@ -1,7 +1,7 @@
 /** @format */
 import { z } from 'zod';
-import { runAgent, log } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext } from '@bedrock/shared';
+import { runAgent, log } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext } from '@tucaken/ai-shared';
 
 export interface YearInterval { startYear: number; endYear: number; }
 

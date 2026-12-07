@@ -1,5 +1,5 @@
 /** @format */
-import type { JdSignal, StrategistResearchResult } from '@bedrock/shared';
+import type { JdSignal, StrategistResearchResult } from '@tucaken/ai-shared';
 
 /**
  * JD must-have ATS terms = the technology inventory (all categories) of the single

@@ -13,7 +13,7 @@
  * identifiers count ("state" ⊂ "RdsSyncStateRepository"); a multi-token tool
  * must match at least half its tokens. Pure — no I/O, no LLM.
  */
-import type { SkillEvidenceEntry, SkillEvidencePassage } from '@bedrock/shared';
+import type { SkillEvidenceEntry, SkillEvidencePassage } from '@tucaken/ai-shared';
 import { padded } from '../matching/keyword-match.js';
 
 export interface KbPassage {

@@ -1,5 +1,5 @@
 /** @format */
-import type { OntologyResolver } from '@bedrock/shared';
+import type { OntologyResolver } from '@tucaken/ai-shared';
 
 export interface ParityResult {
     l1CanonicalCount:     number;

@@ -12,9 +12,9 @@ const mockEmbedAndPersistEntry = jest.fn();
 
 jest.mock('../embed.js', () => ({ embedAndPersistEntry: mockEmbedAndPersistEntry }));
 
-// @bedrock/shared is imported by baseline-embed.ts (for jobLogger) — stub so
+// @tucaken/ai-shared is imported by baseline-embed.ts (for jobLogger) — stub so
 // the test runs without real AWS credentials or OTel bootstrapping.
-jest.mock('@bedrock/shared', () => ({
+jest.mock('@tucaken/ai-shared', () => ({
   jobLogger: () => ({ info: jest.fn(), warn: jest.fn(), error: jest.fn() }),
 }));
 

@@ -1,9 +1,9 @@
 /** @format */
-import { CONFIDENCE_BY_LAYER } from '@bedrock/shared';
+import { CONFIDENCE_BY_LAYER } from '@tucaken/ai-shared';
 import type {
     OntologyResolver, TechnologyEvidenceRow, CandidateUpsertInput,
     TechnologyEvidenceRepository, TechnologyCandidateRepository,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import type { Extractor, RawTechnologyEvidence } from './extractors/Extractor.js';
 
 export interface OrchestratorRunInput {

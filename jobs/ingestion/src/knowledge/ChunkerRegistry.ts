@@ -10,7 +10,7 @@
  * true is used. Register specialised chunkers before the DefaultChunker.
  */
 
-import type { RawChunk } from '@bedrock/shared';
+import type { RawChunk } from '@tucaken/ai-shared';
 import type { IChunker } from './IChunker.js';
 import { CodeChunker } from './CodeChunker.js';
 import { DefaultChunker } from './DefaultChunker.js';

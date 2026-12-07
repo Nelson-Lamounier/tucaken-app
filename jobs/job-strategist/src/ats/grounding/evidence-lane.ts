@@ -19,7 +19,7 @@
  *
  * Pure + deterministic + unit-tested. No I/O.
  */
-import type { SkillEvidenceEntry, SkillEvidenceLane } from '@bedrock/shared';
+import type { SkillEvidenceEntry, SkillEvidenceLane } from '@tucaken/ai-shared';
 
 /** Inputs for lane classification — all lowercased/normalised by the caller-agnostic helpers here. */
 export interface LaneIndex {

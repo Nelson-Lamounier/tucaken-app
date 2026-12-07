@@ -26,7 +26,7 @@ import {
     TechSkillMapRepository,
     tier1SkillsFromTech,
     bootstrapK8sObservability,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { Pool } from 'pg';
 
 import { computeEnrichEvalMetrics } from './util/enrichEvalMetrics.js';

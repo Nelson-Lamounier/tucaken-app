@@ -21,7 +21,7 @@
  */
 
 import { z } from 'zod';
-import { BaseAgent, parseJsonResponse, log } from '@bedrock/shared';
+import { BaseAgent, parseJsonResponse, log } from '@tucaken/ai-shared';
 import { QA_PERSONA_SYSTEM_PROMPT } from '../prompts/qa-persona.js';
 import type {
     AgentConfig,
@@ -31,7 +31,7 @@ import type {
     QaRecommendation,
     QaValidationResult,
     WriterResult,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 
 // =============================================================================
 // INPUT TYPE

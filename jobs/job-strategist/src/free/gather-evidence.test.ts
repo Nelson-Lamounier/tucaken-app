@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
 import { gatherFreeEvidence } from './gather-evidence.js';
-import type { JdSignal } from '@bedrock/shared';
+import type { JdSignal } from '@tucaken/ai-shared';
 
 const jd = {
     requiredSkills: ['AWS'],

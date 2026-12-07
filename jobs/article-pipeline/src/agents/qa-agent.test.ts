@@ -13,7 +13,7 @@ jest.mock('@aws-sdk/client-bedrock-runtime', () => ({
 }));
 
 import { qaAgent, parseQaResponse } from './qa-agent';
-import type { PipelineContext, WriterResult } from '@bedrock/shared';
+import type { PipelineContext, WriterResult } from '@tucaken/ai-shared';
 
 const DIM = { score: 90, issues: [] };
 const VALID_QA = {

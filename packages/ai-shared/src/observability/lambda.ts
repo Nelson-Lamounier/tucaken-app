@@ -1,6 +1,6 @@
 /**
  * @format
- * Lambda observability helper for @bedrock/shared.
+ * Lambda observability helper for @tucaken/ai-shared.
  *
  * Lambdas in this repo (chatbot, chatbot-public/-authenticated, self-healing
  * agent + tools) get observability through three signals:

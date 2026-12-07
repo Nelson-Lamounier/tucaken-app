@@ -1,5 +1,5 @@
 /** @format */
-import type { InterviewCoachResult, SkillCandidateSet, InterviewStage } from '@bedrock/shared';
+import type { InterviewCoachResult, SkillCandidateSet, InterviewStage } from '@tucaken/ai-shared';
 
 /** The exact input the coach receives, frozen for grading. */
 export interface EvalInput {

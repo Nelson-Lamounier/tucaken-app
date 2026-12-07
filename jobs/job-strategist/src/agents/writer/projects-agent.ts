@@ -18,7 +18,7 @@ import {
     type AgentName,
     type AgentResult,
     type StrategistPipelineContext,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { STRATEGIST_PROJECTS_META, STRATEGIST_PROJECTS_SYSTEM_PROMPT } from '../../prompts/strategist-projects.js';
 import { ProjectsAgentOutputSchema, PROJECTS_EMIT_INPUT_SCHEMA, normaliseProjectsAgentOutput, type ProjectsAgentOutput } from './projects-schema.js';
 import { buildProjectsMessage, type ProjectsMessageInput } from './projects-message.js';

@@ -1,5 +1,5 @@
 /** @format */
-import type { SkillEvidenceEntry } from '@bedrock/shared';
+import type { SkillEvidenceEntry } from '@tucaken/ai-shared';
 import { matchTier1 } from '../matching/keyword-match.js';
 import type { IndexedCareerLine } from '../../agents/writer/experience-provenance.js';
 import { experienceTermMatch } from './experience-coverage.js';

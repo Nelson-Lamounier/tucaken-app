@@ -19,7 +19,7 @@
  */
 
 import type { Pool } from 'pg';
-import { buildEvidenceStamp, type EvidenceStamp, type RepoSignals } from '@bedrock/shared';
+import { buildEvidenceStamp, type EvidenceStamp, type RepoSignals } from '@tucaken/ai-shared';
 
 /** Source layers apply-evidence-stamp.ts treats as "code-derived" (not README prose). */
 const CODE_LAYERS = ['syft', 'treesitter', 'iac', 'dockerfile'];

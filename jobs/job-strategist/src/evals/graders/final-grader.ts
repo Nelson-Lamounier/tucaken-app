@@ -1,7 +1,7 @@
 /** @format */
 import { mkResult } from '../graders.js';
 import type { Grader } from '../graders.js';
-import type { FinalPrep, FinalTalkingPoint, FinalQuestion } from '@bedrock/shared';
+import type { FinalPrep, FinalTalkingPoint, FinalQuestion } from '@tucaken/ai-shared';
 
 /**
  * Deterministic anti-generic grader for the final stage (CLAUDE.md §5).

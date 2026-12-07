@@ -80,8 +80,8 @@ import type { Pool } from 'pg';
 import {
     loadRepoRoleSignals,
     classifyComponentKind,
-} from '@bedrock/shared';
-import type { RepoRoleSignals, ProjectComponentKind } from '@bedrock/shared';
+} from '@tucaken/ai-shared';
+import type { RepoRoleSignals, ProjectComponentKind } from '@tucaken/ai-shared';
 
 import { RepoFactsRepository } from '../persistence/RepoFactsRepository.js';
 

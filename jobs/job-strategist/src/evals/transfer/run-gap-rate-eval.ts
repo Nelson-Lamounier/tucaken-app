@@ -30,7 +30,7 @@
  * Exit codes: 0 = gate passed, 1 = bad env / DB failure / gate violated.
  */
 import { Pool } from 'pg';
-import { TechnologyOntologyRepository, type TechTransferGroup, type TransferTier } from '@bedrock/shared';
+import { TechnologyOntologyRepository, type TechTransferGroup, type TransferTier } from '@tucaken/ai-shared';
 
 import { classifyGap, type GapClassificationKind } from './gap-classify.js';
 

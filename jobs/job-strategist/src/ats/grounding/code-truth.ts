@@ -28,8 +28,8 @@
  * → no change.
  */
 
-import type { ResearchMatching, VerifiedMatch, PartialMatch } from '@bedrock/shared';
-import { log } from '@bedrock/shared';
+import type { ResearchMatching, VerifiedMatch, PartialMatch } from '@tucaken/ai-shared';
+import { log } from '@tucaken/ai-shared';
 import { buildReverseAliasMap, mentionsCanonical, padded } from '../matching/keyword-match.js';
 import { peerPredecessorStillCurrent } from './succeeds-edges.js';
 

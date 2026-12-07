@@ -19,7 +19,7 @@ import {
     type CaseStudyContext,
     type PriorCaseStudy,
     type BasePipelineContext,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 
 const LIVE_ENABLED = process.env['RUN_LIVE_EVALS'] === '1';
 

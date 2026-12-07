@@ -19,7 +19,7 @@ import {
     SkillOntologyRepository,
     TitanEmbeddingProvider,
     bootstrapK8sObservability,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { Pool } from 'pg';
 
 import { loadGoldenSet, goldenToMap } from './util/goldenSkills.js';

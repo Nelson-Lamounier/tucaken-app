@@ -37,10 +37,10 @@ COPY applications/ontology-importer/data          ./applications/ontology-import
 RUN node_modules/.bin/tsc -b applications/shared applications/ontology-importer --force \
  || [ -f applications/ontology-importer/dist/run-import.js ]
 
-# Patch @bedrock/shared main -> dist for runtime require().
+# Patch @tucaken/ai-shared main -> dist for runtime require().
 RUN node -e "const f='applications/shared/package.json';const p=require('./'+f);p.main='dist/index.js';p.types='dist/index.d.ts';require('fs').writeFileSync(f,JSON.stringify(p,null,2));"
 
-RUN yarn workspaces focus @bedrock/shared @bedrock/ontology-importer --production
+RUN yarn workspaces focus @tucaken/ai-shared @tucaken/ontology-importer --production
 
 # ── Stage 2: botocore data ───────────────────────────────────────────────────
 # The AWS source reads service definitions from botocore's bundled JSON data.

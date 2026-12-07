@@ -1,7 +1,7 @@
 /** @format */
 import { repoOf, buildCodeStackContext, demoteCodeContradictedMatches } from '../code-truth.js';
-import * as shared from '@bedrock/shared';
-import type { ResearchMatching, VerifiedMatch } from '@bedrock/shared';
+import * as shared from '@tucaken/ai-shared';
+import type { ResearchMatching, VerifiedMatch } from '@tucaken/ai-shared';
 
 const CDK_DOC = 'Nelson-Lamounier/cdk-monitoring/docs/architecture/kubernetes.md';
 

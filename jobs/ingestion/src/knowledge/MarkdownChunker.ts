@@ -28,7 +28,7 @@
  *   array if present. Lowercased + trimmed + deduplicated.
  */
 
-import type { RawChunk } from '@bedrock/shared';
+import type { RawChunk } from '@tucaken/ai-shared';
 import type { IChunker } from './IChunker.js';
 
 // =============================================================================

@@ -1,6 +1,6 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
-import type { StrategistResearchResult, StructuredResumeData } from '@bedrock/shared';
+import type { StrategistResearchResult, StructuredResumeData } from '@tucaken/ai-shared';
 import { STRATEGIST_SUMMARY_SYSTEM_PROMPT } from '../strategist-summary.js';
 import { buildSummaryMessage } from '../../agents/writer/summary-message.js';
 

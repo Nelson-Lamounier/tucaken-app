@@ -1,6 +1,6 @@
 # ingestion
 
-One source tree (`@bedrock/ingestion`), one container image, a
+One source tree (`@tucaken/ingestion`), one container image, a
 one-shot Kubernetes Job.
 
 ## Image

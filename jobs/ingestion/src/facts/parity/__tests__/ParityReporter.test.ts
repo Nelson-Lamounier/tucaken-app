@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
 import { computeParity } from '../ParityReporter.js';
-import { OntologyResolver } from '@bedrock/shared';
+import { OntologyResolver } from '@tucaken/ai-shared';
 
 describe('computeParity', () => {
     const resolver = new OntologyResolver(new Map([

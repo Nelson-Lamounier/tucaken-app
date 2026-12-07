@@ -8,7 +8,7 @@
  * are kept as-is. `undefined` in → `undefined` out, so callers can pipe an
  * optional `finalPrep` straight through.
  */
-import type { FinalPrep, FinalTalkingPoint, FinalQuestion } from '@bedrock/shared';
+import type { FinalPrep, FinalTalkingPoint, FinalQuestion } from '@tucaken/ai-shared';
 
 const isNonEmpty = (value: string): boolean => value.trim().length > 0;
 

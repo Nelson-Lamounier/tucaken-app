@@ -4,7 +4,7 @@
  * Bar Raiser result types (shared) — mirror system-design-concerns-types.ts.
  *
  * Structurally identical to the detection-side types in
- * `@bedrock/job-strategist`'s lib/bar-raiser-grounding.ts; declared here so the
+ * `@tucaken/job-strategist`'s lib/bar-raiser-grounding.ts; declared here so the
  * `InterviewCoachResult` (in this package) can carry `barRaiserWalkthrough`
  * without job-strategist→shared importing in the wrong direction.
  */

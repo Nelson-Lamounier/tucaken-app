@@ -17,7 +17,7 @@ import type { Pool } from 'pg';
 import type {
     StrategistPipelineContext, StrategistAnalysisResult, StrategistResearchResult,
     SkillCandidateSet, InterviewStage,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import {
     bootstrapK8sObservability, pushFinalMetrics,
     setDefaultAgentInvocationSink, recordInvocationToRds,
@@ -28,11 +28,11 @@ import {
     BedrockProseLinter,
     OutputSanitiser,
     RdsSystemDesignConcernRepository, detectConcernEvidence, validateSystemDesignWalkthrough,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import type {
     ConcernCoverage, SystemDesignConcern, SystemDesignWalkthroughCard,
     PrincipleCoverage, BarRaiserPrinciple,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { Counter, Histogram } from 'prom-client';
 
 import { executeCoachAgent, buildSkillCandidateBlock, buildConcernWalkthroughBlock } from './agents/coach/coach-agent.js';

@@ -1,7 +1,7 @@
 /** @format */
 import { mkResult } from '../graders.js';
 import type { Grader, EvalInput } from '../graders.js';
-import type { InterviewCoachResult } from '@bedrock/shared';
+import type { InterviewCoachResult } from '@tucaken/ai-shared';
 
 /** Stages anchored in project evidence via the technical skill-transfer machinery. */
 const PROJECT_ANCHORED = new Set(['technical-1', 'technical-2']);

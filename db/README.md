@@ -131,7 +131,7 @@ Unit tests cover the ledger logic (apply / skip / reject / baseline) with a mock
 client — no database needed:
 
 ```bash
-yarn workspace @bedrock/platform-rds-bootstrap test
+yarn workspace @tucaken/db test
 ```
 
 End-to-end migration test against a real Postgres:

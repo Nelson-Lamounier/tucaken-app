@@ -9,7 +9,7 @@
  * gated runner (run-qa-eval.ts) supplies real QaValidationResults; this module
  * decides detection and aggregates.
  */
-import type { QaValidationResult } from '@bedrock/shared';
+import type { QaValidationResult } from '@tucaken/ai-shared';
 
 export type QaDimensionKey =
     | 'technicalAccuracy'

@@ -16,8 +16,8 @@
  * blocks on an extraction error.
  */
 import { z } from 'zod';
-import { PiiScrubber, runAgent, log } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext, JdSignal } from '@bedrock/shared';
+import { PiiScrubber, runAgent, log } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext, JdSignal } from '@tucaken/ai-shared';
 import { loadPrompt } from '../../prompts/prompt-loader.js';
 
 const piiScrubber = new PiiScrubber();

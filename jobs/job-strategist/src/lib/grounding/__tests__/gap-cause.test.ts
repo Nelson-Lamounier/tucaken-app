@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
-import type { SkillGap } from '@bedrock/shared';
+import type { SkillGap } from '@tucaken/ai-shared';
 import { classifyGapCauses, annotateGapCauses } from '../gap-cause.js';
 
 const gap = (skill: string): SkillGap => ({

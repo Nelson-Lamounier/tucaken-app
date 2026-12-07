@@ -10,7 +10,7 @@ import {
   buildRevisionNotes,
   articleStatusFor,
 } from './qa-gate';
-import type { QaValidationResult } from '@bedrock/shared';
+import type { QaValidationResult } from '@tucaken/ai-shared';
 
 const THRESHOLD = 80;
 

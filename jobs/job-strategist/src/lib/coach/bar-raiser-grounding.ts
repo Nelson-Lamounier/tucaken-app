@@ -2,7 +2,7 @@
  * @format
  * Bar Raiser grounding spine.
  *
- * Mirrors the System Design grounding path in `@bedrock/shared`:
+ * Mirrors the System Design grounding path in `@tucaken/ai-shared`:
  *   - `detectPrincipleEvidence`     ↔ `detectConcernEvidence` (concern-detection.ts)
  *   - `buildBarRaiserBlock`         ↔ `buildConcernWalkthroughBlock` (coach-agent.ts)
  *   - `validateBarRaiserWalkthrough`↔ `validateSystemDesignWalkthrough` (system-design-walkthrough.ts)
@@ -21,13 +21,13 @@ import type {
   BarRaiserEvidenceRef,
   PrincipleCoverage,
   BarRaiserPrinciple,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import type { LeadershipPrinciple } from './leadership-principles-repository.js';
 
 // =============================================================================
 // TYPES
 // =============================================================================
-// The detection-side shapes now live in `@bedrock/shared`
+// The detection-side shapes now live in `@tucaken/ai-shared`
 // (stage-prep/bar-raiser-types.ts) as the single source of truth, so the
 // InterviewCoachResult schema in shared and this detection lib agree by
 // construction. Re-exported here for the existing import sites + tests.
@@ -39,7 +39,7 @@ export type {
   BarRaiserProbingQuestion,
   PrincipleCoverage,
   BarRaiserPrinciple,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 
 /** Local detection-side alias for the shared coverage-strength union. */
 type Coverage = PrincipleCoverageStrength;

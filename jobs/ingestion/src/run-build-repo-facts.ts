@@ -19,7 +19,7 @@
  * logged and does not stop the rest), 1 = fatal (bad env / DB unreachable).
  */
 
-import { bootstrapK8sObservability, pushFinalMetrics } from '@bedrock/shared';
+import { bootstrapK8sObservability, pushFinalMetrics } from '@tucaken/ai-shared';
 import { Pool } from 'pg';
 
 import { buildRepoFactsBatch } from './facts/build-repo-facts.js';

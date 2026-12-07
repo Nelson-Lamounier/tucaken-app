@@ -1,6 +1,6 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
-import type { RepoRoleSignals } from '@bedrock/shared';
+import type { RepoRoleSignals } from '@tucaken/ai-shared';
 
 import { assembleRepoFacts } from '../build-repo-facts.js';
 import type { ConceptDetectorRow, RepoFactsInputs, TechEvidenceRow } from '../build-repo-facts.js';

@@ -23,7 +23,7 @@
  */
 import { Pool } from 'pg';
 import { Counter, Histogram } from 'prom-client';
-import { bootstrapK8sObservability, pushFinalMetrics, PiiScrubber } from '@bedrock/shared';
+import { bootstrapK8sObservability, pushFinalMetrics, PiiScrubber } from '@tucaken/ai-shared';
 import {
   embeddingsCreatedTotal,
   seedZeroSeries as seedSubStepSeries,

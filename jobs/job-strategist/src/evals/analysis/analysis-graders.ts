@@ -6,7 +6,7 @@
  * returns via `parseAnalysisResponse`) against a fixed research-gaps list. No
  * Bedrock call - pure, deterministic checks against a fixed AnalysisEvalInput.
  */
-import type { StrategistAnalysisResult, FitRating, ArchetypeId } from '@bedrock/shared';
+import type { StrategistAnalysisResult, FitRating, ArchetypeId } from '@tucaken/ai-shared';
 import { mkResult, type GraderResult } from '../graders.js';
 
 /** The exact result the analysis phase produces + the research-gap context it was graded against. */

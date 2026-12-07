@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
-import { withUserRls } from '@bedrock/shared';
+import { withUserRls } from '@tucaken/ai-shared';
 
 /**
  * After a successful sync, apply the Add-time intent stamped on the repo's

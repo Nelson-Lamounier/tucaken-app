@@ -1,5 +1,5 @@
 /** @format */
-import type { TechTransferGroup } from '@bedrock/shared';
+import type { TechTransferGroup } from '@tucaken/ai-shared';
 import { classifyGap } from './gap-classify.js';
 
 const typedGroup = (members: string[], transferClass = 'directory-service', transferTier: 'full' | 'partial' = 'full'): TechTransferGroup => ({

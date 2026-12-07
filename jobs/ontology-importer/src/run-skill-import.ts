@@ -28,7 +28,7 @@ import {
     bootstrapK8sObservability,
     pushFinalMetrics,
     type ImportRunCounts,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { CuratedSkillSource } from './sources/CuratedSkillSource.js';
 import { TechnologyDerivedSkillSource, type TechOntologyRow } from './sources/TechnologyDerivedSkillSource.js';
 import type { SkillSource } from './sources/SkillSource.js';

@@ -1,6 +1,6 @@
 /** @format */
 import type { S3Client } from '@aws-sdk/client-s3';
-import type { StructuredResumeData, StrategistResearchResult } from '@bedrock/shared';
+import type { StructuredResumeData, StrategistResearchResult } from '@tucaken/ai-shared';
 import type { Pool } from 'pg';
 
 import { AtsCheckResultSchema, type AtsCheckResult } from './ats-check.schema.js';

@@ -10,7 +10,7 @@
  * This makes them trivially testable without any AWS calls.
  */
 
-import type { RawChunk } from '@bedrock/shared';
+import type { RawChunk } from '@tucaken/ai-shared';
 
 export interface IChunker {
     /**

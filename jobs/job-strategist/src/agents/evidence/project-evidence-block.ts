@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
-import { RdsProjectEvidenceRepository, formatProjectEvidence, log } from '@bedrock/shared';
+import { RdsProjectEvidenceRepository, formatProjectEvidence, log } from '@tucaken/ai-shared';
 import { withUserRls } from '../../lib/db/rls.js';
 
 /**

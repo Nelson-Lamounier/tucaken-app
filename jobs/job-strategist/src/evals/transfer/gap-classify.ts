@@ -16,7 +16,7 @@
  *
  * No I/O, no Bedrock. Zero LLM. Reused by `run-gap-rate-eval.ts` per stored gap.
  */
-import type { TechTransferGroup, TransferTier } from '@bedrock/shared';
+import type { TechTransferGroup, TransferTier } from '@tucaken/ai-shared';
 
 export type GapClassificationKind = 'direct-evidence' | 'transfer-convertible' | 'honest-gap';
 

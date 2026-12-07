@@ -18,7 +18,7 @@
  * byte-level. Any divergence (a dropped role, a reworded bullet, a reordered
  * array) counts as a mutation and triggers a full restore, not a merge.
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import { restoreExperienceAfter } from '../quality/guards/roster.js';
 
 /**

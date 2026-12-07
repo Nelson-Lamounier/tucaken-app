@@ -1,6 +1,6 @@
 import { ReconciliationSynthesizer } from '../ReconciliationSynthesizer.js';
-import type { UserProfileRollup } from '@bedrock/shared';
-import type { ResumeForReconciliation } from '@bedrock/shared';
+import type { UserProfileRollup } from '@tucaken/ai-shared';
+import type { ResumeForReconciliation } from '@tucaken/ai-shared';
 
 const rollup = {
   version: 1,

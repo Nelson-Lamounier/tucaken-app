@@ -28,7 +28,7 @@ import {
     RdsDiagnosticInputsReadRepository,
     bootstrapK8sObservability,
     pushFinalMetrics,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { Pool } from 'pg';
 
 import { MirrorRevealSynthesizer } from './narrative/MirrorRevealSynthesizer.js';

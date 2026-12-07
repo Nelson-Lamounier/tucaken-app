@@ -1,6 +1,6 @@
 /** @format */
 import { formatRoleEvidence } from '../role-evidence-block.js';
-import type { CompanyType } from '@bedrock/shared';
+import type { CompanyType } from '@tucaken/ai-shared';
 import type { ResolvedRole } from '../../jd/resolve-role-families.js';
 
 const resolved: ResolvedRole[] = [

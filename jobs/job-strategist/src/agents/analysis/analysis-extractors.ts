@@ -15,7 +15,7 @@ import type {
     RoleArchetypeSelection,
     ArchetypeId,
     GapMitigation,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { FitRatingSchema, ApplicationRecommendationSchema } from '../../schemas/dynamo-record.schema.js';
 
 // =============================================================================

@@ -15,7 +15,7 @@
  * already returns for the main evidence — no new untrusted field is read or
  * rendered.
  */
-import type { JdSignal } from '@bedrock/shared';
+import type { JdSignal } from '@tucaken/ai-shared';
 import type { EvidenceAngle } from './evidence-doctype-select.js';
 
 const DEFAULT_K = 6;

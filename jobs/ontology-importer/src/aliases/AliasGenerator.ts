@@ -1,5 +1,5 @@
 /** @format */
-import type { RawImportEntry } from '@bedrock/shared';
+import type { RawImportEntry } from '@tucaken/ai-shared';
 
 /** Candidate aliases (lowercased, deduped). Collisions filtered separately. */
 export function generateAliases(entry: RawImportEntry, ecosystem: string): string[] {

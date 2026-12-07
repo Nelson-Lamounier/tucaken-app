@@ -1,7 +1,7 @@
 /** @format */
 import { isReferenceDoc, vendorGroupForSkill, demoteMisattributedVendors } from '../vendor-provenance.js';
-import * as shared from '@bedrock/shared';
-import type { ResearchMatching, VerifiedMatch, TechTransferGroup } from '@bedrock/shared';
+import * as shared from '@tucaken/ai-shared';
+import type { ResearchMatching, VerifiedMatch, TechTransferGroup } from '@tucaken/ai-shared';
 
 const CHECKLIST = 'Nelson-Lamounier/ai-applications/docs/checklists/structure-output-checklist.md';
 const AUTHORED = 'Nelson-Lamounier/ai-applications/applications/shared/src/llm/bedrock-client.ts';

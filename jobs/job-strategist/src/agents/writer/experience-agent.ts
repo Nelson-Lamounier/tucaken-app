@@ -15,7 +15,7 @@ import {
     type AgentName,
     type AgentResult,
     type StrategistPipelineContext,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { STRATEGIST_EXPERIENCE_META, STRATEGIST_EXPERIENCE_SYSTEM_PROMPT } from '../../prompts/strategist-experience.js';
 import { ExperienceAgentOutputSchema, EXPERIENCE_EMIT_INPUT_SCHEMA, type ExperienceAgentOutput } from './experience-schema.js';
 import { buildExperienceMessage, type ExperienceMessageInput } from './experience-message.js';

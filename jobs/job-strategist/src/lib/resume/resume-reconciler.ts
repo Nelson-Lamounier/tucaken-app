@@ -8,7 +8,7 @@
  * falls back when the fallback itself has content, so an honestly
  * project-less candidate is never padded with invented projects.
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import { TailoredResumeSchema } from '../../schemas/tailored-resume.schema.js';
 
 export type RepairedSection = 'experience' | 'projects' | 'skills';

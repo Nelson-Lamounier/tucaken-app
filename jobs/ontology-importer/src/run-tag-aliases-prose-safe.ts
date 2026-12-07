@@ -10,7 +10,7 @@
  * remaining gaps. Each UPDATE writes one row; failures don't roll back.
  */
 import { Pool } from 'pg';
-import { bootstrapK8sObservability, pushFinalMetrics } from '@bedrock/shared';
+import { bootstrapK8sObservability, pushFinalMetrics } from '@tucaken/ai-shared';
 
 import { parseEnv } from './env.js';
 import {

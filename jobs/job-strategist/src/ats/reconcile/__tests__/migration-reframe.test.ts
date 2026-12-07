@@ -1,6 +1,6 @@
 /** @format */
 import { detectStaleMigrations } from '../migration-reframe.js';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 const SUCCEEDS = new Map<string, Set<string>>([
     ['self_hosted_kubernetes', new Set(['aws_eks'])],

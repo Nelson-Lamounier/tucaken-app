@@ -15,12 +15,12 @@ import {
 } from '@aws-sdk/client-bedrock-runtime';
 
 import { QA_PERSONA_SYSTEM_PROMPT } from '../prompts/qa-persona.js';
-import { estimateInvocationCost } from '../../../shared/src/metrics.js';
-import { log } from '@bedrock/shared';
-import type { TokenUsage } from '../../../shared/src/metrics.js';
+import { estimateInvocationCost } from '../../../../packages/ai-shared/src/metrics.js';
+import { log } from '@tucaken/ai-shared';
+import type { TokenUsage } from '../../../../packages/ai-shared/src/metrics.js';
 
 // Re-export types for the monolith
-export type { QaValidationResult, QaRecommendation, QaIssue, IssueSeverity, DimensionResult } from '../../../shared/src/types.js';
+export type { QaValidationResult, QaRecommendation, QaIssue, IssueSeverity, DimensionResult } from '../../../../packages/ai-shared/src/types.js';
 
 // =============================================================================
 // CONFIGURATION
@@ -99,7 +99,7 @@ interface StageTimer {
 // LEGACY FUNCTION
 // =============================================================================
 
-import type { QaValidationResult } from '../../../shared/src/types.js';
+import type { QaValidationResult } from '../../../../packages/ai-shared/src/types.js';
 
 const bedrockClient = new BedrockRuntimeClient({});
 

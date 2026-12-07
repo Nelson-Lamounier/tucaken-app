@@ -17,8 +17,8 @@ import type {
     ListCommitsOptions,
     ListPullRequestsOptions,
 } from '../IRepoAdapter.js';
-import type { RepoCommit, RepoPullRequest, RepoContributor, CommitDetail } from '@bedrock/shared';
-import { RepoNotFoundError } from '@bedrock/shared';
+import type { RepoCommit, RepoPullRequest, RepoContributor, CommitDetail } from '@tucaken/ai-shared';
+import { RepoNotFoundError } from '@tucaken/ai-shared';
 
 // Known git blob SHA vectors (verified against `git hash-object`).
 const EMPTY_FILE_SHA = 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391';

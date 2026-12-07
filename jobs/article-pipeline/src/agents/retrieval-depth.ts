@@ -7,7 +7,7 @@
  * without loading the whole agent. The two must never drift — that is the point
  * of sharing this single source of truth.
  */
-import type { PipelineMode } from '@bedrock/shared';
+import type { PipelineMode } from '@tucaken/ai-shared';
 
 export interface PgVectorDepth {
     maxProfiles: number;

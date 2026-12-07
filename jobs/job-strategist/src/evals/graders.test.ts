@@ -1,7 +1,7 @@
 /** @format */
 import { allowedIds, allowedProjectIds, runGraders } from './graders.js';
 import type { Grader, EvalInput } from './graders.js';
-import type { InterviewCoachResult, SkillCandidateSet } from '@bedrock/shared';
+import type { InterviewCoachResult, SkillCandidateSet } from '@tucaken/ai-shared';
 
 const SETS: SkillCandidateSet[] = [
     { jdSkill: 'Kubernetes', candidates: [

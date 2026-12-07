@@ -15,7 +15,7 @@
 import type { Pool } from 'pg';
 import type { Logger } from 'pino';
 import { trace, SpanStatusCode } from '@opentelemetry/api';
-import { recordBedrockCost } from '@bedrock/shared';
+import { recordBedrockCost } from '@tucaken/ai-shared';
 import { enrichRole } from './bedrock/enrich-role.js';
 import type { EnrichedRoleData } from './bedrock/enrich-role.js';
 import type { ResumeExperience } from './bedrock/extract-career.js';

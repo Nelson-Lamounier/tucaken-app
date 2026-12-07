@@ -12,7 +12,7 @@
  */
 
 import { Hono } from 'hono';
-import { verifyWebhookSignature, log } from '@bedrock/shared';
+import { verifyWebhookSignature, log } from '@tucaken/ai-shared';
 import { loadConfig } from '../lib/config.js';
 import { getGitHubAppSecrets } from '../lib/githubAppSecrets.js';
 import { getOAuthConnectionsRepo } from '../lib/oauth.js';

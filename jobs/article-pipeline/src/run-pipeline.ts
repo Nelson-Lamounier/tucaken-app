@@ -9,8 +9,8 @@
  * On QA pass the rendered draft is persisted to platform RDS articles.status =
  * 'review'. The admin-api owns the eventual transition to 'published'.
  */
-import type { PipelineContext, QaValidationResult, ProseQualityResult } from '@bedrock/shared';
-import { bootstrapK8sObservability, pushFinalMetrics, PiiScrubber, BedrockGroundingVerifier, BedrockProseLinter, emitEmfMetric, recordInvocationToRds } from '@bedrock/shared';
+import type { PipelineContext, QaValidationResult, ProseQualityResult } from '@tucaken/ai-shared';
+import { bootstrapK8sObservability, pushFinalMetrics, PiiScrubber, BedrockGroundingVerifier, BedrockProseLinter, emitEmfMetric, recordInvocationToRds } from '@tucaken/ai-shared';
 import type { Pool } from 'pg';
 import { Counter, Histogram } from 'prom-client';
 

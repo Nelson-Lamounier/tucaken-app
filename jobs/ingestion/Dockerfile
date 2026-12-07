@@ -1,5 +1,5 @@
 # ── Stage 1: Build ───────────────────────────────────────────────────────────
-# Compiles @bedrock/shared and @bedrock/ingestion, then prunes devDependencies.
+# Compiles @tucaken/ai-shared and @tucaken/ingestion, then prunes devDependencies.
 FROM node:22-alpine AS builder
 
 WORKDIR /app
@@ -50,12 +50,12 @@ COPY applications/ingestion/src          ./applications/ingestion/src/
 RUN node_modules/.bin/tsc -b applications/shared applications/ingestion --force \
  || [ -f applications/ingestion/dist/run-ingestion.js ]
 
-# Patch @bedrock/shared/package.json so runtime require() resolves to dist/index.js
+# Patch @tucaken/ai-shared/package.json so runtime require() resolves to dist/index.js
 # (the source main field points at src/index.ts which Node cannot execute).
 RUN node -e "const f='applications/shared/package.json';const p=require('./'+f);p.main='dist/index.js';p.types='dist/index.d.ts';require('fs').writeFileSync(f,JSON.stringify(p,null,2));"
 
 # Prune to production-only deps for the runtime layer.
-RUN yarn workspaces focus @bedrock/shared @bedrock/ingestion --production
+RUN yarn workspaces focus @tucaken/ai-shared @tucaken/ingestion --production
 
 # ── Stage 2: Syft binary ─────────────────────────────────────────────────────
 # Official image ships a static binary that runs on alpine/musl.

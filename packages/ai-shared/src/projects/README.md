@@ -10,7 +10,7 @@ rows in Postgres; the LLM never gets to invent a fact the pipeline cannot
 cite.
 
 The folder is organised into seven concern subfolders behind a single public
-barrel (`index.ts`). Consumers import from `@bedrock/shared`; nothing outside
+barrel (`index.ts`). Consumers import from `@tucaken/ai-shared`; nothing outside
 this folder imports an internal file directly.
 
 ```text
@@ -266,7 +266,7 @@ fails the job). Feature flags: `projects.clustering.enabled`,
 
 ## Conventions
 
-- **Barrel-only imports.** External code imports from `@bedrock/shared`
+- **Barrel-only imports.** External code imports from `@tucaken/ai-shared`
   (which re-exports `projects/index.ts`). New modules are born in the
   matching subfolder and re-exported through the root barrel.
 - **RLS.** Writers that run outside the Job's own transaction set

@@ -5,8 +5,8 @@
  * input resume on any error — a failed repair must never void a paid run.
  */
 import { CLAIM_STRENGTH_RULE } from '../../../lib/resume/claim-strength.js';
-import { runAgent, log } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext, StructuredResumeData } from '@bedrock/shared';
+import { runAgent, log } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext, StructuredResumeData } from '@tucaken/ai-shared';
 import { ResumeRewriteSchema, buildEmitResumeTool } from '../../writer/resume-tool-schema.js';
 import type { ResumeViolation, ResumeGuardCtx, VerifiedEmployer } from './types.js';
 

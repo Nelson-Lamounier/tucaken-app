@@ -11,7 +11,7 @@
  * (S2 bridge), profile intelligence (S3 distinctive angle), years-gap
  * framing (S1), and achievement evidence (S3/S4 alternative material).
  */
-import type { StrategistResearchResult, StructuredResumeData } from '@bedrock/shared';
+import type { StrategistResearchResult, StructuredResumeData } from '@tucaken/ai-shared';
 
 /** Everything the summary-agent message builder may read. */
 export interface SummaryMessageInput {

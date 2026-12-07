@@ -1,5 +1,5 @@
 # ── Stage 1: Build ───────────────────────────────────────────────────────────
-# Compiles @bedrock/shared and @bedrock/job-strategist, then prunes devDeps.
+# Compiles @tucaken/ai-shared and @tucaken/job-strategist, then prunes devDeps.
 # Image carries TWO entrypoints (run-pipeline.js, run-coach.js); the K8s Job
 # spec selects which one via its `command:` field.
 FROM node:22-alpine AS builder
@@ -54,7 +54,7 @@ RUN cp -R applications/job-strategist/src/prompts/content applications/job-strat
 
 RUN node -e "const f='applications/shared/package.json';const p=require('./'+f);p.main='dist/index.js';p.types='dist/index.d.ts';require('fs').writeFileSync(f,JSON.stringify(p,null,2));"
 
-RUN yarn workspaces focus @bedrock/shared @bedrock/job-strategist --production
+RUN yarn workspaces focus @tucaken/ai-shared @tucaken/job-strategist --production
 
 # ── Stage 2: Runtime ─────────────────────────────────────────────────────────
 FROM node:22-alpine AS runtime

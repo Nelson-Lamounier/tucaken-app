@@ -31,7 +31,7 @@ import {
     backfillSkillEmbeddings,
     bootstrapK8sObservability,
     pushFinalMetrics,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { Pool } from 'pg';
 
 const obs = bootstrapK8sObservability({ serviceName: 'skill-embedding-backfill' });

@@ -24,7 +24,7 @@ import {
     scoreSkillResolution,
     bootstrapK8sObservability,
     type ResolutionOutcome,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { Pool } from 'pg';
 
 const obs = bootstrapK8sObservability({ serviceName: 'skill-resolution-eval' });

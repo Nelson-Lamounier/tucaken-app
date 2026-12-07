@@ -1,5 +1,5 @@
 /** @format */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 import { gradeResumeAts } from './ats-grader.js';
 

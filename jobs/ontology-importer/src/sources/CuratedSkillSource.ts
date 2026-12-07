@@ -1,6 +1,6 @@
 /** @format */
 import { readFile } from 'node:fs/promises';
-import type { RawImportEntry } from '@bedrock/shared';
+import type { RawImportEntry } from '@tucaken/ai-shared';
 import type { SkillSource } from './SkillSource.js';
 
 /** One curated skill row in the data file. */

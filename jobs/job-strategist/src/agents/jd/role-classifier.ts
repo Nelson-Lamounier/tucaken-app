@@ -1,7 +1,7 @@
 /** @format */
 import { z } from 'zod';
-import { runAgent, log } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext, CompanyType, NewFamily } from '@bedrock/shared';
+import { runAgent, log } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext, CompanyType, NewFamily } from '@tucaken/ai-shared';
 
 const MODEL_ID = process.env['ROLE_CLASSIFIER_MODEL'] ?? 'eu.anthropic.claude-haiku-4-5-20251001-v1:0';
 

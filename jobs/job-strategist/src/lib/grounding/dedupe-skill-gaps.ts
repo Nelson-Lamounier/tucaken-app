@@ -11,7 +11,7 @@
  *      verdict (blocking > significant > minor; isDisqualifying ORed).
  * Pure + total; unknown skills pass through untouched.
  */
-import type { SkillGap } from '@bedrock/shared';
+import type { SkillGap } from '@tucaken/ai-shared';
 
 const SEVERITY_RANK: Record<string, number> = { minor: 0, significant: 1, blocking: 2 };
 

@@ -2,7 +2,7 @@
 import { describe, it, expect } from '@jest/globals';
 import { validateSkillsMembership, deterministicSkills } from '../skills-validate.js';
 import type { SkillsAgentOutput } from '../skills-schema.js';
-import type { JdSignal, SkillEvidenceEntry } from '@bedrock/shared';
+import type { JdSignal, SkillEvidenceEntry } from '@tucaken/ai-shared';
 
 function entry(tool: string, status: 'verified' | 'transferable' | 'gap'): SkillEvidenceEntry {
   return { tool, status, evidenceFiles: [], evidence: '', transferableBridge: '' };

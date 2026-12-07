@@ -17,7 +17,7 @@
  * './resume-guard.js' unchanged. The monolith this replaces had grown past
  * 1,100 lines and its rules repeatedly slipped during review.
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import type { ResumeViolation, ResumeGuardCtx } from './guards/types.js';
 import {
     TITLE_NOUNS, namesGap, leadClusterTokens, findMisplacedSelectedWork,

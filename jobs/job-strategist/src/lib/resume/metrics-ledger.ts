@@ -13,7 +13,7 @@
  * provenance guards enforce rather than fight it.
  */
 import type { Pool } from 'pg';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 /** ISO dates masked before scanning so 2026-07-04 never reads as three numbers. */
 const ISO_DATE = /\b\d{4}-\d{2}-\d{2}\b/g;

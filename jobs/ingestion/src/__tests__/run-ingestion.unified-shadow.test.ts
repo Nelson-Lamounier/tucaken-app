@@ -20,11 +20,11 @@
  * once here, BEFORE requiring `run-ingestion.js`, and spying on the
  * returned `logger` gives access to the exact same instance
  * `run-ingestion.ts`'s module-scope `const log = obs.logger` resolves to,
- * with no need to mock `@bedrock/shared` itself (which would risk a second
+ * with no need to mock `@tucaken/ai-shared` itself (which would risk a second
  * `prom-client` registry instance for the module-scope `Counter`s).
  */
 import { describe, it, expect, jest, beforeEach } from '@jest/globals';
-import { bootstrapK8sObservability } from '@bedrock/shared';
+import { bootstrapK8sObservability } from '@tucaken/ai-shared';
 import type * as RunIngestionModule from '../run-ingestion.js';
 
 const obs = bootstrapK8sObservability({ serviceName: 'run-ingestion-unified-shadow-test' });

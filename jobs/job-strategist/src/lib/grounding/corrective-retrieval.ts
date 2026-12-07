@@ -25,8 +25,8 @@
  * catch and keep the unmodified matching result.
  */
 import type { Pool } from 'pg';
-import type { BasePipelineContext, PartialMatch, SkillGap } from '@bedrock/shared';
-import { runAgent } from '@bedrock/shared';
+import type { BasePipelineContext, PartialMatch, SkillGap } from '@tucaken/ai-shared';
+import { runAgent } from '@tucaken/ai-shared';
 import { classifyGapCauses } from './gap-cause.js';
 
 /** Cap re-queries per run — keeps the pass at pennies (N retrievals + 1 Haiku call). */

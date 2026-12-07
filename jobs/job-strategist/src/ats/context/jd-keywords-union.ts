@@ -5,7 +5,7 @@
  * what it is measured on (no drift). Union of the JD's required skills, tools,
  * and retrieval keywords (deduped, trimmed, non-empty).
  */
-import type { JdSignal } from '@bedrock/shared';
+import type { JdSignal } from '@tucaken/ai-shared';
 
 export function jdAtsKeywords(
     jd: Pick<JdSignal, 'requiredSkills' | 'tools' | 'retrievalKeywords'>,

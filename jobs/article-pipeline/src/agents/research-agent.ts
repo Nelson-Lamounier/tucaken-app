@@ -34,7 +34,7 @@ import {
     type RetrievedPassage,
     type SeoResearch,
     type SuggestedReference,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { RESEARCH_PERSONA_SYSTEM_PROMPT } from '../prompts/research-persona.js';
 import { PGVECTOR_DEPTH } from './retrieval-depth.js';
 import type { Pool } from 'pg';

@@ -1,5 +1,5 @@
 /** @format */
-import type { TechTransferGroup } from '@bedrock/shared';
+import type { TechTransferGroup } from '@tucaken/ai-shared';
 import { formatTechTransferContext } from '../tech-transfer-context.js';
 
 /** Untyped test fixture group — mirrors an ontology component with no relationship-graph metadata. */

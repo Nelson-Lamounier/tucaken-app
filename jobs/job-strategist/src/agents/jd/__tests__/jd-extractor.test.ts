@@ -1,6 +1,6 @@
 /** @format */
-jest.mock('@bedrock/shared', () => ({ runAgent: jest.fn(), log: () => undefined, PiiScrubber: jest.fn().mockImplementation(() => ({ scrub: (s: string) => ({ redacted: s }) })) }));
-import { runAgent } from '@bedrock/shared';
+jest.mock('@tucaken/ai-shared', () => ({ runAgent: jest.fn(), log: () => undefined, PiiScrubber: jest.fn().mockImplementation(() => ({ scrub: (s: string) => ({ redacted: s }) })) }));
+import { runAgent } from '@tucaken/ai-shared';
 import {
     jdRetrievalQueries,
     formatJdExtraction,
@@ -9,7 +9,7 @@ import {
     extractJdSignal,
     extractJobDescription,
 } from '../jd-extractor.js';
-import type { BasePipelineContext, JdSignal } from '@bedrock/shared';
+import type { BasePipelineContext, JdSignal } from '@tucaken/ai-shared';
 
 const mockRun = runAgent as jest.Mock;
 

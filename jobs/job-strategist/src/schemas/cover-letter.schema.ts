@@ -14,4 +14,4 @@ export const CoverLetterSchema = z.object({
     signoff:    z.object({ name: z.string(), email: z.string(), linkedin: z.string(), github: z.string() }),
 });
 
-export type { CoverLetter } from '@bedrock/shared';
+export type { CoverLetter } from '@tucaken/ai-shared';

@@ -17,7 +17,7 @@
  * gap entries are never touched. No embeddings, no I/O — pure + deterministic.
  */
 
-import type { SkillEvidenceEntry } from '@bedrock/shared';
+import type { SkillEvidenceEntry } from '@tucaken/ai-shared';
 import { buildReverseAliasMap, mentionsCanonical, padded } from '../matching/keyword-match.js';
 
 // ---------------------------------------------------------------------------

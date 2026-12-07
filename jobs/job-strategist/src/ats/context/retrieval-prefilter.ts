@@ -9,7 +9,7 @@
  * exists to surface (Bedrock chunks for an OpenAI JD). Pure + deterministic.
  */
 
-import type { RetrievalPrefilter, TechTransferGroup } from '@bedrock/shared';
+import type { RetrievalPrefilter, TechTransferGroup } from '@tucaken/ai-shared';
 import { resolveCanonical } from '../matching/keyword-match.js';
 
 function norm(s: string): string {

@@ -1,5 +1,5 @@
 /** @format */
-import type { TechTransferGroup } from '@bedrock/shared';
+import type { TechTransferGroup } from '@tucaken/ai-shared';
 import { assessmentsToMatching, type SkillAssessment } from '../research-assessment.js';
 
 const a = (over: Partial<SkillAssessment> & Pick<SkillAssessment, 'skill' | 'verdict'>): SkillAssessment => ({ ...over });

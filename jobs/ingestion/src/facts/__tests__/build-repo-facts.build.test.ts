@@ -9,7 +9,7 @@ import { buildRepoFacts, buildRepoFactsBatch } from '../build-repo-facts.js';
 //   - the direct `pool.query` calls inside build-repo-facts.ts (repo row,
 //     tech-evidence aggregate)
 //   - `loadRepoRoleSignals` (also a direct `pool.query`, imported unmocked
-//     from @bedrock/shared, so its real row -> RepoRoleSignals mapping runs)
+//     from @tucaken/ai-shared, so its real row -> RepoRoleSignals mapping runs)
 //   - `RepoFactsRepository.upsert`, which calls `pool.connect()` for its own
 //     transaction (BEGIN / set_config / INSERT / COMMIT)
 // Routing is by a SQL-shape fingerprint per query, not by call order, so the

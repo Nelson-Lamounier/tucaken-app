@@ -19,7 +19,7 @@ import {
     type AgentResult,
     type StrategistAnalysisResult,
     type StrategistPipelineContext,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { STRATEGIST_ANALYSIS_META, STRATEGIST_ANALYSIS_SYSTEM_PROMPT } from '../../prompts/strategist-analysis.js';
 import { buildAnalysisMessage, type AnalysisMessageInput } from './analysis-message.js';
 import { extractArchetypeSelection, extractGapMitigations, extractMetadataFromXml } from './analysis-extractors.js';

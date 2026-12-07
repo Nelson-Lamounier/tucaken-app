@@ -20,7 +20,7 @@
  * Fail-open: contact is additive; any DB error returns null.
  */
 import type { Pool } from 'pg';
-import { log } from '@bedrock/shared';
+import { log } from '@tucaken/ai-shared';
 
 export interface CandidateContact {
     readonly name: string;

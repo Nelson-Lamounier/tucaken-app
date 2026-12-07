@@ -1,5 +1,5 @@
 /** @format */
-import type { RawImportEntry } from '@bedrock/shared';
+import type { RawImportEntry } from '@tucaken/ai-shared';
 
 export type { RawImportEntry };
 
@@ -10,7 +10,7 @@ export interface Source {
     /** Streamed — sources may be large. */
     fetch(): AsyncIterable<RawImportEntry>;
     /** Source-specific category from native metadata (Layer 3), or null. */
-    mapMetadataToCategory?(entry: RawImportEntry): import('@bedrock/shared').OntologyCategory | null;
+    mapMetadataToCategory?(entry: RawImportEntry): import('@tucaken/ai-shared').OntologyCategory | null;
     /** Source-specific pre-filter: true = keep. */
     keep?(entry: RawImportEntry): boolean;
 }

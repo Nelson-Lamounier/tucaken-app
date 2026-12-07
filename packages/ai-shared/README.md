@@ -1,10 +1,10 @@
 <!-- @format -->
 
-# @bedrock/shared
+# @tucaken/ai-shared
 
 The shared workspace library every application in this monorepo builds on.
 It is consumed exclusively through the root barrel (`src/index.ts`, published
-as `@bedrock/shared` with no subpath exports): the data layer, security and
+as `@tucaken/ai-shared` with no subpath exports): the data layer, security and
 sanitisation, caching, observability, the projects domain, and the export
 standards all live here, so each app package stays a thin composition of
 entrypoints over these modules.

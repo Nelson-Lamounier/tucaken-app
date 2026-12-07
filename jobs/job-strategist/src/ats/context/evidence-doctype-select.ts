@@ -15,7 +15,7 @@
  * Pure function — no I/O. Returns `{ docTypes: [], angle: null }` when the JD
  * is neither arch- nor ops-heavy (the caller skips the supplementary pass).
  */
-import type { JdSignal } from '@bedrock/shared';
+import type { JdSignal } from '@tucaken/ai-shared';
 
 /** The canonical docType values this pass ever selects, in the stable order
  *  every non-empty result is filtered/sorted against. */

@@ -16,8 +16,8 @@
  * dropping from the end removes the least relevant content first.
  */
 import { CLAIM_STRENGTH_RULE } from '../../lib/resume/claim-strength.js';
-import { runAgent, log } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext, StructuredResumeData } from '@bedrock/shared';
+import { runAgent, log } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext, StructuredResumeData } from '@tucaken/ai-shared';
 import { ResumeRewriteSchema, buildEmitResumeTool } from '../../agents/writer/resume-tool-schema.js';
 import type { ResumeViolation } from '../../agents/quality/resume-guard.js';
 import { preserveExperienceRoster } from '../../agents/quality/resume-guard.js';

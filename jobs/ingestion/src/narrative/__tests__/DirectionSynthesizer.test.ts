@@ -1,5 +1,5 @@
 import { DirectionSynthesizer } from '../DirectionSynthesizer.js';
-import type { UserProfileRollup } from '@bedrock/shared';
+import type { UserProfileRollup } from '@tucaken/ai-shared';
 
 const rollup = {
   version: 1,

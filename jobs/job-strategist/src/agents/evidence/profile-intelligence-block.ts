@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
-import { RdsUserProfileRollupRepository, formatProfileIntelligence, log } from '@bedrock/shared';
+import { RdsUserProfileRollupRepository, formatProfileIntelligence, log } from '@tucaken/ai-shared';
 
 /**
  * Load + format the candidate's "Profile Intelligence" (the code-grounded

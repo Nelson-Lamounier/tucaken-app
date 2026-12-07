@@ -16,9 +16,9 @@
  * FAIL-OPEN: empty ledger or any error → the input resume, unchanged.
  */
 
-import { runAgent, log } from '@bedrock/shared';
+import { runAgent, log } from '@tucaken/ai-shared';
 import { CLAIM_STRENGTH_RULE } from '../../lib/resume/claim-strength.js';
-import type { AgentConfig, BasePipelineContext, StructuredResumeData } from '@bedrock/shared';
+import type { AgentConfig, BasePipelineContext, StructuredResumeData } from '@tucaken/ai-shared';
 import { ResumeRewriteSchema, buildEmitResumeTool } from '../writer/resume-tool-schema.js';
 
 const MODEL_ID = process.env['SURFACE_KEYWORDS_MODEL'] ?? 'eu.anthropic.claude-haiku-4-5-20251001-v1:0';

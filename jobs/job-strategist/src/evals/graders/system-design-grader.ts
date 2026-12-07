@@ -1,7 +1,7 @@
 /** @format */
 import { mkResult } from '../graders.js';
 import type { Grader } from '../graders.js';
-import type { ConcernCoverage, SystemDesignWalkthroughCard } from '@bedrock/shared';
+import type { ConcernCoverage, SystemDesignWalkthroughCard } from '@tucaken/ai-shared';
 
 /** Every JD-relevant concern must have a card. */
 function coverageFailures(coverage: ConcernCoverage, cards: readonly SystemDesignWalkthroughCard[]): string[] {

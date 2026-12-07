@@ -1,5 +1,5 @@
 /** @format */
-import type { ImportRunCounts } from '@bedrock/shared';
+import type { ImportRunCounts } from '@tucaken/ai-shared';
 
 /** One-line human summary of a run. */
 export function formatRunSummary(source: string, counts: ImportRunCounts): string {

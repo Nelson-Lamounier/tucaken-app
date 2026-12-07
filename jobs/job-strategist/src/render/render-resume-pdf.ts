@@ -1,5 +1,5 @@
 /** @format */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 import { loadReactPdf } from './react-pdf.js';
 import { buildResumeElement } from './resume-pdf/build-resume-element.js';

@@ -22,7 +22,7 @@ import {
 import type { Pool } from 'pg';
 import type { ResumeExperience } from './bedrock/extract-career.js';
 import type { EnrichedRoleData } from './bedrock/enrich-role.js';
-import { recordBedrockCost, PiiScrubber, jobLogger } from '@bedrock/shared';
+import { recordBedrockCost, PiiScrubber, jobLogger } from '@tucaken/ai-shared';
 
 const piiScrubber = new PiiScrubber();
 const log = jobLogger();

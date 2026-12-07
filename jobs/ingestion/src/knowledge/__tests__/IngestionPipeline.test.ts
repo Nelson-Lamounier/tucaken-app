@@ -24,7 +24,7 @@ import type {
     RawChunk,
     SimilarityResult,
     UpsertBatchResult,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node';
 import { InMemorySpanExporter, SimpleSpanProcessor } from '@opentelemetry/sdk-trace-base';
 import { trace, context } from '@opentelemetry/api';

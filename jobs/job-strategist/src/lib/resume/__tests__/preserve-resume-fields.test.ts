@@ -1,6 +1,6 @@
 /** @format */
 import { preserveResumeFields } from '../preserve-resume-fields.js';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 const original = {
 	summary: 's',

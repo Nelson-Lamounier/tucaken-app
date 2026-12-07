@@ -1,6 +1,6 @@
 # ── Stage 1: Build ───────────────────────────────────────────────────────────
-# Compiles @bedrock/shared and @repo/public-api, then prunes devDeps.
-# public-api imports @bedrock/shared (workspace:*), so the whole workspace
+# Compiles @tucaken/ai-shared and @tucaken/public-api, then prunes devDeps.
+# public-api imports @tucaken/ai-shared (workspace:*), so the whole workspace
 # graph's manifests are needed for `yarn install`, and shared must be built
 # before public-api's tsc can resolve its types. Mirrors the proven
 # applications/job-strategist/Dockerfile pattern.
@@ -41,16 +41,16 @@ COPY applications/shared/src           ./applications/shared/src/
 COPY api/public-api/tsconfig.json      ./api/public-api/
 COPY api/public-api/src                ./api/public-api/src/
 
-# Build @bedrock/shared first (project reference), then public-api. Gate the
+# Build @tucaken/ai-shared first (project reference), then public-api. Gate the
 # shared build on dist emission rather than tsc exit code (rootDir diagnostics
 # from path mapping are non-fatal for emit).
 RUN node_modules/.bin/tsc -b applications/shared --force \
  || [ -f applications/shared/dist/index.js ]
 RUN node -e "const f='applications/shared/package.json';const p=require('./'+f);p.main='dist/index.js';p.types='dist/index.d.ts';require('fs').writeFileSync(f,JSON.stringify(p,null,2));"
-RUN yarn workspace @repo/public-api build
+RUN yarn workspace @tucaken/public-api build
 
 # Prune to production-only deps for the runtime layer.
-RUN yarn workspaces focus @bedrock/shared @repo/public-api --production
+RUN yarn workspaces focus @tucaken/ai-shared @tucaken/public-api --production
 
 # ── Stage 2: Runtime ─────────────────────────────────────────────────────────
 FROM node:22-alpine AS runtime
@@ -60,8 +60,8 @@ RUN addgroup -S appgroup && adduser -S appuser -G appgroup -u 1001
 
 WORKDIR /app
 
-# Compiled output for public-api + its workspace dependency @bedrock/shared,
-# plus the hoisted node_modules (which symlinks @bedrock/shared → applications/shared).
+# Compiled output for public-api + its workspace dependency @tucaken/ai-shared,
+# plus the hoisted node_modules (which symlinks @tucaken/ai-shared → applications/shared).
 COPY --from=builder --chown=appuser:appgroup /app/api/public-api/dist         ./api/public-api/dist
 COPY --from=builder --chown=appuser:appgroup /app/api/public-api/package.json ./api/public-api/
 COPY --from=builder --chown=appuser:appgroup /app/applications/shared/dist         ./applications/shared/dist

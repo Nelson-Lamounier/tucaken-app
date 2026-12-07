@@ -1,5 +1,5 @@
 import { DiagnosticNarrator } from '../DiagnosticNarrator.js';
-import type { DiagnosticComputed } from '@bedrock/shared';
+import type { DiagnosticComputed } from '@tucaken/ai-shared';
 
 const computed = {
   overall: 78,

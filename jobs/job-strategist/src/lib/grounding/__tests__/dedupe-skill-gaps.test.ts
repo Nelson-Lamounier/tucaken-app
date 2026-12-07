@@ -1,6 +1,6 @@
 /** @format */
 import { dedupeSkillGaps } from '../dedupe-skill-gaps.js';
-import type { SkillGap } from '@bedrock/shared';
+import type { SkillGap } from '@tucaken/ai-shared';
 
 const gap = (skill: string, over: Partial<SkillGap> = {}): SkillGap =>
 	({ skill, gapType: 'hard', impactSeverity: 'significant', disqualifyingAssessment: 'no', ...over }) as SkillGap;

@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
 import { buildCoverLetterMessage, type CoverLetterMessageInput } from '../cover-letter-message.js';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 const resumeBody = (): StructuredResumeData =>
     ({

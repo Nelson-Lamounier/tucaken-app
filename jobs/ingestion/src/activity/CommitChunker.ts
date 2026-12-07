@@ -26,8 +26,8 @@
  *   sets explicit tags + file_type instead.
  */
 
-import type { RepoCommit, RawChunk } from '@bedrock/shared';
-import { COMMIT_HISTORY_PATH_PREFIX } from '@bedrock/shared';
+import type { RepoCommit, RawChunk } from '@tucaken/ai-shared';
+import { COMMIT_HISTORY_PATH_PREFIX } from '@tucaken/ai-shared';
 export { COMMIT_HISTORY_PATH_PREFIX }; // preserve existing export surface
 
 // =============================================================================

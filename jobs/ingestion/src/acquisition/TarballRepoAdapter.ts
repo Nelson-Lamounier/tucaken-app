@@ -35,7 +35,7 @@ import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-import { RepoNotFoundError } from '@bedrock/shared';
+import { RepoNotFoundError } from '@tucaken/ai-shared';
 
 import type {
     IRepoAdapter,

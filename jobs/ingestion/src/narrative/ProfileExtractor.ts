@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import { trace, SpanStatusCode } from '@opentelemetry/api';
 import { z } from 'zod';
-import { runAgent, recordBedrockCost } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext } from '@bedrock/shared';
+import { runAgent, recordBedrockCost } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext } from '@tucaken/ai-shared';
 import type { Pool } from 'pg';
 import type { ProfileInputBundle } from './ProfileInputCollector.js';
 

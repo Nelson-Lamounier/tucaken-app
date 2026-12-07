@@ -32,8 +32,8 @@ import {
     recordInvocationToRds,
     runClusteringOrchestration,
     withWorkflowTrace,
-} from '@bedrock/shared';
-import type { BasePipelineContext } from '@bedrock/shared';
+} from '@tucaken/ai-shared';
+import type { BasePipelineContext } from '@tucaken/ai-shared';
 
 import { parseClusteringEnv } from './env-clustering.js';
 import { getPool, closePool } from './lib/db/pg.js';

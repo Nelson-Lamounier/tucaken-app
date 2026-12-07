@@ -15,7 +15,7 @@
  * release the client in `finally` — all handled by the shared helper.
  */
 import type { Pool } from 'pg';
-import { withUserRls, type ProjectComponentKind } from '@bedrock/shared';
+import { withUserRls, type ProjectComponentKind } from '@tucaken/ai-shared';
 
 import type { RepoFactsPayload } from '../facts/build-repo-facts.js';
 

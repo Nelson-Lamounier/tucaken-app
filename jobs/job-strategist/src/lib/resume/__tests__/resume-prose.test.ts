@@ -1,6 +1,6 @@
 import { describe, it, expect } from '@jest/globals';
 import { extractResumeProseSections } from '../resume-prose.js';
-import type { StructuredResumeData, CoverLetter } from '@bedrock/shared';
+import type { StructuredResumeData, CoverLetter } from '@tucaken/ai-shared';
 
 const RESUME = {
     profile: { name: 'X', title: 'Eng', email: 'x@y.z', location: 'Dublin' },

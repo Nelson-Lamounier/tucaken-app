@@ -6,7 +6,7 @@
  * achievements, project descriptions, cover letter). Short structural fields
  * (titles, dates, names) are skipped — they aren't prose.
  */
-import type { StructuredResumeData, CoverLetter, ProseSection, ProseRegister } from '@bedrock/shared';
+import type { StructuredResumeData, CoverLetter, ProseSection, ProseRegister } from '@tucaken/ai-shared';
 
 function push(out: ProseSection[], location: string, register: ProseRegister, v: unknown): void {
     if (typeof v === 'string' && v.trim().length > 0) {

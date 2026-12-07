@@ -1,6 +1,6 @@
 /**
  * @format
- * Shared observability bootstrap for K8s workloads in @bedrock/shared.
+ * Shared observability bootstrap for K8s workloads in @tucaken/ai-shared.
  *
  * Used by:
  *   - applications/platform-job-watcher  (long-running Deployment)

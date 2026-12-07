@@ -14,7 +14,7 @@
 
 import { z } from 'zod';
 import type { SystemContentBlock } from '@aws-sdk/client-bedrock-runtime';
-import { BaseAgent, parseJsonResponse, log } from '@bedrock/shared';
+import { BaseAgent, parseJsonResponse, log } from '@tucaken/ai-shared';
 import { BLOG_PERSONA_SYSTEM_PROMPT } from '../prompts/blog-persona.js';
 import { WRITER_CORE_BLOCKS } from '../prompts/writer-core-prompt.js';
 import { selectArchetype } from '../prompts/archetypes.js';
@@ -28,7 +28,7 @@ import type {
     ShotListItem,
     SuggestedReference,
     WriterResult,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 
 // =============================================================================
 // INPUT TYPE

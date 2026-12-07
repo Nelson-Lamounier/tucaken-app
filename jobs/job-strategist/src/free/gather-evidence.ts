@@ -6,8 +6,8 @@
  * NO matcher, NO skill-evidence ledger.
  */
 import type { Pool } from 'pg';
-import { TechnologyOntologyRepository } from '@bedrock/shared';
-import type { JdSignal } from '@bedrock/shared';
+import { TechnologyOntologyRepository } from '@tucaken/ai-shared';
+import type { JdSignal } from '@tucaken/ai-shared';
 import type { StrategistEnv } from '../env.js';
 import { jdRetrievalQueries } from '../agents/jd/jd-extractor.js';
 import { loadProjectEvidenceBlock } from '../agents/evidence/project-evidence-block.js';

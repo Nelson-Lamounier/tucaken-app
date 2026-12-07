@@ -38,7 +38,7 @@ COPY applications/shared/src           ./applications/shared/src/
 
 RUN node_modules/.bin/tsc -b applications/resume-import-processor
 
-RUN yarn workspaces focus @bedrock/resume-import-processor --production
+RUN yarn workspaces focus @tucaken/resume-import-processor --production
 
 # ── Stage 2: Runtime ─────────────────────────────────────────────────────────
 FROM node:22-alpine AS runtime
@@ -50,7 +50,7 @@ WORKDIR /app
 COPY --from=builder --chown=appuser:appgroup /app/applications/resume-import-processor/dist     ./applications/resume-import-processor/dist
 COPY --from=builder --chown=appuser:appgroup /app/applications/resume-import-processor/package.json ./applications/resume-import-processor/
 COPY --from=builder --chown=appuser:appgroup /app/node_modules                                  ./node_modules
-# @bedrock/shared is a workspace package — node_modules symlink resolves to this path
+# @tucaken/ai-shared is a workspace package — node_modules symlink resolves to this path
 COPY --from=builder --chown=appuser:appgroup /app/applications/shared/dist                      ./applications/shared/dist
 COPY --from=builder --chown=appuser:appgroup /app/applications/shared/package.json              ./applications/shared/package.json
 

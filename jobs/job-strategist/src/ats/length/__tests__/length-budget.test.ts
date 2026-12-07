@@ -1,11 +1,11 @@
 /** @format */
-jest.mock('@bedrock/shared', () => ({
-    ...jest.requireActual('@bedrock/shared'),
+jest.mock('@tucaken/ai-shared', () => ({
+    ...jest.requireActual('@tucaken/ai-shared'),
     runAgent: jest.fn(),
     log: () => undefined,
 }));
-import { runAgent } from '@bedrock/shared';
-import type { StructuredResumeData } from '@bedrock/shared';
+import { runAgent } from '@tucaken/ai-shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import { LENGTH_BUDGET, measureResume, hardTrim, applyLengthBudget, applyProjectsHighlightBudget, resolveModelId } from '../length-budget.js';
 import { restoreProjectHighlights } from '../../../agents/quality/relocate-project-experience.js';
 

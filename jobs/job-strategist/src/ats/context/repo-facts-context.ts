@@ -16,7 +16,7 @@
  *
  * Pure function — no I/O. Returns '' when no repo is eligible.
  */
-import type { RepoFactRow, RepoFactsPayload, RepoFactEntry, RepoFactConceptEntry } from '@bedrock/shared';
+import type { RepoFactRow, RepoFactsPayload, RepoFactEntry, RepoFactConceptEntry } from '@tucaken/ai-shared';
 
 export type { RepoFactRow, RepoFactsPayload, RepoFactEntry, RepoFactConceptEntry };
 

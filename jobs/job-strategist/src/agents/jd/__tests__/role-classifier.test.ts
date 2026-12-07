@@ -1,6 +1,6 @@
 /** @format */
-jest.mock('@bedrock/shared', () => ({ runAgent: jest.fn(), log: () => undefined }));
-import { runAgent } from '@bedrock/shared';
+jest.mock('@tucaken/ai-shared', () => ({ runAgent: jest.fn(), log: () => undefined }));
+import { runAgent } from '@tucaken/ai-shared';
 import { classifyRole } from '../role-classifier.js';
 
 const KNOWN = ['technical-support', 'sre'];

@@ -1,7 +1,7 @@
 /** @format */
 import { stageFocusGrader } from './stage-focus-grader.js';
 import type { EvalInput } from '../graders.js';
-import type { InterviewCoachResult, SkillCandidateSet } from '@bedrock/shared';
+import type { InterviewCoachResult, SkillCandidateSet } from '@tucaken/ai-shared';
 
 const withCands: SkillCandidateSet[] = [
     { jdSkill: 'K8s', candidates: [{ projectId: 'p1', projectName: 'A', source: 'component', tier: 'demonstrated', id: 'c1', label: 'EKS' }] },

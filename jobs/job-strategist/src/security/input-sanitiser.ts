@@ -3,15 +3,15 @@
  * Input Sanitiser — Deprecated Facade
  *
  * ⚠️  DEPRECATED: This module is a compatibility shim. All consumers
- * should import `InputSanitiser` from `@bedrock/shared`
- * (or `@bedrock/shared`).
+ * should import `InputSanitiser` from `@tucaken/ai-shared`
+ * (or `@tucaken/ai-shared`).
  *
  * Preserved temporarily for any transient imports during migration.
  * Will be removed in the next cleanup pass.
  */
 
-import { InputSanitiser, InputSanitisationError } from '@bedrock/shared';
-import type { SanitisationResult, PiiPattern } from '@bedrock/shared';
+import { InputSanitiser, InputSanitisationError } from '@tucaken/ai-shared';
+import type { SanitisationResult, PiiPattern } from '@tucaken/ai-shared';
 
 /**
  * PII patterns specific to job description inputs.
@@ -29,7 +29,7 @@ const _sanitiser = new InputSanitiser({
 });
 
 /**
- * @deprecated Use `new InputSanitiser({ ... }).sanitiseWithWarnings()` from `@bedrock/shared`.
+ * @deprecated Use `new InputSanitiser({ ... }).sanitiseWithWarnings()` from `@tucaken/ai-shared`.
  */
 export function sanitiseInput(raw: string): SanitisationResult {
     return _sanitiser.sanitiseWithWarnings(raw);

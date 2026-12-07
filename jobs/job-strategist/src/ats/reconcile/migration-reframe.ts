@@ -17,8 +17,8 @@
  * achievement and presenting the successor as current. No new facts; fail-open.
  */
 
-import { runAgent, log } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext, StructuredResumeData } from '@bedrock/shared';
+import { runAgent, log } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext, StructuredResumeData } from '@tucaken/ai-shared';
 import { buildReverseAliasMap, mentionsCanonical } from '../matching/keyword-match.js';
 import { peerPredecessorStillCurrent } from '../grounding/succeeds-edges.js';
 import { ResumeRewriteSchema, buildEmitResumeTool } from '../../agents/writer/resume-tool-schema.js';

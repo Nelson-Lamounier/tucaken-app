@@ -42,7 +42,7 @@ import type {
     GitHubRepoMeta,
 } from './IRepoAdapter.js';
 
-import { RepoNotFoundError, GitHubResponseShapeError } from '@bedrock/shared';
+import { RepoNotFoundError, GitHubResponseShapeError } from '@tucaken/ai-shared';
 
 // =============================================================================
 // INTERNAL TYPES — GitHub API response shapes

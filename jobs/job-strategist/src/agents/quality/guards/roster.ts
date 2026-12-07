@@ -3,7 +3,7 @@
  * Experience roster invariant (deterministic): no pass may REMOVE an
  * experience role.
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import type { ResumeViolation } from './types.js';
 import { nameVariants } from './text.js';
 

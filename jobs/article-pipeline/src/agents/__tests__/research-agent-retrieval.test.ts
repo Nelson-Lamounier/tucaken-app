@@ -1,15 +1,15 @@
 import { describe, it, expect, jest, beforeEach, afterEach } from '@jest/globals';
 import type { Pool } from 'pg';
-import type { runAgent as RunAgentFn } from '@bedrock/shared';
+import type { runAgent as RunAgentFn } from '@tucaken/ai-shared';
 
-// ─── Mock @bedrock/shared PgVectorRetriever ───────────────────────────────────
+// ─── Mock @tucaken/ai-shared PgVectorRetriever ───────────────────────────────────
 
 const mockRetrieve = jest.fn<() => Promise<unknown[]>>().mockResolvedValue([]);
 const MockPgVectorRetriever = jest.fn().mockImplementation(() => ({ retrieve: mockRetrieve }));
 const MockTitanEmbeddingProvider = jest.fn().mockImplementation(() => ({}));
 
-jest.mock('@bedrock/shared', () => {
-    const actual = jest.requireActual<Record<string, unknown>>('@bedrock/shared');
+jest.mock('@tucaken/ai-shared', () => {
+    const actual = jest.requireActual<Record<string, unknown>>('@tucaken/ai-shared');
     return {
         ...actual,
         PgVectorRetriever:       MockPgVectorRetriever,
@@ -62,7 +62,7 @@ const REQUIRED_ENV: Record<string, string> = {
 Object.assign(process.env, REQUIRED_ENV);
 
 import { executeResearchAgent } from '../research-agent.js';
-import type { PipelineContext } from '@bedrock/shared';
+import type { PipelineContext } from '@tucaken/ai-shared';
 
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
 
@@ -165,7 +165,7 @@ describe('executeResearchAgent — retrieval source', () => {
         };
         mockRetrieve.mockResolvedValueOnce([retrievedPassage]);
 
-        const { runAgent } = jest.requireMock<{ runAgent: jest.MockedFunction<typeof RunAgentFn> }>('@bedrock/shared');
+        const { runAgent } = jest.requireMock<{ runAgent: jest.MockedFunction<typeof RunAgentFn> }>('@tucaken/ai-shared');
 
         let passageTextFound = false;
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -223,7 +223,7 @@ describe('executeResearchAgent — retrieval source', () => {
 
         const { runAgent } = jest.requireMock<{
             runAgent: jest.MockedFunction<typeof RunAgentFn>;
-        }>('@bedrock/shared');
+        }>('@tucaken/ai-shared');
 
         let capturedPreviousVersionContent: string | undefined;
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -278,7 +278,7 @@ describe('executeResearchAgent — retrieval source', () => {
 
         const { runAgent } = jest.requireMock<{
             runAgent: jest.MockedFunction<typeof RunAgentFn>;
-        }>('@bedrock/shared');
+        }>('@tucaken/ai-shared');
 
         let capturedUserMessage = '';
         // eslint-disable-next-line @typescript-eslint/no-explicit-any

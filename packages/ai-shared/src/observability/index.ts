@@ -1,6 +1,6 @@
 /**
  * @format
- * Re-exports for the observability sub-namespace under @bedrock/shared.
+ * Re-exports for the observability sub-namespace under @tucaken/ai-shared.
  */
 
 export { bootstrapK8sObservability, type ObservabilityHandle, type BootstrapOptions } from './k8s';

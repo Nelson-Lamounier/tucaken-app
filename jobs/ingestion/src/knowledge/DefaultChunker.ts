@@ -19,7 +19,7 @@
  *   DefaultChunker remains the safe fallback for any file type.
  */
 
-import type { RawChunk } from '@bedrock/shared';
+import type { RawChunk } from '@tucaken/ai-shared';
 import type { IChunker } from './IChunker.js';
 
 export interface DefaultChunkerConfig {

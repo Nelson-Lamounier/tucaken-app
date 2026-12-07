@@ -1,11 +1,11 @@
 /** @format */
 
 import { z } from 'zod';
-import { runAgent, log, normalizeProse } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext, CoverLetter } from '@bedrock/shared';
+import { runAgent, log, normalizeProse } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext, CoverLetter } from '@tucaken/ai-shared';
 
-export type { CoverLetter } from '@bedrock/shared';
-export type { CoverLetterSignoff } from '@bedrock/shared';
+export type { CoverLetter } from '@tucaken/ai-shared';
+export type { CoverLetterSignoff } from '@tucaken/ai-shared';
 
 export interface CoverLetterViolation { code: string; detail: string; }
 

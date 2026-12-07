@@ -11,7 +11,7 @@
  * `distinctiveTokens`. No Bedrock call - pure, deterministic checks against a
  * fixed SkillsEvalInput.
  */
-import type { SkillEvidenceEntry } from '@bedrock/shared';
+import type { SkillEvidenceEntry } from '@tucaken/ai-shared';
 import { matchTier1 } from '../../ats/matching/keyword-match.js';
 import { validateSkillsMembership } from '../../agents/writer/skills-validate.js';
 import type { SkillsAgentOutput } from '../../agents/writer/skills-schema.js';

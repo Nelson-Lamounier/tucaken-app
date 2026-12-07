@@ -14,9 +14,9 @@
  * FAIL-OPEN: any error (or empty input) → the input resume, unchanged.
  */
 
-import { runAgent, log } from '@bedrock/shared';
+import { runAgent, log } from '@tucaken/ai-shared';
 import { CLAIM_STRENGTH_RULE } from '../../lib/resume/claim-strength.js';
-import type { AgentConfig, BasePipelineContext, StructuredResumeData, SkillEvidenceEntry } from '@bedrock/shared';
+import type { AgentConfig, BasePipelineContext, StructuredResumeData, SkillEvidenceEntry } from '@tucaken/ai-shared';
 import { ResumeRewriteSchema, buildEmitResumeTool } from '../writer/resume-tool-schema.js';
 import { citableFiles } from '../../ats/grounding/tool-evidence-retrieval.js';
 import { stripInstructionMetrics } from '../../ats/grounding/number-provenance.js';

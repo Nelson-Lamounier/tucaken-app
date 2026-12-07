@@ -1,5 +1,5 @@
-import type { RepoFile } from '@bedrock/shared';
-import { PiiScrubber, RepoNotFoundError } from '@bedrock/shared';
+import type { RepoFile } from '@tucaken/ai-shared';
+import { PiiScrubber, RepoNotFoundError } from '@tucaken/ai-shared';
 import type { IRepoAdapter } from '../acquisition/IRepoAdapter.js';
 import type { FileFetchCache } from '../util/FileFetchCache.js';
 

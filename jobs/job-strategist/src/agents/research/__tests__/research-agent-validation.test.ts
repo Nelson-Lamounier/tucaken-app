@@ -6,7 +6,7 @@
 // research-agent.ts throws at module load if RESEARCH_MODEL is unset (CDK
 // contract). Set it before the dynamic import.
 import type { validateResearchResult as ValidateResearchResultFn, executeResearchAgent as ExecuteResearchAgentFn } from '../research-agent.js';
-import type { JdSignal } from '@bedrock/shared';
+import type { JdSignal } from '@tucaken/ai-shared';
 
 process.env['RESEARCH_MODEL'] = 'eu.anthropic.claude-haiku-4-5-20251001-v1:0';
 
@@ -229,8 +229,8 @@ describe('executeResearchAgent KB-matcher contract', () => {
             process.env['RESEARCH_MODEL'] = 'eu.anthropic.claude-haiku-4-5-20251001-v1:0';
             process.env['RERANKER_DISABLED'] = '1';
 
-            jest.mock('@bedrock/shared', () => {
-                const actual = jest.requireActual<Record<string, unknown>>('@bedrock/shared');
+            jest.mock('@tucaken/ai-shared', () => {
+                const actual = jest.requireActual<Record<string, unknown>>('@tucaken/ai-shared');
                 return {
                     ...actual,
                     runAgent: mockRunAgent,

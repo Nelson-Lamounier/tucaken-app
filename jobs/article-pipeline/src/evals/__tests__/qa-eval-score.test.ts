@@ -1,6 +1,6 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
-import type { QaValidationResult, DimensionResult } from '@bedrock/shared';
+import type { QaValidationResult, DimensionResult } from '@tucaken/ai-shared';
 
 import { scoreQaCase, aggregate, passesGate, formatReport, type QaGoldenCase } from '../qa-eval-score.js';
 

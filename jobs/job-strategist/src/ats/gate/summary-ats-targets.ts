@@ -1,5 +1,5 @@
 /** @format */
-import type { SkillEvidenceEntry } from '@bedrock/shared';
+import type { SkillEvidenceEntry } from '@tucaken/ai-shared';
 import { matchTier1 } from '../matching/keyword-match.js';
 
 export interface SummaryAtsTarget {

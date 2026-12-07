@@ -1,7 +1,7 @@
 /** @format */
 import { finalGrader } from './final-grader.js';
 import type { EvalInput } from '../graders.js';
-import type { InterviewCoachResult } from '@bedrock/shared';
+import type { InterviewCoachResult } from '@tucaken/ai-shared';
 
 const baseInput = (): EvalInput =>
     ({ analysisXml: '<x/>', candidateSets: [], stage: 'final' } as unknown as EvalInput);

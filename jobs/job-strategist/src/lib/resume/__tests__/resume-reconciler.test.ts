@@ -8,7 +8,7 @@
  */
 import { describe, it, expect } from '@jest/globals';
 import { reconcileResume } from '../resume-reconciler.js';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 const baseResume = (overrides: Partial<StructuredResumeData> = {}): StructuredResumeData => ({
     profile: { name: 'Nelson Lamounier', title: 'Cloud Engineer', email: 'n@example.com', location: 'Remote' },

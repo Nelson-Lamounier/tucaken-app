@@ -4,14 +4,14 @@
  *
  * Calls Claude via InvokeModelCommand with forced tool_use to extract
  * the resume text into StructuredResumeData format. Uses the same
- * tool_use pattern as BedrockChunkEnricher in @bedrock/shared.
+ * tool_use pattern as BedrockChunkEnricher in @tucaken/ai-shared.
  *
  * Returns the structured data for immediate persistence.
  * Enrichment (Tavily research per role) runs separately in a second pass.
  */
 import { z } from 'zod';
-import { PiiScrubber, runAgent } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext } from '@bedrock/shared';
+import { PiiScrubber, runAgent } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext } from '@tucaken/ai-shared';
 
 const piiScrubber = new PiiScrubber();
 

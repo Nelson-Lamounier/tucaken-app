@@ -27,8 +27,8 @@
  * Pure + deterministic. No LLM. FAIL-SAFE: no groups → no change.
  */
 
-import type { ResearchMatching, VerifiedMatch, PartialMatch, TechTransferGroup } from '@bedrock/shared';
-import { log } from '@bedrock/shared';
+import type { ResearchMatching, VerifiedMatch, PartialMatch, TechTransferGroup } from '@tucaken/ai-shared';
+import { log } from '@tucaken/ai-shared';
 import { buildReverseAliasMap, mentionsCanonical, padded } from '../matching/keyword-match.js';
 
 /** Directory names that mark a doc as ILLUSTRATIVE (a pattern reference), not authored evidence. */

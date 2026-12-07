@@ -8,7 +8,7 @@ import type {
     DirectionJson,
     ReconciliationJson,
     DiagnosticInputs,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 
 const baseRollup = {
     version: 1,

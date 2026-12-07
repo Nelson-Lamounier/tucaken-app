@@ -38,8 +38,8 @@ import {
     loadRepoRoleSignals,
     recomputeConfirmedProjectComponents,
     withUserRls,
-} from '@bedrock/shared';
-import type { BasePipelineContext } from '@bedrock/shared';
+} from '@tucaken/ai-shared';
+import type { BasePipelineContext } from '@tucaken/ai-shared';
 
 import { parseCaseStudyEnv } from './env-case-study.js';
 import { getPool, closePool } from './lib/db/pg.js';

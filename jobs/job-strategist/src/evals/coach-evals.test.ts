@@ -14,7 +14,7 @@ import { honestyGrader } from './graders/honesty-grader.js';
 import { systemDesignGrader } from './graders/system-design-grader.js';
 import { barRaiserGrader } from './graders/bar-raiser-grader.js';
 import { finalGrader } from './graders/final-grader.js';
-import type { InterviewCoachResult } from '@bedrock/shared';
+import type { InterviewCoachResult } from '@tucaken/ai-shared';
 
 const GRADERS = [schemaGrader, groundingGrader, stageFocusGrader, honestyGrader, systemDesignGrader, barRaiserGrader, finalGrader];
 const FIXTURES = [

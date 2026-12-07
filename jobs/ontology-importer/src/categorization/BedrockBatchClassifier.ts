@@ -1,8 +1,8 @@
 /** @format */
 import { BedrockClient, CreateModelInvocationJobCommand, GetModelInvocationJobCommand, StopModelInvocationJobCommand } from '@aws-sdk/client-bedrock';
 import { S3Client, PutObjectCommand, GetObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
-import type { RawImportEntry, OntologyCategory, CategorizationResult } from '@bedrock/shared';
-import { ONTOLOGY_CATEGORIES } from '@bedrock/shared';
+import type { RawImportEntry, OntologyCategory, CategorizationResult } from '@tucaken/ai-shared';
+import { ONTOLOGY_CATEGORIES } from '@tucaken/ai-shared';
 
 export const MODEL_ID_DEFAULT = 'anthropic.claude-haiku-4-5-20251001-v1:0';
 

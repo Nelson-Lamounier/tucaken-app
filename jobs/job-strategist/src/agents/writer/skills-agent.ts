@@ -15,7 +15,7 @@ import {
     type AgentName,
     type AgentResult,
     type StrategistPipelineContext,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { STRATEGIST_SKILLS_META, STRATEGIST_SKILLS_SYSTEM_PROMPT } from '../../prompts/strategist-skills.js';
 import { SkillsAgentOutputSchema, SKILLS_EMIT_INPUT_SCHEMA, type SkillsAgentOutput } from './skills-schema.js';
 import { buildSkillsMessage, type SkillsMessageInput } from './skills-message.js';

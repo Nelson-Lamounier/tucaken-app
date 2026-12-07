@@ -1,6 +1,6 @@
 /** @format */
 import {classifyLanes, attachSourceLanes, repoOfFile, type LaneIndex, expandLaneNeedles, mergeRepoLane } from '../evidence-lane.js';
-import type { SkillEvidenceEntry } from '@bedrock/shared';
+import type { SkillEvidenceEntry } from '@tucaken/ai-shared';
 
 const entry = (over: Partial<SkillEvidenceEntry>): SkillEvidenceEntry => ({
     tool: 'x',

@@ -13,7 +13,7 @@
  * survives in any scrubbed field. Pure + deterministic — no I/O, no model.
  */
 
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 const NUMBER_TOKEN = /\d+(?:\.\d+)?/g;
 

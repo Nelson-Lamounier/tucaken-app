@@ -1,7 +1,7 @@
 /** @format */
 import { mkResult } from '../graders.js';
 import type { Grader } from '../graders.js';
-import type { BarRaiserPrinciple, BarRaiserStory } from '@bedrock/shared';
+import type { BarRaiserPrinciple, BarRaiserStory } from '@tucaken/ai-shared';
 
 /**
  * Deterministic honesty-calibration grader for the bar-raiser stage (CLAUDE.md §5).

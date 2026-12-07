@@ -8,7 +8,7 @@
  * vice versa. No Bedrock call - pure, deterministic checks against a fixed
  * SummaryEvalInput.
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import { namesGap } from '../../agents/quality/guards/summary-rules.js';
 import { numbersIn } from '../../agents/quality/guards/text.js';
 import { mkResult, type GraderResult } from '../graders.js';

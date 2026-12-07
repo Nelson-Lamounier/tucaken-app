@@ -13,7 +13,7 @@ import type { IRepoAdapter, RepoFile, RepoCommit, RepoPullRequest, CommitDetail 
 import type { IFileFilter } from '../knowledge/IFileFilter.js';
 import type { ChunkerRegistry } from '../knowledge/ChunkerRegistry.js';
 import type { IngestionPipeline } from '../knowledge/IngestionPipeline.js';
-import type { RawChunk, IngestionReport } from '@bedrock/shared';
+import type { RawChunk, IngestionReport } from '@tucaken/ai-shared';
 
 // =============================================================================
 // FAKES

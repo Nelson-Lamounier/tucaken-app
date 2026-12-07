@@ -17,21 +17,24 @@
  * only the identifier NAME reveals the intent, and only at the call site.
  */
 
-import { readdirSync, readFileSync, statSync } from 'fs';
-import { basename, join, resolve } from 'path';
+import { existsSync, readdirSync, readFileSync, statSync } from 'fs';
+import { join, resolve } from 'path';
 
 import { EPHEMERAL_INSTANCE_TOKENS } from './pushgateway';
 
-/** Walk up from this file until we reach the monorepo `applications/` dir. */
-function findApplicationsDir(): string {
+/** Workspace groups that hold worker/service packages with a `src/` dir. */
+const WORKSPACE_GROUPS = ['jobs', 'packages', 'services'];
+
+/** Walk up from this file until we reach the monorepo root (holds tsconfig.workers.json). */
+function findMonorepoRoot(): string {
     let dir = __dirname;
     for (let i = 0; i < 12; i++) {
-        if (basename(dir) === 'applications') return dir;
+        if (existsSync(join(dir, 'tsconfig.workers.json'))) return dir;
         const parent = resolve(dir, '..');
         if (parent === dir) break;
         dir = parent;
     }
-    throw new Error(`could not locate applications/ from ${__dirname}`);
+    throw new Error(`could not locate the monorepo root from ${__dirname}`);
 }
 
 /** Recursively collect .ts source files under a dir (skipping dist/node_modules/tests). */
@@ -76,9 +79,10 @@ function findPushFinalMetricsCallSites(files: string[]): CallSite[] {
 }
 
 describe('pushgateway instance-key cardinality guard', () => {
-    const appsDir = findApplicationsDir();
-    const appDirs = readdirSync(appsDir)
-        .map((d) => join(appsDir, d))
+    const root = findMonorepoRoot();
+    const appDirs = WORKSPACE_GROUPS
+        .filter((group) => existsSync(join(root, group)))
+        .flatMap((group) => readdirSync(join(root, group)).map((d) => join(root, group, d)))
         .filter((p) => {
             try { return statSync(join(p, 'src')).isDirectory(); } catch { return false; }
         });

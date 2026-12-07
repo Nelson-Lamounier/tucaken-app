@@ -12,7 +12,7 @@
  * tool text, either direction) plus an exact-lowercase check for names
  * `matchTier1`'s tokenizer would otherwise miss (e.g. very short acronyms).
  */
-import type { JdSignal, SkillEvidenceEntry, TechnologyInventory } from '@bedrock/shared';
+import type { JdSignal, SkillEvidenceEntry, TechnologyInventory } from '@tucaken/ai-shared';
 import { matchTier1 } from '../../ats/matching/keyword-match.js';
 import type { SkillCategory, SkillsAgentOutput } from './skills-schema.js';
 

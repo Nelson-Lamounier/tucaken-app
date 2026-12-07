@@ -11,10 +11,10 @@
  * archetype itself becomes fabrication pressure.
  *
  * EvidenceInventory is the research→writer contract type; it lives in
- * @bedrock/shared so the Research agent can emit it on ResearchResult.
+ * @tucaken/ai-shared so the Research agent can emit it on ResearchResult.
  */
 
-import type { EvidenceInventory } from '@bedrock/shared';
+import type { EvidenceInventory } from '@tucaken/ai-shared';
 
 // ---------------------------------------------------------------------------
 // Archetype model

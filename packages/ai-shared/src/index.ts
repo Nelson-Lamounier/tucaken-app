@@ -10,8 +10,8 @@
  *
  * @example
  * ```typescript
- * import { runAgent, parseJsonResponse } from '@bedrock/shared';
- * import type { AgentConfig, PipelineContext } from '@bedrock/shared';
+ * import { runAgent, parseJsonResponse } from '@tucaken/ai-shared';
+ * import type { AgentConfig, PipelineContext } from '@tucaken/ai-shared';
  * ```
  */
 

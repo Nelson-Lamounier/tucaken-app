@@ -1,7 +1,7 @@
 /** @format */
 import { request } from 'undici';
 import type { Source, RawImportEntry } from './Source.js';
-import type { OntologyCategory } from '@bedrock/shared';
+import type { OntologyCategory } from '@tucaken/ai-shared';
 
 interface Crate { name: string; description?: string; repository?: string; categories?: string[] }
 

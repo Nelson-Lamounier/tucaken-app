@@ -15,7 +15,7 @@
  * fallback substitution (a one-line string) would corrupt it. Flag surfaces an
  * ungrounded verdict via telemetry without altering what is persisted.
  */
-import type { InterviewCoachResult } from '@bedrock/shared';
+import type { InterviewCoachResult } from '@tucaken/ai-shared';
 
 export interface CoachGroundingSources {
     readonly analysisXml: string;

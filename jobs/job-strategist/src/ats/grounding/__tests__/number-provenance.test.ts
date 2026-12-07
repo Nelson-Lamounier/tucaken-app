@@ -1,6 +1,6 @@
 /** @format */
 import { extractNumbers, stripUngroundedNumbers, stripInstructionMetrics } from '../number-provenance.js';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 const resume = (over: Partial<StructuredResumeData> = {}): StructuredResumeData => ({
     profile: { name: 'Nelson', title: 'Platform Engineer', email: 'n@x.com', location: 'Dublin' },

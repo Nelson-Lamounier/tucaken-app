@@ -11,11 +11,11 @@
  * bullets without making any LLM calls.
  */
 import { z } from 'zod';
-import { runAgent, parseJsonResponse } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext } from '@bedrock/shared';
-import type { JdSignal } from '@bedrock/shared';
+import { runAgent, parseJsonResponse } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext } from '@tucaken/ai-shared';
+import type { JdSignal } from '@tucaken/ai-shared';
 import { StructuredResumeDataSchema } from '../../schemas/resume-data.schema.js';
-import type { StructuredResumeData, CoverLetter } from '@bedrock/shared';
+import type { StructuredResumeData, CoverLetter } from '@tucaken/ai-shared';
 import { FREE_RESUME_SYSTEM_PROMPT, FREE_RESUME_PERSONA_META } from '../../prompts/free-resume-persona.js';
 import { capHighlights } from '../quality/experience-cap.js';
 import { jdAtsKeywords } from '../../ats/context/jd-keywords-union.js';

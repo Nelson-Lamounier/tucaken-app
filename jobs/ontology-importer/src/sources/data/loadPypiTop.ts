@@ -15,7 +15,7 @@
  *
  * Run:
  *   GOOGLE_APPLICATION_CREDENTIALS=/path/to/sa.json \
- *     yarn workspace @bedrock/ontology-importer ts-node src/sources/data/loadPypiTop.ts
+ *     yarn workspace @tucaken/ontology-importer ts-node src/sources/data/loadPypiTop.ts
  *   # or, after build:
  *   node dist/sources/data/loadPypiTop.js
  */

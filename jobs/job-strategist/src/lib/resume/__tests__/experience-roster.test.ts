@@ -7,7 +7,7 @@
  * shipping the same job twice on one resume.
  */
 import { reconcileExperienceRoster } from '../experience-roster.js';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 const CAREER = [
     { title: 'Cloud & DevOps Engineer', company: 'Freelance', period: '2022 - Present (Part-time)', highlights: [] },

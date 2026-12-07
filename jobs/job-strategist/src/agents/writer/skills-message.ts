@@ -7,7 +7,7 @@
  * the material the model may honestly draw skill names from. Deliberately
  * carries NO education content; the reconciler owns education.
  */
-import type { JdSignal, PartialMatch, VerifiedMatch } from '@bedrock/shared';
+import type { JdSignal, PartialMatch, VerifiedMatch } from '@tucaken/ai-shared';
 
 export interface SkillsMessageInput {
   readonly jd: JdSignal;

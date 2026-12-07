@@ -17,7 +17,7 @@
  * Exit codes: 0 = backfill ran, 1 = fatal (bad env / DB unreachable / a
  * repo's transaction failed and was rolled back).
  */
-import { bootstrapK8sObservability, pushFinalMetrics } from '@bedrock/shared';
+import { bootstrapK8sObservability, pushFinalMetrics } from '@tucaken/ai-shared';
 import { Pool } from 'pg';
 
 import { backfillDocTypes } from './knowledge/doc-type-backfill.js';

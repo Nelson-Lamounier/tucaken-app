@@ -17,7 +17,7 @@
  * drives the orchestrator without Bedrock or a real Postgres pool.
  */
 import type { Pool } from 'pg';
-import type { BasePipelineContext, JdSignal, CoverLetter } from '@bedrock/shared';
+import type { BasePipelineContext, JdSignal, CoverLetter } from '@tucaken/ai-shared';
 import type { StrategistEnv } from '../env.js';
 import type { FreeEvidence } from './gather-evidence.js';
 import type { FreeWriter, FreeResumeOutput } from '../agents/writer/free-resume-writer.js';

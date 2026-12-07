@@ -154,8 +154,8 @@ const proseLintMock = jest.fn<() => Promise<unknown>>().mockResolvedValue({
 const emitEmfMetricMock = jest.fn<() => void>();
 
 // Observability stubs — avoid real Prometheus setup in tests.
-jest.mock('@bedrock/shared', () => {
-    const actual = jest.requireActual<Record<string, unknown>>('@bedrock/shared');
+jest.mock('@tucaken/ai-shared', () => {
+    const actual = jest.requireActual<Record<string, unknown>>('@tucaken/ai-shared');
     return {
         ...actual,
         PiiScrubber: jest.fn().mockImplementation(() => ({
@@ -326,7 +326,7 @@ describe('run-pipeline — deterministic structural lint post-QA', () => {
 });
 
 /**
- * Drive a fresh pipeline run with custom @bedrock/shared and pipeline-runs mocks.
+ * Drive a fresh pipeline run with custom @tucaken/ai-shared and pipeline-runs mocks.
  *
  * jest.resetModules() + jest.mock() + require() is the standard pattern for
  * re-executing a module that has side effects at the top level (main() call).
@@ -360,8 +360,8 @@ async function runPipelineWithMocks(opts: {
         updatePipelineRun:         jest.fn<() => Promise<void>>().mockResolvedValue(undefined),
         updatePipelineRunMetadata: jest.fn<() => Promise<void>>().mockResolvedValue(undefined),
     }));
-    jest.mock('@bedrock/shared', () => {
-        const actual = jest.requireActual<Record<string, unknown>>('@bedrock/shared');
+    jest.mock('@tucaken/ai-shared', () => {
+        const actual = jest.requireActual<Record<string, unknown>>('@tucaken/ai-shared');
         return {
             ...actual,
             PiiScrubber: jest.fn().mockImplementation(() => ({

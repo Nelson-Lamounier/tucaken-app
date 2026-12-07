@@ -17,7 +17,7 @@ import {
     matchRank,
     scoreRetrieval,
     buildRetrievalSuggestions,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import type {
     IRetrievalProbe,
     RetrievalProbeArgs,
@@ -26,7 +26,7 @@ import type {
     RankCandidate,
     AgentConfig,
     BasePipelineContext,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import type { Pool } from 'pg';
 
 const tracer = trace.getTracer('ingestion-worker');

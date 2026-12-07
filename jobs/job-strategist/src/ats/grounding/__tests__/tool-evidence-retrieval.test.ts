@@ -1,6 +1,6 @@
 /** @format */
 import { attachCodeEvidence, citableFiles } from '../tool-evidence-retrieval.js';
-import type { SkillEvidenceEntry } from '@bedrock/shared';
+import type { SkillEvidenceEntry } from '@tucaken/ai-shared';
 
 // canonical → real code files (the structured proof lane).
 const CODE_FILES = new Map<string, string[]>([

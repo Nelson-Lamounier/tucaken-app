@@ -19,11 +19,11 @@
  * @example
  * ```typescript
  * // Pattern 1: Simple stateless logger
- * import { log } from '@bedrock/shared';
+ * import { log } from '@tucaken/ai-shared';
  * log('INFO', 'Agent invoked', { sessionId, promptLength: 42 });
  *
  * // Pattern 2: Logger with persistent defaults
- * import { createLogger } from '@bedrock/shared';
+ * import { createLogger } from '@tucaken/ai-shared';
  * const log = createLogger({ correlationId: 'abc-123' });
  * log('INFO', 'Processing event');  // correlationId auto-included
  * ```

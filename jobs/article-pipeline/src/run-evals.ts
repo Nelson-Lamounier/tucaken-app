@@ -16,7 +16,7 @@
  *               FOUNDATION_MODEL, QA_MODEL, AWS_REGION.
  * Optional:     PIPELINE_RUN_ID (status row), PG_PORT (5432).
  */
-import { log } from '@bedrock/shared';
+import { log } from '@tucaken/ai-shared';
 
 import { getPool, closePool } from './lib/pg.js';
 import { updatePipelineRun, updatePipelineRunMetadata } from './lib/pipeline-runs.js';

@@ -19,7 +19,7 @@
  * stray, or no verified employers to compare against, the resume is returned
  * unchanged.
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import type { ProjectResumeBulletSet } from '../evidence/project-evidence-block.js';
 
 type Resume = StructuredResumeData;

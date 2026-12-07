@@ -39,7 +39,7 @@ export async function withWorkflowTrace<T>(
     options: { name: string; parentContext: Context; attributes: Attributes },
     work: (workflow: WorkflowTrace) => Promise<T>,
 ): Promise<{ result: T; traceId: string }> {
-    const tracer = trace.getTracer('@bedrock/shared-project-workflows');
+    const tracer = trace.getTracer('@tucaken/ai-shared-project-workflows');
     const rootSpan = tracer.startSpan(
         options.name,
         { attributes: options.attributes },

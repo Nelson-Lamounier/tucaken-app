@@ -18,8 +18,8 @@
  */
 import { z } from 'zod';
 import type { Logger } from 'pino';
-import { PiiScrubber, jobLogger, runAgent } from '@bedrock/shared';
-import type { AgentConfig, BasePipelineContext } from '@bedrock/shared';
+import { PiiScrubber, jobLogger, runAgent } from '@tucaken/ai-shared';
+import type { AgentConfig, BasePipelineContext } from '@tucaken/ai-shared';
 import type { WebSearchTool } from '../tools/tavily.js';
 import type { ResumeExperience } from './extract-career.js';
 

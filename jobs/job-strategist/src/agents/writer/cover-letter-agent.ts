@@ -17,7 +17,7 @@ import {
     type AgentResult,
     type CoverLetter,
     type StrategistPipelineContext,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { STRATEGIST_COVER_LETTER_META, STRATEGIST_COVER_LETTER_SYSTEM_PROMPT } from '../../prompts/strategist-cover-letter.js';
 import { CoverLetterSchema } from '../../schemas/cover-letter.schema.js';
 import { buildCoverLetterMessage, type CoverLetterMessageInput } from './cover-letter-message.js';

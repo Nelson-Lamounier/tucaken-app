@@ -26,7 +26,7 @@ import {
     RdsVectorStore, TitanEmbeddingProvider,
     SkillOntologyRepository, TechnologyOntologyRepository,
     type RetrievalPrefilter, type TechTransferGroup,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { buildRetrievalPrefilter } from '../../ats/context/retrieval-prefilter.js';
 import {
     recallAtK, aggregate, meanRelevance, buildRelevanceJudgePrompt,

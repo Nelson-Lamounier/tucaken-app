@@ -22,7 +22,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { Pool } from 'pg';
-import { PgVectorRetriever, TitanEmbeddingProvider, type RetrievedPassage } from '@bedrock/shared';
+import { PgVectorRetriever, TitanEmbeddingProvider, type RetrievedPassage } from '@tucaken/ai-shared';
 
 import { PGVECTOR_DEPTH } from '../agents/retrieval-depth.js';
 import {

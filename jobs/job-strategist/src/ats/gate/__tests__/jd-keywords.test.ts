@@ -1,6 +1,6 @@
 /** @format */
 import { collectJdMustHaves, buildGroundedChecker } from '../jd-keywords.js';
-import type { StrategistResearchResult } from '@bedrock/shared';
+import type { StrategistResearchResult } from '@tucaken/ai-shared';
 
 const ti = (tools: string[]): Parameters<typeof collectJdMustHaves>[0] =>
 	({ technologyInventory: { tools, languages: [], methodologies: [], frameworks: [], infrastructure: [] } }) as never;

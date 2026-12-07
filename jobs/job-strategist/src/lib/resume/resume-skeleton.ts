@@ -8,7 +8,7 @@
  * reconciler (resume-reconciler.ts) can tell "not filled yet" from
  * "genuinely empty".
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import type { CareerEntry, EducationEntry, CertificationEntry } from '../../agents/evidence/career-history.js';
 
 export interface SkeletonContact {

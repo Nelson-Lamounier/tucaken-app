@@ -12,7 +12,7 @@
  * A skill the model failed to assess defaults to a (soft) gap — honest: we never
  * claim evidence the matcher did not assert. Pure + deterministic + unit-tested.
  */
-import type { VerifiedMatch, PartialMatch, SkillGap, SkillDepth, GapType, GapSeverity, TechTransferGroup } from '@bedrock/shared';
+import type { VerifiedMatch, PartialMatch, SkillGap, SkillDepth, GapType, GapSeverity, TechTransferGroup } from '@tucaken/ai-shared';
 
 export type Verdict = 'verified' | 'partial' | 'gap';
 

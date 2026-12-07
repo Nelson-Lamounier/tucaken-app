@@ -1,6 +1,6 @@
 /** @format */
 import { describe, it, expect, jest } from '@jest/globals';
-import { OntologyResolver } from '@bedrock/shared';
+import { OntologyResolver } from '@tucaken/ai-shared';
 import { TechExtractOrchestrator } from '../TechExtractOrchestrator.js';
 import { computeParity } from '../parity/ParityReporter.js';
 import { parseDockerfile } from '../extractors/iac/DockerfileParser.js';

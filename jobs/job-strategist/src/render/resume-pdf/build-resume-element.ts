@@ -1,5 +1,5 @@
 /** @format */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import { createElement as h, type ReactElement } from 'react';
 
 import type { ReactPdfPrimitives } from '../react-pdf.js';

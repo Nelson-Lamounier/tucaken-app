@@ -16,7 +16,7 @@
  * directly (spread + override), the same way the experience/projects fixture
  * adversarials mutate a parsed golden output rather than re-deriving one.
  */
-import type { ArchetypeId, FitRating } from '@bedrock/shared';
+import type { ArchetypeId, FitRating } from '@tucaken/ai-shared';
 import { parseAnalysisResponse } from '../../agents/analysis/analysis-agent.js';
 import type { AnalysisEvalInput } from './analysis-graders.js';
 

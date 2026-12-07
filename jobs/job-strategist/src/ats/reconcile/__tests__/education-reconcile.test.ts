@@ -1,6 +1,6 @@
 /** @format */
 import { reconcileDegree, applyDegreeReconcile, isDegreeRequirement, isTechnicalField } from '../education-reconcile.js';
-import type { JobRequirement } from '@bedrock/shared';
+import type { JobRequirement } from '@tucaken/ai-shared';
 
 const edu = (degree: string) => ({ degree, institution: 'Dublin Business School', period: '2022-2024' });
 const softReq = (skill: string): JobRequirement => ({ skill, context: '' } as JobRequirement);

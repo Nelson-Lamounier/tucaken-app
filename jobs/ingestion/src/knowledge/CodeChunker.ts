@@ -32,7 +32,7 @@
  * language without touching the interface or the registry.
  */
 
-import type { RawChunk } from '@bedrock/shared';
+import type { RawChunk } from '@tucaken/ai-shared';
 import type { IChunker } from './IChunker.js';
 
 type Language = 'brace' | 'python';

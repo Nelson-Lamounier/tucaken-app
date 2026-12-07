@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
-import type { PartialMatch, SkillGap } from '@bedrock/shared';
+import type { PartialMatch, SkillGap } from '@tucaken/ai-shared';
 import {
     applyCorrectiveRetrieval, correctiveQuery,
     MAX_CORRECTIVE_GAPS,

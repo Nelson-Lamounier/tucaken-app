@@ -23,7 +23,7 @@ import {
 import type { DocumentType as __DocumentType } from '@smithy/types';
 import type { Pool } from 'pg';
 
-import { emitEmfMetric, recordBedrockCost } from '@bedrock/shared';
+import { emitEmfMetric, recordBedrockCost } from '@tucaken/ai-shared';
 import type { Finding } from '../lint/article-lint-rules.js';
 
 const METRIC_NAMESPACE = 'BedrockSharedSafety';

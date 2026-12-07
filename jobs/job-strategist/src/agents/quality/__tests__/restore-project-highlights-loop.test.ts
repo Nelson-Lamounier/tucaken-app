@@ -11,7 +11,7 @@
  * that fails if the helper's restore-vs-preserve behaviour ever regresses.
  */
 import { describe, it, expect } from '@jest/globals';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 import { restoreProjectHighlights } from '../relocate-project-experience.js';
 
 /** The pre-loop snapshot: projectHighlightsSnapshot, captured before the ATS attainable loop runs. */

@@ -1,12 +1,12 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { refreshUserProfileRollup } from '../refreshUserProfileRollup.js';
-import type { IUserProfileRollupRepository } from '@bedrock/shared';
+import type { IUserProfileRollupRepository } from '@tucaken/ai-shared';
 import type { MirrorRevealSynthesizer } from '../../narrative/MirrorRevealSynthesizer.js';
 import type { DirectionSynthesizer } from '../../narrative/DirectionSynthesizer.js';
 import type { ReconciliationSynthesizer } from '../../narrative/ReconciliationSynthesizer.js';
-import type { ICareerHistoryReadRepository } from '@bedrock/shared';
+import type { ICareerHistoryReadRepository } from '@tucaken/ai-shared';
 import type { DiagnosticNarrator } from '../../narrative/DiagnosticNarrator.js';
-import type { IDiagnosticInputsReadRepository, DiagnosticInputs } from '@bedrock/shared';
+import type { IDiagnosticInputsReadRepository, DiagnosticInputs } from '@tucaken/ai-shared';
 
 const inputsOk: DiagnosticInputs = {
   kbStats: { projectRepoCount: 5, reposWithHighKbScore: 3, avgRetrievalScore: 0.7 },

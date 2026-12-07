@@ -16,7 +16,7 @@
  * release the client in `finally` — all handled by the shared helper.
  */
 import type { Pool } from 'pg';
-import { withUserRls } from '@bedrock/shared';
+import { withUserRls } from '@tucaken/ai-shared';
 
 import type { LayerParity } from '../facts/parity/layer-parity.js';
 

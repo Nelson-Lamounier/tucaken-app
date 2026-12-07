@@ -1,6 +1,6 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
-import type { ArticleMetadata, OutlineSection, WriterResult } from '@bedrock/shared';
+import type { ArticleMetadata, OutlineSection, WriterResult } from '@tucaken/ai-shared';
 
 import {
     stripNonProse, britishEnglishViolations, outlineCoverage,

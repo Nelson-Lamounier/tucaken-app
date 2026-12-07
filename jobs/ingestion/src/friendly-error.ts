@@ -4,7 +4,7 @@
  * repo_sync_state. Pure + import-safe (run-ingestion.ts runs main() on import,
  * so this lives separately to stay testable).
  */
-import { RepoNotFoundError, GitHubResponseShapeError } from '@bedrock/shared';
+import { RepoNotFoundError, GitHubResponseShapeError } from '@tucaken/ai-shared';
 import { ProfileExtractionError } from './narrative/ProfileExtractor.js';
 
 export function friendlyIngestionError(err: unknown): string {

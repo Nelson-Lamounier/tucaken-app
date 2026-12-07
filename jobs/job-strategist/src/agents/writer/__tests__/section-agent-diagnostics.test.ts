@@ -1,6 +1,6 @@
 /** @format */
 import { describe, it, expect, jest } from '@jest/globals';
-import type { StrategistAnalysisResult } from '@bedrock/shared';
+import type { StrategistAnalysisResult } from '@tucaken/ai-shared';
 import {
   logSectionAgentEvents,
   skillsAgentOutcome,

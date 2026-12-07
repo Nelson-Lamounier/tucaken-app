@@ -13,8 +13,8 @@
  */
 import { z } from 'zod';
 import { trace, SpanStatusCode } from '@opentelemetry/api';
-import { runAgent, recordInvocationToRds } from '@bedrock/shared';
-import type { UserProfileRollup, ResumeForReconciliation, AgentConfig, BasePipelineContext } from '@bedrock/shared';
+import { runAgent, recordInvocationToRds } from '@tucaken/ai-shared';
+import type { UserProfileRollup, ResumeForReconciliation, AgentConfig, BasePipelineContext } from '@tucaken/ai-shared';
 import type { Pool } from 'pg';
 
 const tracer = trace.getTracer('ingestion-worker');

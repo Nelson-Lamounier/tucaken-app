@@ -1,6 +1,6 @@
 /** @format */
 import { buildSkillEvidenceLedger } from '../skill-evidence-ledger.js';
-import type { VerifiedMatch, PartialMatch, SkillGap } from '@bedrock/shared';
+import type { VerifiedMatch, PartialMatch, SkillGap } from '@tucaken/ai-shared';
 
 const makeVerified = (overrides: Partial<VerifiedMatch> & Pick<VerifiedMatch, 'skill'>): VerifiedMatch => ({
     sourceCitation: 'some project',

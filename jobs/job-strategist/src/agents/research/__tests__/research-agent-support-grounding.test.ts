@@ -11,7 +11,7 @@ import type {
     isSupportHeavy as IsSupportHeavyFn,
     supportGroundingNote as SupportGroundingNoteFn,
 } from '../research-agent.js';
-import type { JdDimensionMix } from '@bedrock/shared';
+import type { JdDimensionMix } from '@tucaken/ai-shared';
 
 // research-agent.ts throws at module load if RESEARCH_MODEL is unset (CDK
 // contract). Set it before the dynamic import.

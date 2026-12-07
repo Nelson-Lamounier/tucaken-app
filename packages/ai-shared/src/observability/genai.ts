@@ -15,7 +15,7 @@
  */
 import { trace, SpanStatusCode } from '@opentelemetry/api';
 
-const tracer = trace.getTracer('@bedrock/shared-agent-runner');
+const tracer = trace.getTracer('@tucaken/ai-shared-agent-runner');
 
 export interface GenAiInvocationSpan {
     readonly agentName: string;

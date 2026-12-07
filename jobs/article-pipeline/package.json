@@ -1,5 +1,5 @@
 {
-  "name": "@bedrock/article-pipeline",
+  "name": "@tucaken/article-pipeline",
   "version": "1.0.0",
   "type": "commonjs",
   "private": true,

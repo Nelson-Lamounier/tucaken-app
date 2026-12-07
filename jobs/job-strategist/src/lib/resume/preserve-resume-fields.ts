@@ -9,7 +9,7 @@
  * it changed: rewritten values always win; only ABSENT fields are restored.
  * Pure + total; a null original is a no-op.
  */
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 interface LooseProject { readonly name?: unknown; readonly github?: unknown; [k: string]: unknown }
 interface LooseResume { projects?: readonly LooseProject[]; [k: string]: unknown }

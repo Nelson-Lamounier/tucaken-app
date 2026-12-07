@@ -17,7 +17,7 @@
  */
 import crypto from 'node:crypto';
 import type { Pool } from 'pg';
-import { PiiScrubber } from '@bedrock/shared';
+import { PiiScrubber } from '@tucaken/ai-shared';
 import type { SearchResult, WebSearchTool } from './tavily.js';
 
 const piiScrubber = new PiiScrubber();

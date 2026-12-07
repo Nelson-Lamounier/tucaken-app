@@ -10,7 +10,7 @@ import {
   createRedisCacheClient,
   type CacheMetrics,
   type RedisLike,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import { redisCacheRequestsTotal } from './metrics.js';
 
 const metrics: CacheMetrics = {

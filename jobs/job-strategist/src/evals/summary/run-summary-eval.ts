@@ -17,7 +17,7 @@
  * live model echoes the gap into the emitted resume summary, which the
  * `noGap` grader would catch.
  */
-import type { StrategistResearchResult } from '@bedrock/shared';
+import type { StrategistResearchResult } from '@tucaken/ai-shared';
 import { runSummaryGraders, type SummaryEvalInput } from './summary-graders.js';
 import { GOLDEN_SUMMARY, ADVERSARIAL_FIT } from './fixtures.js';
 

@@ -14,7 +14,7 @@ jest.mock('../checks.js', () => ({
 }));
 
 import type { S3Client } from '@aws-sdk/client-s3';
-import type { StrategistResearchResult, StructuredResumeData } from '@bedrock/shared';
+import type { StrategistResearchResult, StructuredResumeData } from '@tucaken/ai-shared';
 import type { Pool } from 'pg';
 
 import type { AtsCheckResult } from '../ats-check.schema.js';

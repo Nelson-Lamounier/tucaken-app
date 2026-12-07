@@ -6,7 +6,7 @@ const mockRecordBedrockCost  = jest.fn();
 
 jest.mock('../bedrock/enrich-role.js', () => ({ enrichRole: mockEnrichRole }));
 jest.mock('../embed.js', () => ({ embedAndPersistEntry: mockEmbedAndPersist }));
-jest.mock('@bedrock/shared', () => ({ recordBedrockCost: mockRecordBedrockCost }));
+jest.mock('@tucaken/ai-shared', () => ({ recordBedrockCost: mockRecordBedrockCost }));
 
 import { enrichAndEmbedRole, countEnrichedEntries } from '../enrichment.js';
 import type { ResumeExperience } from '../bedrock/extract-career.js';

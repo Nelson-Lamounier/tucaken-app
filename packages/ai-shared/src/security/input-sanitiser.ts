@@ -13,7 +13,7 @@
  *
  * **Simple block/pass** (chatbot-style):
  * ```typescript
- * import { InputSanitiser } from '@bedrock/shared';
+ * import { InputSanitiser } from '@tucaken/ai-shared';
  *
  * const sanitiser = new InputSanitiser();
  * const result = sanitiser.sanitise(userPrompt);

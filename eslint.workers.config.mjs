@@ -12,8 +12,8 @@ export default tseslint.config(
       '**/coverage/**',
       '**/.next/**',
       '**/cdk.out/**',
-      'applications/shared/dist/**',
-      'applications/*/dist/**',
+      'packages/*/dist/**',
+      'jobs/*/dist/**',
       // infra/ has its own eslint config (with jest plugin + import/order rules);
       // root lints applications/** + bin/** only to avoid double-linting and
       // cross-config "unknown rule" errors on per-file disable comments.

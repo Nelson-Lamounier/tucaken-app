@@ -8,7 +8,7 @@
  * attainable JD-required skill. Each adversarial variant breaks exactly one
  * grader's invariant while leaving the other two untouched.
  */
-import type { SkillEvidenceEntry } from '@bedrock/shared';
+import type { SkillEvidenceEntry } from '@tucaken/ai-shared';
 import type { SkillsAgentOutput } from '../../agents/writer/skills-schema.js';
 import type { SkillsEvalInput } from './skills-graders.js';
 

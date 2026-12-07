@@ -31,7 +31,7 @@ import {
     groupChunksByFile,
     packChunks,
     computeKbQuality,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 import type {
     IChunkEnricher,
     ChunkEnrichment,
@@ -45,7 +45,7 @@ import type {
     EvidenceStamp,
     IngestionReport,
     RawChunk,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 
 const tracer = trace.getTracer('ingestion-pipeline');
 

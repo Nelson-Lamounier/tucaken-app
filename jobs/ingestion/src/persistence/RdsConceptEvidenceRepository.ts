@@ -20,7 +20,7 @@
  * (same fail-open discipline as the DSA/AI lanes' resolver skip path).
  */
 import type { Pool } from 'pg';
-import { jobLogger, OntologyResolver, SkillOntologyRepository, withUserRls } from '@bedrock/shared';
+import { jobLogger, OntologyResolver, SkillOntologyRepository, withUserRls } from '@tucaken/ai-shared';
 
 import type { RawConceptEvidence } from '../facts/extractors/ConceptPatternExtractor.js';
 

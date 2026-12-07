@@ -1,5 +1,5 @@
 {
-  "extends": "../tsconfig.json",
+  "extends": "../../tsconfig.workers.json",
   "compilerOptions": {
     "composite": true,
     "outDir": "dist",

@@ -4,8 +4,8 @@ import {
     OntologyImportRunRepository, OntologyImportSourceRepository, OntologyWriteRepository,
     OntologyReviewQueueRepository,
     bootstrapK8sObservability, pushFinalMetrics,
-} from '@bedrock/shared';
-import type { ImportRunCounts } from '@bedrock/shared';
+} from '@tucaken/ai-shared';
+import type { ImportRunCounts } from '@tucaken/ai-shared';
 
 import { parseEnv } from './env.js';
 import { ALL_SOURCES } from './sources/index.js';

@@ -2,7 +2,7 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { importSource, type SkillWriteOps } from './run-skill-import.js';
 import type { SkillSource, RawImportEntry } from './sources/SkillSource.js';
-import type { ImportRunCounts } from '@bedrock/shared';
+import type { ImportRunCounts } from '@tucaken/ai-shared';
 
 function emptyCounts(): ImportRunCounts {
     return { entriesFetched: 0, entriesInserted: 0, entriesUpdated: 0, entriesDeactivated: 0, aliasMerges: 0, unresolvedCount: 0, reviewQueueAdded: 0 };

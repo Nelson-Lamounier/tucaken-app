@@ -1,7 +1,7 @@
 /** @format */
 import type { Categorizer } from '../categorization/Categorizer.js';
 import type { Source, RawImportEntry } from '../sources/Source.js';
-import type { ImportRunCounts } from '@bedrock/shared';
+import type { ImportRunCounts } from '@tucaken/ai-shared';
 import { generateAliases } from '../aliases/AliasGenerator.js';
 import { partitionAliases } from '../aliases/aliasFilters.js';
 

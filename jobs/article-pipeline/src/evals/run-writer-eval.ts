@@ -14,7 +14,7 @@
  *   AWS_PROFILE=dev-account AWS_REGION=eu-west-1 \
  *   npx tsx applications/article-pipeline/src/evals/run-writer-eval.ts
  */
-import type { PipelineContext } from '@bedrock/shared';
+import type { PipelineContext } from '@tucaken/ai-shared';
 
 import { executeWriterAgent } from '../agents/writer-agent.js';
 import { GOLDEN_BRIEFS } from './golden-briefs.js';

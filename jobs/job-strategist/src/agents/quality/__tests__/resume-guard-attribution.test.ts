@@ -7,8 +7,8 @@
  * candidate's own identity claim, and (c) shipped an unattributed, invented
  * "The problem:" sentence.
  */
-jest.mock('@bedrock/shared', () => ({
-    ...jest.requireActual('@bedrock/shared'),
+jest.mock('@tucaken/ai-shared', () => ({
+    ...jest.requireActual('@tucaken/ai-shared'),
     runAgent: jest.fn(),
     log: () => undefined,
 }));
@@ -23,7 +23,7 @@ import {
     stripIdentityProblemClause,
 } from '../resume-guard.js';
 import type { ResumeGuardCtx } from '../resume-guard.js';
-import type { StructuredResumeData } from '@bedrock/shared';
+import type { StructuredResumeData } from '@tucaken/ai-shared';
 
 const COMPANY_PROBLEM =
     'The Dock needs to build and scale a reliable, secure engineering platform that supports ' +

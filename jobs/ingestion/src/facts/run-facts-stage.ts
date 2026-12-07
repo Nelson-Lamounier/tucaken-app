@@ -53,7 +53,7 @@ import {
     DsaTopicResolver, RdsDsaEvidenceRepository, RdsDsaTopicRepository,
     AiTopicResolver, RdsAiEvidenceRepository, RdsAiTopicRepository,
     runStoryMining, jobLogger,
-} from '@bedrock/shared';
+} from '@tucaken/ai-shared';
 
 import { reconcileTechStack } from './util/reconcileTechStack.js';
 import { walkTextFiles } from './util/fileWalk.js';

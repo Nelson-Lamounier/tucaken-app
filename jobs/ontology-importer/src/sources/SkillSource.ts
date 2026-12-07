@@ -1,5 +1,5 @@
 /** @format */
-import type { RawImportEntry } from '@bedrock/shared';
+import type { RawImportEntry } from '@tucaken/ai-shared';
 
 export type { RawImportEntry };
 

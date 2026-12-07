@@ -1,5 +1,5 @@
 /** @format */
-import type { RawTechnologyEvidence } from '@bedrock/shared';
+import type { RawTechnologyEvidence } from '@tucaken/ai-shared';
 
 export type { RawTechnologyEvidence };
 

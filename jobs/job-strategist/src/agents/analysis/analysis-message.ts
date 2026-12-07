@@ -18,7 +18,7 @@
  * candidate-contact, achievement-evidence, role-evidence. Those stay in
  * strategist-message.ts until Task 8 deletes it.
  */
-import type { StrategistResearchResult } from '@bedrock/shared';
+import type { StrategistResearchResult } from '@tucaken/ai-shared';
 
 /** Everything any analysis section builder may read. Optional blocks default to ''. */
 export interface AnalysisMessageInput {

@@ -6,7 +6,7 @@
  * linter can attribute issues and calibrate by voice. Gap skill-transfer entries
  * are excluded (they assert absence of evidence, not a prose claim).
  */
-import type { InterviewCoachResult, ProseSection, ProseRegister } from '@bedrock/shared';
+import type { InterviewCoachResult, ProseSection, ProseRegister } from '@tucaken/ai-shared';
 import { coachingNotesFragments } from './coaching-notes-text.js';
 
 function push(out: ProseSection[], location: string, register: ProseRegister, v: unknown): void {

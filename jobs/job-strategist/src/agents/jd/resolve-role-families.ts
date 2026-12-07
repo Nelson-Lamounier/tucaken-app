@@ -1,7 +1,7 @@
 /** @format */
 import type { Pool } from 'pg';
-import { RoleOntologyRepository, log } from '@bedrock/shared';
-import type { CompanyType, RoleFamily } from '@bedrock/shared';
+import { RoleOntologyRepository, log } from '@tucaken/ai-shared';
+import type { CompanyType, RoleFamily } from '@tucaken/ai-shared';
 import { classifyRole } from './role-classifier.js';
 
 const QUORUM = Number.parseInt(process.env['ROLE_LEARNING_QUORUM'] ?? '3', 10);

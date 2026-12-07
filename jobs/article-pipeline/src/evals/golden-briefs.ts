@@ -5,7 +5,7 @@
  * the writer eval grades structure/style/coverage, which does not need a real
  * user KB, so these briefs carry their own synthetic outline + facts.
  */
-import type { ComplexityAnalysis, ResearchResult } from '@bedrock/shared';
+import type { ComplexityAnalysis, ResearchResult } from '@tucaken/ai-shared';
 
 const LOW_COMPLEXITY: ComplexityAnalysis = {
     tier: 'LOW',

@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect, jest } from '@jest/globals';
 import { TechExtractOrchestrator } from '../TechExtractOrchestrator.js';
-import { OntologyResolver } from '@bedrock/shared';
+import { OntologyResolver } from '@tucaken/ai-shared';
 import type { Extractor } from '../extractors/Extractor.js';
 
 function fakeExtractor(name: string, rows: unknown[], throws = false): Extractor {

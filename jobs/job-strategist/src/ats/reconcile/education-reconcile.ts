@@ -13,7 +13,7 @@
  * so a degree line is never silently dropped again. Pure; fail-open (null on no signal).
  */
 
-import type { VerifiedMatch, PartialMatch, SkillGap, JobRequirement } from '@bedrock/shared';
+import type { VerifiedMatch, PartialMatch, SkillGap, JobRequirement } from '@tucaken/ai-shared';
 import type { EducationEntry } from '../../agents/evidence/career-history.js';
 
 // A requirement that is actually about a degree/qualification (not e.g. "degree of automation").

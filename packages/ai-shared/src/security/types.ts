@@ -4,7 +4,7 @@
  *
  * Defines the type contracts used by both input and output sanitisers
  * across all Bedrock application modules. Consumers import these types
- * from `@bedrock/shared` rather than defining local copies.
+ * from `@tucaken/ai-shared` rather than defining local copies.
  */
 
 // =============================================================================

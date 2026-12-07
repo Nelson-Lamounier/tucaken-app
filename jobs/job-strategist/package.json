@@ -1,11 +1,11 @@
 {
-  "name": "@bedrock/job-strategist",
+  "name": "@tucaken/job-strategist",
   "version": "1.0.0",
   "type": "commonjs",
   "private": true,
   "scripts": {
     "test": "NODE_OPTIONS=--experimental-vm-modules jest",
-    "test:integration": "jest --config ../jest.config.js --testPathPattern='run-pipeline.integration' --testTimeout=600000 --runInBand",
+    "test:integration": "jest --config ../jest.config.cjs --testPathPattern='run-pipeline.integration' --testTimeout=600000 --runInBand",
     "build": "tsc && cp -R src/prompts/content dist/prompts/",
     "typecheck": "tsc --noEmit"
   },
