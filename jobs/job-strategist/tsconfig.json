@@ -1,0 +1,19 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "src",
+    "types": [
+      "node",
+      "jest"
+    ]
+  },
+  "references": [
+    { "path": "../shared" }
+  ],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.json"
+  ],
+  "exclude": ["node_modules", "dist", "**/*.test.ts"]
+}
