@@ -46,6 +46,58 @@ jobs:
         with:
           node-version: ${{ steps.nvmrc.outputs.version }}
 
+  # Path filter: each area of the monorepo only runs its own jobs on a PR.
+  # Root manifests, the lockfile and CI config fan out to every area. Pushes
+  # to main run everything so main is always fully verified.
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      web: ${{ github.event_name != 'pull_request' || steps.filter.outputs.web == 'true' || steps.filter.outputs.shared == 'true' }}
+      admin-api: ${{ github.event_name != 'pull_request' || steps.filter.outputs.admin-api == 'true' || steps.filter.outputs.shared == 'true' }}
+      workers: ${{ github.event_name != 'pull_request' || steps.filter.outputs.workers == 'true' || steps.filter.outputs.shared == 'true' }}
+      portfolio: ${{ github.event_name != 'pull_request' || steps.filter.outputs.portfolio == 'true' || steps.filter.outputs.shared == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            shared:
+              - 'package.json'
+              - 'yarn.lock'
+              - '.yarnrc.yml'
+              - '.nvmrc'
+              - '.dockerignore'
+              - '.github/**'
+            web:
+              - 'src/**'
+              - 'public/**'
+              - 'scripts/**'
+              - 'index.html'
+              - 'Dockerfile'
+              - 'tsconfig.json'
+              - 'eslint.config.js'
+              - 'vite.config.*'
+              - 'vitest.config.*'
+            admin-api:
+              - 'admin-api/**'
+            workers:
+              - 'packages/**'
+              - 'jobs/**'
+              - 'services/**'
+              - 'db/**'
+              - 'tsconfig.workers.json'
+              - 'tsconfig.workers.base.json'
+              - 'eslint.workers.config.mjs'
+              - 'jest.config.base.cjs'
+            portfolio:
+              - 'apps/portfolio/**'
+
   audit:
     name: Security Audit
     needs: [setup]
@@ -60,7 +112,8 @@ jobs:
 
   lint:
     name: Lint
-    needs: [setup]
+    needs: [setup, changes]
+    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -72,7 +125,8 @@ jobs:
 
   typecheck:
     name: Type Check
-    needs: [setup]
+    needs: [setup, changes]
+    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -84,7 +138,8 @@ jobs:
 
   test:
     name: Unit Tests
-    needs: [setup]
+    needs: [setup, changes]
+    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -96,7 +151,8 @@ jobs:
 
   admin-api-test:
     name: Admin API Unit Tests
-    needs: [setup]
+    needs: [setup, changes]
+    if: needs.changes.outputs.admin-api == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -111,7 +167,8 @@ jobs:
 
   admin-api-typecheck:
     name: Admin API Type Check
-    needs: [setup]
+    needs: [setup, changes]
+    if: needs.changes.outputs.admin-api == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -123,7 +180,8 @@ jobs:
 
   admin-api-lint:
     name: Admin API Lint
-    needs: [setup]
+    needs: [setup, changes]
+    if: needs.changes.outputs.admin-api == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -135,7 +193,8 @@ jobs:
 
   build:
     name: Build
-    needs: [setup]
+    needs: [setup, changes]
+    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -198,31 +257,205 @@ jobs:
           fi
           docker stop test-container && docker rm test-container
 
+  # ── Workers: packages/ai-shared, jobs/*, services/public-api, db ─────────
+  # `tsc -b tsconfig.workers.json` builds ai-shared and every job via project
+  # references, so it is both the typecheck and the build that the tests need
+  # (jobs resolve @tucaken/ai-shared through its dist/).
+  workers-typecheck:
+    name: Workers Type Check
+    needs: [setup, changes]
+    if: needs.changes.outputs.workers == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-yarn
+        with:
+          node-version: ${{ needs.setup.outputs.node-version }}
+      - run: yarn build:workers
+      - run: yarn workspace @tucaken/public-api typecheck
+      - run: yarn workspace @tucaken/db typecheck
+
+  workers-test:
+    name: Workers Tests (${{ matrix.workspace }})
+    needs: [setup, changes]
+    if: needs.changes.outputs.workers == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        workspace:
+          - ai-shared
+          - job-strategist
+          - ingestion
+          - article-pipeline
+          - resume-import-processor
+          - ontology-importer
+          - public-api
+          - db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-yarn
+        with:
+          node-version: ${{ needs.setup.outputs.node-version }}
+      - run: yarn build:workers
+      - name: Run tests
+        env:
+          WORKSPACE: '@tucaken/${{ matrix.workspace }}'
+        run: |
+          if [ "$WORKSPACE" = "@tucaken/resume-import-processor" ]; then
+            # The PDF/DOCX parser suites read real resume fixtures that are
+            # gitignored (personal data), so they only run locally.
+            yarn workspace "$WORKSPACE" test --ci \
+              --testPathIgnorePatterns "/node_modules/" "/dist/" \
+              "\.integration\.test\.ts$" "parsers/__tests__/(pdf|docx)\.test\.ts$"
+          else
+            yarn workspace "$WORKSPACE" test --ci
+          fi
+
+  workers-lint:
+    name: Workers Lint (report only)
+    needs: [setup, changes]
+    if: needs.changes.outputs.workers == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # 84 errors were carried over from ai-applications develop (mostly the
+    # complexity cap of 10). Reported, not blocking, until that debt is paid
+    # down. Flip this off once `yarn lint:workers` is clean.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-yarn
+        with:
+          node-version: ${{ needs.setup.outputs.node-version }}
+      - run: yarn lint:workers
+
+  workers-docker:
+    name: Docker Build (${{ matrix.image }})
+    needs: [changes, workers-typecheck]
+    if: needs.changes.outputs.workers == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { image: article-pipeline, dockerfile: jobs/article-pipeline/Dockerfile }
+          - { image: job-strategist, dockerfile: jobs/job-strategist/Dockerfile }
+          - { image: ingestion, dockerfile: jobs/ingestion/Dockerfile }
+          - { image: resume-import-processor, dockerfile: jobs/resume-import-processor/Dockerfile }
+          - { image: ontology-importer, dockerfile: jobs/ontology-importer/Dockerfile }
+          - { image: public-api, dockerfile: services/public-api/Dockerfile }
+          - { image: db, dockerfile: db/Dockerfile }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: false
+          load: true
+          tags: tucaken/${{ matrix.image }}:ci
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+      - name: Smoke test shared-package resolution
+        if: matrix.image != 'db'
+        env:
+          IMAGE: tucaken/${{ matrix.image }}:ci
+        run: |
+          docker run --rm --entrypoint node "$IMAGE" \
+            -e "import('@tucaken/ai-shared').then(() => console.log('ai-shared resolved'))"
+
+  # ── Portfolio: apps/portfolio (Next.js) ──────────────────────────────────
+  portfolio:
+    name: Portfolio Lint, Type Check, Test, Build
+    needs: [setup, changes]
+    if: needs.changes.outputs.portfolio == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-yarn
+        with:
+          node-version: ${{ needs.setup.outputs.node-version }}
+      - run: yarn workspace @tucaken/portfolio lint
+      - run: yarn workspace @tucaken/portfolio typecheck
+      - run: yarn workspace @tucaken/portfolio test --ci
+      - run: yarn workspace @tucaken/portfolio build
+
+  portfolio-docker:
+    name: Portfolio Docker Build + Smoke Test
+    needs: [changes, portfolio]
+    if: needs.changes.outputs.portfolio == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/portfolio/Dockerfile
+          push: false
+          load: true
+          tags: tucaken/portfolio:ci
+          cache-from: type=gha,scope=portfolio
+          cache-to: type=gha,mode=max,scope=portfolio
+      - name: Smoke test /api/health
+        run: |
+          docker run -d --name portfolio -p 3000:3000 \
+            -e METRICS_BEARER_TOKEN=ci-metrics-token tucaken/portfolio:ci
+          for i in $(seq 1 30); do
+            if curl -sf --max-time 2 http://localhost:3000/api/health > /dev/null; then
+              echo "Server ready (attempt $i)"
+              docker rm -f portfolio
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "/api/health not ready within 30s"
+          docker logs portfolio
+          exit 1
+
   ci-success:
     name: CI Complete
-    needs: [audit, lint, typecheck, test, admin-api-typecheck, admin-api-lint, admin-api-test, build, docker-build]
+    needs:
+      - audit
+      - lint
+      - typecheck
+      - test
+      - admin-api-typecheck
+      - admin-api-lint
+      - admin-api-test
+      - build
+      - docker-build
+      - workers-typecheck
+      - workers-test
+      - workers-lint
+      - workers-docker
+      - portfolio
+      - portfolio-docker
     runs-on: ubuntu-latest
     if: always()
-    env:
-      AUDIT_RESULT: ${{ needs.audit.result }}
-      LINT_RESULT: ${{ needs.lint.result }}
-      TYPECHECK_RESULT: ${{ needs.typecheck.result }}
-      TEST_RESULT: ${{ needs.test.result }}
-      ADMIN_API_TYPECHECK_RESULT: ${{ needs.admin-api-typecheck.result }}
-      ADMIN_API_LINT_RESULT: ${{ needs.admin-api-lint.result }}
-      ADMIN_API_TEST_RESULT: ${{ needs.admin-api-test.result }}
-      BUILD_RESULT: ${{ needs.build.result }}
-      DOCKER_BUILD_RESULT: ${{ needs.docker-build.result }}
     steps:
+      # A skipped job means its area did not change; only failure or
+      # cancellation fails the gate. workers-lint is continue-on-error, so it
+      # reports success here even when it finds errors.
       - name: Check Results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          FAILED=false
-          for R in "$AUDIT_RESULT" "$LINT_RESULT" "$TYPECHECK_RESULT" "$TEST_RESULT" "$ADMIN_API_TYPECHECK_RESULT" "$ADMIN_API_LINT_RESULT" "$ADMIN_API_TEST_RESULT" "$BUILD_RESULT" "$DOCKER_BUILD_RESULT"; do
-            if [ "$R" = "failure" ]; then FAILED=true; fi
-            if [ "$R" = "cancelled" ]; then FAILED=true; fi
+          echo "Job results: $RESULTS"
+          for R in $RESULTS; do
+            if [ "$R" = "failure" ] || [ "$R" = "cancelled" ]; then
+              echo "CI failed"
+              exit 1
+            fi
           done
-          if [ "$FAILED" = "true" ]; then
-            echo "CI failed"
-            exit 1
-          fi
           echo "CI passed"
