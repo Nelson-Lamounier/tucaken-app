@@ -1,0 +1,9 @@
+{
+  "name": "tucaken-firebase-auth-emulator",
+  "private": true,
+  "description": "Pinned firebase-tools for the local Auth emulator image. Built standalone inside its Docker image; not a workspace of the monorepo.",
+  "packageManager": "yarn@4.12.0",
+  "dependencies": {
+    "firebase-tools": "15.38.1"
+  }
+}

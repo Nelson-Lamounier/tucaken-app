@@ -87,6 +87,38 @@ local-cluster-logs:
 local-cluster-stop:
     npx tsx scripts/local-dev.ts --cluster --stop
 
+# ── Local stack (GCP emulators) ───────────────────────────────────────────────
+# Postgres 18 + pgvector, fake GCS and the Firebase Auth emulator; see
+# deploy/local/README.md.
+
+stack_compose := "docker compose -f deploy/local/compose.yml"
+
+# Build and start the local stack; fails if the migrations fail
+stack-up:
+    {{stack_compose}} up -d --build
+    {{stack_compose}} wait db-migrate
+
+# Stop the local stack, keeping its data
+stack-down:
+    {{stack_compose}} down
+
+# Stop the local stack, DELETE its data (db, buckets, auth accounts), restart
+stack-reset:
+    {{stack_compose}} down -v
+    just stack-up
+
+# Re-run the migrations against the local database
+stack-migrate:
+    {{stack_compose}} run --rm db-migrate
+
+# psql into the local database
+stack-psql:
+    {{stack_compose}} exec postgres psql -U postgres -d tucaken
+
+# Follow logs from every local-stack service
+stack-logs:
+    {{stack_compose}} logs -f
+
 # ── CI Smoke Test ─────────────────────────────────────────────────────────────
 
 # Build image and run the Docker smoke test (mirrors ci.yml docker-build job)

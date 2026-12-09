@@ -95,6 +95,7 @@ jobs:
               - 'tsconfig.workers.base.json'
               - 'eslint.workers.config.mjs'
               - 'jest.config.base.cjs'
+              - 'deploy/local/**'
             portfolio:
               - 'apps/portfolio/**'
 
@@ -331,6 +332,31 @@ jobs:
           node-version: ${{ needs.setup.outputs.node-version }}
       - run: yarn lint:workers
 
+  # Applies every migration to an EMPTY Postgres 18 + pgvector, using the
+  # same compose file as `just stack-up`. Catches migrations that only
+  # worked against the old production data (e.g. seeds with FKs to rows
+  # loaded by a job, not a migration).
+  migrations-from-empty:
+    name: Migrations Apply From Empty
+    needs: [changes]
+    if: needs.changes.outputs.workers == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Postgres and run the migrations
+        run: |
+          docker compose -f deploy/local/compose.yml up -d --build db-migrate
+          docker compose -f deploy/local/compose.yml wait db-migrate
+      - name: Re-run to prove idempotency
+        run: |
+          APPLIED=$(docker compose -f deploy/local/compose.yml run --rm db-migrate | grep -c '→' || true)
+          echo "Migrations re-applied on second run: $APPLIED"
+          test "$APPLIED" -eq 0
+      - name: Show migration logs
+        if: failure()
+        run: docker compose -f deploy/local/compose.yml logs db-migrate postgres
+
   workers-docker:
     name: Docker Build (${{ matrix.image }})
     needs: [changes, workers-typecheck]
@@ -439,6 +465,7 @@ jobs:
       - workers-test
       - workers-lint
       - workers-docker
+      - migrations-from-empty
       - portfolio
       - portfolio-docker
     runs-on: ubuntu-latest
