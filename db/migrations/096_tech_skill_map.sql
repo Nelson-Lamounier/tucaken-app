@@ -34,7 +34,11 @@ CREATE TABLE IF NOT EXISTS tech_skill_map (
 CREATE INDEX IF NOT EXISTS idx_tech_skill_map_tech ON tech_skill_map (tech_canonical);
 
 -- Seed: top corpus technologies -> canonical skills (tool + implied capability).
-INSERT INTO tech_skill_map (tech_canonical, skill_canonical) VALUES
+-- Only rows whose skill already exists are inserted: on an empty database
+-- (local stack, a fresh Cloud SQL instance) skill_ontology is loaded later by
+-- the ontology-importer, so an unconditional insert violates the FK.
+INSERT INTO tech_skill_map (tech_canonical, skill_canonical)
+SELECT v.tech_canonical, v.skill_canonical FROM (VALUES
     -- IaC / CDK
     ('aws_cdk', 'aws cdk'), ('aws_cdk', 'infrastructure as code'),
     ('cdk_nag', 'cdk nag'), ('cdk_nag', 'infrastructure as code'),
@@ -94,4 +98,6 @@ INSERT INTO tech_skill_map (tech_canonical, skill_canonical) VALUES
     -- observability
     ('prometheus', 'prometheus'), ('prometheus', 'metrics and monitoring'),
     ('opentelemetry', 'opentelemetry'), ('opentelemetry', 'distributed tracing')
+) AS v (tech_canonical, skill_canonical)
+WHERE EXISTS (SELECT 1 FROM skill_ontology s WHERE s.canonical_name = v.skill_canonical)
 ON CONFLICT (tech_canonical, skill_canonical) DO NOTHING;
