@@ -17,7 +17,7 @@ const daysSchema = z
 
 /** Applications + resumes the caller generated per day (dense, zero-filled). */
 export const getDailyActivityFn = createServerFn({ method: 'GET' })
-  .inputValidator(daysSchema)
+  .validator(daysSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<ActivitySeries>(`/activity/daily?days=${data.days}`, {

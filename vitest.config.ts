@@ -9,6 +9,17 @@
 import { defineConfig } from 'vitest/config'
 import { fileURLToPath } from 'node:url'
 
+/**
+ * happy-dom 21 rejects `Animation.finished` with an AbortError on cancel()
+ * but, unlike browsers, does not mark that rejection handled as the Web
+ * Animations spec requires. Motion cancels WAAPI animations whenever a value
+ * is interrupted, so each interrupted animation surfaces as an "unhandled
+ * rejection". Ignore exactly that error; every other unhandled error still
+ * fails the run.
+ */
+const isHappyDomAnimationCancel = (error: { name?: string; message?: string }): boolean =>
+  error.name === 'AbortError' && error.message === 'The animation was canceled.'
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -18,6 +29,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    onUnhandledError: (error) => !isHappyDomAnimationCancel(error),
     include: ['src/__tests__/**/*.test.ts', 'src/__tests__/**/*.test.tsx'],
     env: {
       STRATEGIST_TABLE_NAME: 'test-strategist-table',

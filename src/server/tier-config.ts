@@ -65,7 +65,7 @@ export const getPublicTierConfigFn = createServerFn({ method: 'GET' }).handler(
 // -----------------------------------------------------------------------------
 
 export const updateTierConfigFn = createServerFn({ method: 'POST' })
-  .inputValidator(TierConfigSchema)
+  .validator(TierConfigSchema)
   .handler(async ({ data }): Promise<{ updated: true }> => {
     await requireAdmin()
     return apiFetch<{ updated: true }>('/tier-config', {
@@ -116,7 +116,7 @@ const CreateTierPriceInput = z.object({
 })
 
 export const createTierStripePriceFn = createServerFn({ method: 'POST' })
-  .inputValidator(CreateTierPriceInput)
+  .validator(CreateTierPriceInput)
   .handler(async ({ data }): Promise<{ priceId: string; productId: string; unitAmount: number; currency: string }> => {
     await requireAdmin()
     const unitAmount = toMinorUnits(data.amount)

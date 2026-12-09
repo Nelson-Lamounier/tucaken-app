@@ -135,7 +135,7 @@ export function useStageDraft(
       // Skip PATCH if nothing has changed since the last successful sync.
       if (snapshot === lastSyncedRef.current) return
 
-      // Cast to Record<string, unknown> — patchStageFn accepts z.record(z.any())
+      // Cast to Record<string, unknown> — patchStageFn accepts z.record(z.string(), z.any())
       const userState = draft as unknown as Record<string, unknown>
       void patchStageFn({
         data: { slug, stage, userState, scheduleAt: draft.scheduleAt || null },

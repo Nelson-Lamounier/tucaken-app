@@ -90,7 +90,7 @@ const periodSchema = z
  * @returns Flat token/duration stats record
  */
 export const getRealtimeUsageFn = createServerFn({ method: 'GET' })
-  .inputValidator(periodSchema)
+  .validator(periodSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -108,7 +108,7 @@ export const getRealtimeUsageFn = createServerFn({ method: 'GET' })
  * @returns Array of daily ResultsByTime from Cost Explorer
  */
 export const getBilledCostsFn = createServerFn({ method: 'GET' })
-  .inputValidator(periodSchema)
+  .validator(periodSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -127,7 +127,7 @@ export const getBilledCostsFn = createServerFn({ method: 'GET' })
  * @returns Flat invocation/safety stats record
  */
 export const getChatbotUsageFn = createServerFn({ method: 'GET' })
-  .inputValidator(periodSchema)
+  .validator(periodSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -144,7 +144,7 @@ export const getChatbotUsageFn = createServerFn({ method: 'GET' })
  * @returns Flat inputTokens / outputTokens stats record
  */
 export const getSelfHealingUsageFn = createServerFn({ method: 'GET' })
-  .inputValidator(periodSchema)
+  .validator(periodSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 

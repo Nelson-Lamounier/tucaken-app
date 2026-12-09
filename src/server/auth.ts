@@ -86,7 +86,7 @@ const loginUrlSchema = z.object({
  * Optionally accepts a `provider` to trigger Cognito identity federation (Google / GitHub).
  */
 export const getLoginUrlFn = createServerFn({ method: 'POST' })
-  .inputValidator(loginUrlSchema)
+  .validator(loginUrlSchema)
   .handler(async ({ data }) => {
     const codeVerifier = generateRandomString(64)
     const codeChallenge = await generateCodeChallenge(codeVerifier)
@@ -175,7 +175,7 @@ export type SignInResult =
   | { success: false; challenge: 'SOFTWARE_TOKEN_MFA' | 'SMS_MFA' | string }
 
 export const signInWithPasswordFn = createServerFn({ method: 'POST' })
-  .inputValidator(signInPasswordSchema)
+  .validator(signInPasswordSchema)
   .handler(async ({ data }): Promise<SignInResult> => {
     enforceAuthRateLimit('signin')
     if (MOCK_AUTH) return { success: true, isNewUser: true }
@@ -241,7 +241,7 @@ const respondToMfaSchema = z.object({
 })
 
 export const respondToMfaChallengeFn = createServerFn({ method: 'POST' })
-  .inputValidator(respondToMfaSchema)
+  .validator(respondToMfaSchema)
   .handler(async ({ data }) => {
     enforceAuthRateLimit('mfa')
     const { client, clientId } = makeCognitoClient()
@@ -294,7 +294,7 @@ const ALREADY_HAS_ACCOUNT_MSG =
   'An account with this email already exists. Please sign in instead.'
 
 export const signUpFn = createServerFn({ method: 'POST' })
-  .inputValidator(signUpSchema)
+  .validator(signUpSchema)
   .handler(async ({ data }) => {
     enforceAuthRateLimit('signup')
     if (MOCK_AUTH) return { success: true }
@@ -363,7 +363,7 @@ const confirmSignUpSchema = z.object({
 })
 
 export const confirmSignUpFn = createServerFn({ method: 'POST' })
-  .inputValidator(confirmSignUpSchema)
+  .validator(confirmSignUpSchema)
   .handler(async ({ data }) => {
     enforceAuthRateLimit('confirm')
     if (MOCK_AUTH) return { success: true, isNewUser: true }
@@ -420,7 +420,7 @@ export const confirmSignUpFn = createServerFn({ method: 'POST' })
   })
 
 export const resendConfirmationCodeFn = createServerFn({ method: 'POST' })
-  .inputValidator(z.object({ email: z.string().email() }))
+  .validator(z.object({ email: z.string().email() }))
   .handler(async ({ data }) => {
     enforceAuthRateLimit('resend_code')
     const { client, clientId } = makeCognitoClient()
@@ -433,7 +433,7 @@ export const resendConfirmationCodeFn = createServerFn({ method: 'POST' })
 // =============================================================================
 
 export const forgotPasswordFn = createServerFn({ method: 'POST' })
-  .inputValidator(z.object({ email: z.string().email() }))
+  .validator(z.object({ email: z.string().email() }))
   .handler(async ({ data }) => {
     enforceAuthRateLimit('forgot_password')
     const { client, clientId } = makeCognitoClient()
@@ -453,7 +453,7 @@ const resetPasswordSchema = z.object({
 })
 
 export const confirmForgotPasswordFn = createServerFn({ method: 'POST' })
-  .inputValidator(resetPasswordSchema)
+  .validator(resetPasswordSchema)
   .handler(async ({ data }) => {
     enforceAuthRateLimit('forgot_password')
     const { client, clientId } = makeCognitoClient()
@@ -479,7 +479,7 @@ export const confirmForgotPasswordFn = createServerFn({ method: 'POST' })
 
 /** Logs the user out by clearing session cookies and returning logout URL. */
 export const logoutFn = createServerFn({ method: 'POST' })
-  .inputValidator(z.object({ appOrigin: z.string().optional() }))
+  .validator(z.object({ appOrigin: z.string().optional() }))
   .handler(async () => {
     // Revoke the refresh token first (best-effort) — with token revocation
     // enabled on the pool this invalidates every token minted from it.

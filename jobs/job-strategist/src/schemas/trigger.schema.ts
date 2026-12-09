@@ -101,9 +101,7 @@ export const CoachRequestSchema = z
             .max(200, 'Application slug must be at most 200 characters')
             .regex(/^[a-z0-9-]+$/, 'Application slug must be kebab-case'),
         interviewStage: z.enum(INTERVIEW_STAGES, {
-            errorMap: () => ({
-                message: `Interview stage must be one of: ${INTERVIEW_STAGES.join(', ')}`,
-            }),
+            error: `Interview stage must be one of: ${INTERVIEW_STAGES.join(', ')}`,
         }),
     })
     .strict();

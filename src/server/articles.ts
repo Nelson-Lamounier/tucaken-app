@@ -124,7 +124,7 @@ const createArticleSchema = z.object({
  * @returns Array of article summaries from admin-api
  */
 export const getArticlesFn = createServerFn({ method: 'GET' })
-  .inputValidator(getArticlesSchema)
+  .validator(getArticlesSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
 
@@ -148,7 +148,7 @@ export const getArticlesFn = createServerFn({ method: 'GET' })
  * @returns { slug, content } or null if not found
  */
 export const getArticleContentFn = createServerFn({ method: 'GET' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(async ({ data: slug }) => {
     await requireAdmin()
 
@@ -174,7 +174,7 @@ export const getArticleContentFn = createServerFn({ method: 'GET' })
  * @returns Success indicator with queued status
  */
 export const publishArticleFn = createServerFn({ method: 'POST' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(async ({ data: slug }) => {
     await requireAdmin()
 
@@ -192,7 +192,7 @@ export const publishArticleFn = createServerFn({ method: 'POST' })
  * @returns Success indicator
  */
 export const unpublishArticleFn = createServerFn({ method: 'POST' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(async ({ data: slug }) => {
     await requireAdmin()
 
@@ -214,7 +214,7 @@ export const unpublishArticleFn = createServerFn({ method: 'POST' })
  * @returns Success indicator
  */
 export const deleteArticleFn = createServerFn({ method: 'POST' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(async ({ data: slug }) => {
     await requireAdmin()
 
@@ -238,7 +238,7 @@ export const deleteArticleFn = createServerFn({ method: 'POST' })
  * @returns Success indicator
  */
 export const saveArticleContentFn = createServerFn({ method: 'POST' })
-  .inputValidator(saveContentSchema)
+  .validator(saveContentSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
 
@@ -260,7 +260,7 @@ export const saveArticleContentFn = createServerFn({ method: 'POST' })
  * @returns Success indicator
  */
 export const saveArticleMetadataFn = createServerFn({ method: 'POST' })
-  .inputValidator(saveMetadataSchema)
+  .validator(saveMetadataSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
 
@@ -286,7 +286,7 @@ export const saveArticleMetadataFn = createServerFn({ method: 'POST' })
  * @returns { slug, totalVersions, versions[] }
  */
 export const getArticleVersionsFn = createServerFn({ method: 'GET' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(
     async ({ data: slug }): Promise<{ slug: string; totalVersions: number; versions: RunVersion[] }> => {
       await requireAdmin()
@@ -312,7 +312,7 @@ export const getArticleVersionsFn = createServerFn({ method: 'GET' })
  * @returns ArticleMetadata or null if not found
  */
 export const getArticleMetadataFn = createServerFn({ method: 'GET' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(async ({ data: slug }) => {
     await requireAdmin()
     try {
@@ -361,7 +361,7 @@ const topicCandidatesSchema = z
  * Feeds the builder's "Start from a suggested topic" dropdown.
  */
 export const getTopicCandidatesFn = createServerFn({ method: 'GET' })
-  .inputValidator(topicCandidatesSchema)
+  .validator(topicCandidatesSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     const qs = data.githubRepoId ? `?githubRepoId=${encodeURIComponent(data.githubRepoId)}` : ''
@@ -385,7 +385,7 @@ export const getTopicCandidatesFn = createServerFn({ method: 'GET' })
  * @returns { success, slug } on creation
  */
 export const createArticleFn = createServerFn({ method: 'POST' })
-  .inputValidator(createArticleSchema)
+  .validator(createArticleSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
 
@@ -412,7 +412,7 @@ export const createArticleFn = createServerFn({ method: 'POST' })
  * @returns { available: boolean }
  */
 export const checkSlugAvailableFn = createServerFn({ method: 'GET' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(async ({ data: slug }) => {
     await requireAdmin()
 

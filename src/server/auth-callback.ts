@@ -30,7 +30,7 @@ const authCallbackSchema = z.object({
  * @throws If PKCE verifier or OAuth state cookies are missing/mismatched
  */
 export const handleAuthCallbackFn = createServerFn({ method: 'POST' })
-  .inputValidator(authCallbackSchema)
+  .validator(authCallbackSchema)
   .handler(async ({ data }) => {
     const { code, state } = data
     const codeVerifier = getCookie('pkce_verifier')

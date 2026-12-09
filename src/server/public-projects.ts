@@ -28,7 +28,7 @@ const paramsSchema = z.object({
 
 /** Returns the public case study, or null when not found / not public. */
 export const getPublicCaseStudyFn = createServerFn({ method: 'GET' })
-  .inputValidator(paramsSchema)
+  .validator(paramsSchema)
   .handler(async ({ data }): Promise<PublicCaseStudy | null> => {
     const url = `${PUBLIC_API_URL}/public/projects/${encodeURIComponent(data.username)}/${encodeURIComponent(data.slug)}`
     const res = await fetch(url, { headers: { Accept: 'application/json' } })

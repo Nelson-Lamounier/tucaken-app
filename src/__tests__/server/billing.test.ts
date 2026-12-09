@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('@tanstack/react-start', () => ({
   createServerFn: () => {
     const chain: Record<string, unknown> = {}
-    chain.inputValidator = () => chain
+    chain.validator = () => chain
     chain.handler = (fn: unknown) => fn
     return chain
   },

@@ -93,7 +93,7 @@ const deleteKeySchema = z.object({
  *      from the browser and persists `publicUrl`
  */
 export const presignMediaUploadFn = createServerFn({ method: 'POST' })
-  .inputValidator(presignInputSchema)
+  .validator(presignInputSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
 
@@ -139,7 +139,7 @@ export const presignMediaUploadFn = createServerFn({ method: 'POST' })
 
 /** Deletes an article media object (admin only). Used to clear stale sibling extensions on replace. */
 export const deleteMediaFn = createServerFn({ method: 'POST' })
-  .inputValidator(deleteKeySchema)
+  .validator(deleteKeySchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     await apiFetch<{ deleted: boolean }>(`/assets/${encodeURIComponent(data.key)}`, {

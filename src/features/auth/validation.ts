@@ -45,9 +45,7 @@ export const signUpSchema = z
       .regex(/\d/, 'Add a number')
       .regex(/[^A-Za-z0-9]/, 'Add a symbol'),
     confirm: z.string(),
-    accept: z.literal(true, {
-      errorMap: () => ({ message: 'You must accept the terms' }),
-    }),
+    accept: z.literal(true, { error: 'You must accept the terms' }),
     marketing: z.boolean().optional(),
   })
   .refine((d) => d.password === d.confirm, {

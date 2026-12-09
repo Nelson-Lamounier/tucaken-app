@@ -4,19 +4,19 @@ import { deleteAdminUserSchema } from '../../server/admin-users'
 describe('deleteAdminUserSchema', () => {
   it('accepts a soft delete with a reason', () => {
     const r = deleteAdminUserSchema.safeParse({
-      id: '11111111-1111-1111-1111-111111111111', mode: 'soft', reason: 'spam',
+      id: '11111111-1111-4111-8111-111111111111', mode: 'soft', reason: 'spam',
     })
     expect(r.success).toBe(true)
   })
   it('accepts a hard delete with no reason', () => {
     const r = deleteAdminUserSchema.safeParse({
-      id: '11111111-1111-1111-1111-111111111111', mode: 'hard',
+      id: '11111111-1111-4111-8111-111111111111', mode: 'hard',
     })
     expect(r.success).toBe(true)
   })
   it('rejects a bad mode', () => {
     const r = deleteAdminUserSchema.safeParse({
-      id: '11111111-1111-1111-1111-111111111111', mode: 'purge',
+      id: '11111111-1111-4111-8111-111111111111', mode: 'purge',
     })
     expect(r.success).toBe(false)
   })

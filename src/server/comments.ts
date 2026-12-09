@@ -73,7 +73,7 @@ export const getPendingCommentsFn = createServerFn({ method: 'GET' }).handler(as
  * @returns Success indicator
  */
 export const moderateCommentFn = createServerFn({ method: 'POST' })
-  .inputValidator(moderateCommentSchema)
+  .validator(moderateCommentSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -96,7 +96,7 @@ export const moderateCommentFn = createServerFn({ method: 'POST' })
  * @returns Success indicator
  */
 export const deleteCommentFn = createServerFn({ method: 'POST' })
-  .inputValidator(deleteCommentSchema)
+  .validator(deleteCommentSchema)
   .handler(async ({ data: compositeId }) => {
     await requireAuth()
 

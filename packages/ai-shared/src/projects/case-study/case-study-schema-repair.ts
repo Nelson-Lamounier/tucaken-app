@@ -61,6 +61,10 @@ function clampAtPath(root: unknown, path: readonly (string | number)[], max: num
  * @param issues `zodError.issues` from the failed `safeParse`.
  * @returns A repaired clone (or `raw` unchanged when it isn't an object).
  */
+/** Zod 4 issue paths are `PropertyKey[]`; JSON model output never has symbol keys. */
+const isJsonPath = (path: readonly PropertyKey[]): path is readonly (string | number)[] =>
+    path.every((segment) => typeof segment !== 'symbol');
+
 export function clampOversizedFields(raw: unknown, issues: readonly ZodIssue[]): unknown {
     if (raw === null || typeof raw !== 'object') return raw;
 
@@ -71,6 +75,7 @@ export function clampOversizedFields(raw: unknown, issues: readonly ZodIssue[]):
         if (issue.code !== 'too_big') continue;
         const max = typeof issue.maximum === 'bigint' ? Number(issue.maximum) : issue.maximum;
         if (typeof max !== 'number' || !Number.isFinite(max)) continue;
+        if (!isJsonPath(issue.path)) continue;
         clampAtPath(clone, issue.path, max);
         clampedPaths.push(`${issue.path.join('.') || '<root>'}→${max}`);
     }
@@ -141,10 +146,11 @@ function architectureFromString(source: string): ArchitectureObject {
 }
 
 export function coerceArchitectureString(raw: unknown, issues: readonly ZodIssue[]): unknown {
+    // Zod 4 issues no longer carry `received`; the string check on the
+    // value itself (below) is what confirms the bare-string shape.
     const hit = issues.some((i) =>
         i.code === 'invalid_type' &&
-        i.path.length === 1 && i.path[0] === 'architecture' &&
-        (i as { received?: unknown }).received === 'string',
+        i.path.length === 1 && i.path[0] === 'architecture',
     );
     if (!hit || raw === null || typeof raw !== 'object') return raw;
 

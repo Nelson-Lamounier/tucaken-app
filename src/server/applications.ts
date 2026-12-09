@@ -52,7 +52,7 @@ const updateStatusSchema = z.object({
  * @returns Array of application summaries sorted by most recently updated
  */
 export const getApplicationsFn = createServerFn({ method: 'GET' })
-  .inputValidator(getApplicationsSchema)
+  .validator(getApplicationsSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -90,7 +90,7 @@ export const getScheduledInterviewsFn = createServerFn({ method: 'GET' }).handle
  * watcher stampede saturated the API's connection pool (2026-07-18).
  */
 export const getApplicationStatusFn = createServerFn({ method: 'GET' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(async ({ data: slug }) => {
     await requireAuth()
     return apiFetch<{ slug: string; status: string }>(
@@ -100,7 +100,7 @@ export const getApplicationStatusFn = createServerFn({ method: 'GET' })
   })
 
 export const getApplicationDetailFn = createServerFn({ method: 'GET' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(async ({ data: slug }) => {
     await requireAuth()
 
@@ -118,7 +118,7 @@ export const getApplicationDetailFn = createServerFn({ method: 'GET' })
  * @returns Success indicator
  */
 export const deleteApplicationFn = createServerFn({ method: 'POST' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(async ({ data: slug }) => {
     await requireAuth()
 
@@ -138,7 +138,7 @@ export const deleteApplicationFn = createServerFn({ method: 'POST' })
  * @returns Success indicator
  */
 export const patchApplicationAnnotationsFn = createServerFn({ method: 'POST' })
-  .inputValidator(z.object({ slug: z.string().min(1), annotations: z.record(z.any()) }))
+  .validator(z.object({ slug: z.string().min(1), annotations: z.record(z.string(), z.any()) }))
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -162,7 +162,7 @@ export const patchApplicationAnnotationsFn = createServerFn({ method: 'POST' })
  * @returns Success indicator with the new status
  */
 export const updateApplicationStatusFn = createServerFn({ method: 'POST' })
-  .inputValidator(updateStatusSchema)
+  .validator(updateStatusSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -249,7 +249,7 @@ export const getTailoredResumesFn = createServerFn({ method: 'GET' }).handler(as
 
 const updateResumeDataSchema = z.object({
   slug: z.string().min(1),
-  resume: z.record(z.unknown()),
+  resume: z.record(z.string(), z.unknown()),
 })
 
 /**
@@ -261,7 +261,7 @@ const updateResumeDataSchema = z.object({
  * @returns Success indicator
  */
 export const updateApplicationResumeFn = createServerFn({ method: 'POST' })
-  .inputValidator(updateResumeDataSchema)
+  .validator(updateResumeDataSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     await apiFetch<{ success: boolean }>(
@@ -303,7 +303,7 @@ export const updateCoverLetterSchema = z.object({
  * @returns Success indicator
  */
 export const updateApplicationCoverLetterFn = createServerFn({ method: 'POST' })
-  .inputValidator(updateCoverLetterSchema)
+  .validator(updateCoverLetterSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -334,7 +334,7 @@ export const updateApplicationCoverLetterFn = createServerFn({ method: 'POST' })
  * @returns `{ url }` when a canonical PDF exists, otherwise `null`
  */
 export const getResumePdfUrlFn = createServerFn({ method: 'GET' })
-  .inputValidator(z.object({ slug: z.string().min(1), filename: z.string().min(1).optional() }))
+  .validator(z.object({ slug: z.string().min(1), filename: z.string().min(1).optional() }))
   .handler(async ({ data }): Promise<{ url: string } | null> => {
     await requireAuth()
 
