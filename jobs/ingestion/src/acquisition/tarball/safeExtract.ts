@@ -51,7 +51,7 @@ export async function safeExtract(tarballPath: string, destDir: string, maxEntri
             return safeFilter(p, entry);
         },
         preserveOwner: false,
-        noChmod:       true,
-    } as tar.TarOptionsWithAliases & { filter: (p: string, e: TarEntryLike) => boolean });
+        chmod:         false,
+    });
     return { rootDir };
 }
