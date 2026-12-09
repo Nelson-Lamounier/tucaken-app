@@ -5,6 +5,11 @@
   ],
   "exclude": [
     "admin-api",
+    "apps",
+    "services",
+    "jobs",
+    "packages",
+    "db",
     "node_modules"
   ],
   "compilerOptions": {

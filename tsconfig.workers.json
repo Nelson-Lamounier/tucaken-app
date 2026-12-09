@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": [
+      "ES2023"
+    ],
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noImplicitReturns": true,
+    "inlineSourceMap": true,
+    "inlineSources": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@tucaken/ai-shared": [
+        "./packages/ai-shared/src/index.ts"
+      ]
+    }
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "packages/ai-shared"
+    },
+    {
+      "path": "jobs/article-pipeline"
+    },
+    {
+      "path": "jobs/job-strategist"
+    },
+    {
+      "path": "jobs/ingestion"
+    },
+    {
+      "path": "jobs/resume-import-processor"
+    },
+    {
+      "path": "jobs/ontology-importer"
+    }
+  ]
+}

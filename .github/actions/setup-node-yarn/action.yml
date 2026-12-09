@@ -58,7 +58,9 @@ runs:
       shell: bash
       run: |
         if [ -f yarn.lock ]; then
-          HASH=$(cat yarn.lock package.json $(find apps packages -name 'package.json' 2>/dev/null | sort) \
+          # Every committed workspace manifest (admin-api, apps, jobs, packages,
+          # services, db), so a dependency change in any workspace busts the cache.
+          HASH=$(cat yarn.lock $(git ls-files '*package.json' | sort) \
             2>/dev/null | sha256sum | cut -d' ' -f1)
         else
           HASH="${{ github.sha }}"

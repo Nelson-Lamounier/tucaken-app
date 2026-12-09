@@ -1,0 +1,42 @@
+# syntax=docker/dockerfile:1
+# Article pipeline worker (Cloud Run Job).
+# Build from the monorepo root:  docker build -f jobs/article-pipeline/Dockerfile .
+
+# ── Stage 0: workspace manifests only ───────────────────────────────────────
+# Yarn needs every workspace's package.json (plus yarn.lock and the vendored
+# motion-plus tarball) to resolve the lockfile. Copying only those into /out
+# keeps the install layer below cached until a manifest actually changes.
+FROM node:22-alpine AS manifests
+WORKDIR /src
+COPY . .
+RUN mkdir /out \
+ && find . -name node_modules -prune -o -name package.json -print | tar -cf - -T - | tar -xf - -C /out \
+ && cp yarn.lock .yarnrc.yml /out/ \
+ && cp -R vendor /out/vendor
+
+# ── Stage 1: build ──────────────────────────────────────────────────────────
+FROM node:22-alpine AS builder
+WORKDIR /app
+RUN corepack enable && corepack prepare yarn@4.12.0 --activate
+COPY --from=manifests /out/ ./
+RUN yarn workspaces focus @tucaken/ai-shared @tucaken/article-pipeline
+COPY tsconfig.workers.json ./
+COPY packages/ai-shared ./packages/ai-shared
+COPY jobs/article-pipeline ./jobs/article-pipeline
+# Project references build ai-shared first; fail the image if the entrypoint
+# was not emitted.
+RUN node_modules/.bin/tsc -b jobs/article-pipeline && test -f jobs/article-pipeline/dist/run-pipeline.js
+RUN yarn workspaces focus @tucaken/ai-shared @tucaken/article-pipeline --production
+
+# ── Stage 2: runtime ────────────────────────────────────────────────────────
+FROM node:22-alpine AS runtime
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup -u 1001
+WORKDIR /app
+COPY --from=builder --chown=appuser:appgroup /app/node_modules ./node_modules
+COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/package.json ./packages/ai-shared/
+COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/dist ./packages/ai-shared/dist
+COPY --from=builder --chown=appuser:appgroup /app/jobs/article-pipeline/package.json ./jobs/article-pipeline/
+COPY --from=builder --chown=appuser:appgroup /app/jobs/article-pipeline/dist ./jobs/article-pipeline/dist
+USER appuser
+WORKDIR /app/jobs/article-pipeline
+CMD ["node", "dist/run-pipeline.js"]

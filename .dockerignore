@@ -1,8 +1,22 @@
-node_modules
-dist
+# Build context is the monorepo root for every image; keep it small and
+# never ship secrets or local data.
+**/node_modules
+**/dist
+**/.next
+**/coverage
+**/*.tsbuildinfo
 .git
-.env
-.env.*
+.claude
+.codex
+**/.env
+**/.env.*
+!**/.env.example
 *.log
-coverage
 .nyc_output
+docs
+coaching-exports
+research-exports
+kb-exports
+# Real-PII resume fixtures (local only)
+jobs/resume-import-processor/src/parsers/__tests__/fixtures/*.pdf
+jobs/resume-import-processor/src/parsers/__tests__/fixtures/*.docx
