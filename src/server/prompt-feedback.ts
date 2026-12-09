@@ -38,7 +38,7 @@ export interface PromptQualityStats {
 // ─── Server functions ─────────────────────────────────────────────────────────
 
 export const submitPromptFeedbackFn = createServerFn({ method: 'POST' })
-  .inputValidator(submitFeedbackSchema)
+  .validator(submitFeedbackSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     await apiFetch('/prompt-feedback', {
@@ -49,7 +49,7 @@ export const submitPromptFeedbackFn = createServerFn({ method: 'POST' })
   })
 
 export const getPromptQualityStatsFn = createServerFn({ method: 'GET' })
-  .inputValidator(statsSchema)
+  .validator(statsSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     const response = await apiFetch<{ stats: PromptQualityStats[] }>(

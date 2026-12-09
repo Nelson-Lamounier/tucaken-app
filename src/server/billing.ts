@@ -234,7 +234,7 @@ const CreateCheckoutInput = z
   .merge(checkoutConsentSchema)
 
 export const createCheckoutSessionFn = createServerFn({ method: 'POST' })
-  .inputValidator(CreateCheckoutInput)
+  .validator(CreateCheckoutInput)
   .handler(async ({ data }) => {
     enforceBillingRateLimit('checkout')
     const tierConfig = await apiFetch<TierConfig>('/tier-config', { pathTemplate: '/tier-config' }).catch(() => null)
@@ -318,7 +318,7 @@ export const createCheckoutSessionFn = createServerFn({ method: 'POST' })
 const GetCheckoutInput = z.object({ sessionId: z.string().startsWith('cs_') })
 
 export const getCheckoutSessionFn = createServerFn({ method: 'GET' })
-  .inputValidator(GetCheckoutInput)
+  .validator(GetCheckoutInput)
   .handler(async ({ data }) => {
     const session = await stripe().checkout.sessions.retrieve(data.sessionId, {
       expand: ['line_items.data.price', 'subscription'],
@@ -429,7 +429,7 @@ function safePortalReturnPath(returnPath: string): string {
 }
 
 export const createPortalSessionFn = createServerFn({ method: 'POST' })
-  .inputValidator(CreatePortalInput)
+  .validator(CreatePortalInput)
   .handler(async ({ data }) => {
     enforceBillingRateLimit('billing_portal')
     const user = await requireAuth()
@@ -520,7 +520,7 @@ async function assertSubscriptionBelongsToUser(
  * without waiting for Stripe's webhook round-trip.
  */
 export const cancelSubscriptionFn = createServerFn({ method: 'POST' })
-  .inputValidator(CancelInput)
+  .validator(CancelInput)
   .handler(async ({ data }) => {
     const user = await requireAuth()
     const { customerId } = await assertSubscriptionBelongsToUser(
@@ -567,7 +567,7 @@ export const cancelSubscriptionFn = createServerFn({ method: 'POST' })
  * already-active subscription is a no-op.
  */
 export const resumeSubscriptionFn = createServerFn({ method: 'POST' })
-  .inputValidator(CancelInput)
+  .validator(CancelInput)
   .handler(async ({ data }) => {
     const user = await requireAuth()
     const { customerId } = await assertSubscriptionBelongsToUser(

@@ -9,82 +9,57 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './app/__root'
-import { Route as SignInRouteImport } from './app/sign-in'
-import { Route as PricingRouteImport } from './app/pricing'
-import { Route as OnboardingRouteImport } from './app/onboarding'
-import { Route as LoginRouteImport } from './app/login'
-import { Route as DashboardRouteImport } from './app/_dashboard'
-import { Route as TermsRouteRouteImport } from './app/terms/route'
-import { Route as PrivacyRouteRouteImport } from './app/privacy/route'
-import { Route as CookiesRouteRouteImport } from './app/cookies/route'
 import { Route as IndexRouteImport } from './app/index'
-import { Route as SignInCallbackRouteImport } from './app/sign-in.callback'
-import { Route as GithubCallbackRouteImport } from './app/github.callback'
-import { Route as CheckoutReturnRouteImport } from './app/checkout.return'
-import { Route as CheckoutTierRouteImport } from './app/checkout.$tier'
-import { Route as DashboardTestRouteImport } from './app/_dashboard.test'
-import { Route as DashboardSearchAnalyticsRouteImport } from './app/_dashboard.search-analytics'
-import { Route as DashboardResumeThemeRouteImport } from './app/_dashboard.resume-theme'
-import { Route as DashboardReportsRouteImport } from './app/_dashboard.reports'
-import { Route as DashboardOverviewRouteImport } from './app/_dashboard.overview'
-import { Route as DashboardCommentsRouteImport } from './app/_dashboard.comments'
-import { Route as DashboardCalendarRouteImport } from './app/_dashboard.calendar'
-import { Route as DashboardBillingRouteImport } from './app/_dashboard.billing'
-import { Route as DashboardAiAgentRouteImport } from './app/_dashboard.ai-agent'
+import { Route as DashboardRouteImport } from './app/_dashboard'
+import { Route as CookiesRouteRouteImport } from './app/cookies/route'
+import { Route as LoginRouteImport } from './app/login'
+import { Route as OnboardingRouteImport } from './app/onboarding'
+import { Route as PricingRouteImport } from './app/pricing'
+import { Route as PrivacyRouteRouteImport } from './app/privacy/route'
+import { Route as SignInRouteImport } from './app/sign-in'
+import { Route as TermsRouteRouteImport } from './app/terms/route'
 import { Route as DashboardSplatRouteImport } from './app/_dashboard.$'
-import { Route as DashboardResumesRouteRouteImport } from './app/_dashboard/resumes/route'
+import { Route as DashboardAiAgentRouteImport } from './app/_dashboard.ai-agent'
 import { Route as DashboardArticlesRouteRouteImport } from './app/_dashboard/articles/route'
-import { Route as DashboardSettingsIndexRouteImport } from './app/_dashboard.settings.index'
-import { Route as DashboardProjectsIndexRouteImport } from './app/_dashboard/projects/index'
-import { Route as DashboardArticlesIndexRouteImport } from './app/_dashboard/articles/index'
-import { Route as DashboardApplicationsIndexRouteImport } from './app/_dashboard/applications/index'
-import { Route as ArticlesPreviewSlugRouteImport } from './app/articles.preview.$slug'
-import { Route as DashboardSettingsGithubRouteImport } from './app/_dashboard.settings.github'
-import { Route as DashboardProjectsReviewRouteImport } from './app/_dashboard/projects/review'
-import { Route as DashboardProjectsIdRouteImport } from './app/_dashboard/projects/$id'
-import { Route as DashboardApplicationsNewRouteImport } from './app/_dashboard/applications/new'
-import { Route as DashboardApplicationsListRouteImport } from './app/_dashboard/applications/list'
-import { Route as DashboardApplicationsInterviewPrepRouteImport } from './app/_dashboard/applications/interview-prep'
-import { Route as DashboardApplicationsSlugRouteImport } from './app/_dashboard/applications/$slug'
-import { Route as DashboardResumesNewRouteRouteImport } from './app/_dashboard/resumes/new/route'
+import { Route as DashboardBillingRouteImport } from './app/_dashboard.billing'
+import { Route as DashboardCalendarRouteImport } from './app/_dashboard.calendar'
+import { Route as DashboardCommentsRouteImport } from './app/_dashboard.comments'
+import { Route as DashboardOverviewRouteImport } from './app/_dashboard.overview'
+import { Route as DashboardReportsRouteImport } from './app/_dashboard.reports'
+import { Route as DashboardResumeThemeRouteImport } from './app/_dashboard.resume-theme'
+import { Route as DashboardResumesRouteRouteImport } from './app/_dashboard/resumes/route'
+import { Route as DashboardSearchAnalyticsRouteImport } from './app/_dashboard.search-analytics'
+import { Route as DashboardTestRouteImport } from './app/_dashboard.test'
+import { Route as CheckoutTierRouteImport } from './app/checkout.$tier'
+import { Route as CheckoutReturnRouteImport } from './app/checkout.return'
+import { Route as GithubCallbackRouteImport } from './app/github.callback'
+import { Route as SignInCallbackRouteImport } from './app/sign-in.callback'
 import { Route as DashboardAdminUsersRouteRouteImport } from './app/_dashboard/admin/users/route'
+import { Route as DashboardApplicationsIndexRouteImport } from './app/_dashboard/applications/index'
+import { Route as DashboardApplicationsSlugRouteImport } from './app/_dashboard/applications/$slug'
+import { Route as DashboardApplicationsInterviewPrepRouteImport } from './app/_dashboard/applications/interview-prep'
+import { Route as DashboardApplicationsListRouteImport } from './app/_dashboard/applications/list'
+import { Route as DashboardApplicationsNewRouteImport } from './app/_dashboard/applications/new'
+import { Route as DashboardArticlesIndexRouteImport } from './app/_dashboard/articles/index'
+import { Route as DashboardProjectsIndexRouteImport } from './app/_dashboard/projects/index'
+import { Route as DashboardProjectsIdRouteImport } from './app/_dashboard/projects/$id'
+import { Route as DashboardProjectsReviewRouteImport } from './app/_dashboard/projects/review'
+import { Route as DashboardResumesNewRouteRouteImport } from './app/_dashboard/resumes/new/route'
+import { Route as DashboardSettingsIndexRouteImport } from './app/_dashboard.settings.index'
+import { Route as DashboardSettingsGithubRouteImport } from './app/_dashboard.settings.github'
+import { Route as ArticlesPreviewSlugRouteImport } from './app/articles.preview.$slug'
 import { Route as DashboardArticlesNewIndexRouteImport } from './app/_dashboard/articles/new/index'
-import { Route as UUsernamePSlugRouteImport } from './app/u/$username/p/$slug'
 import { Route as DashboardProjectsIdEditRouteImport } from './app/_dashboard/projects/$id.edit'
+import { Route as UUsernamePSlugRouteImport } from './app/u/$username/p/$slug'
 import { Route as DashboardAdminUsersUserIdReposRepoRouteImport } from './app/_dashboard/admin/users_.$userId.repos.$repo'
 
-const SignInRoute = SignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OnboardingRoute = OnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/_dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRouteRoute = TermsRouteRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRouteRoute = PrivacyRouteRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CookiesRouteRoute = CookiesRouteRouteImport.update({
@@ -92,34 +67,84 @@ const CookiesRouteRoute = CookiesRouteRouteImport.update({
   path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignInCallbackRoute = SignInCallbackRouteImport.update({
-  id: '/callback',
-  path: '/callback',
-  getParentRoute: () => SignInRoute,
-} as any)
-const GithubCallbackRoute = GithubCallbackRouteImport.update({
-  id: '/github/callback',
-  path: '/github/callback',
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
-  id: '/checkout/return',
-  path: '/checkout/return',
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CheckoutTierRoute = CheckoutTierRouteImport.update({
-  id: '/checkout/$tier',
-  path: '/checkout/$tier',
+const PrivacyRouteRoute = PrivacyRouteRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardTestRoute = DashboardTestRouteImport.update({
-  id: '/test',
-  path: '/test',
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRouteRoute = TermsRouteRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardSplatRoute = DashboardSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAiAgentRoute = DashboardAiAgentRouteImport.update({
+  id: '/ai-agent',
+  path: '/ai-agent',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardArticlesRouteRoute = DashboardArticlesRouteRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardBillingRoute = DashboardBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCalendarRoute = DashboardCalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCommentsRoute = DashboardCommentsRouteImport.update({
+  id: '/comments',
+  path: '/comments',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardOverviewRoute = DashboardOverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardReportsRoute = DashboardReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardResumeThemeRoute = DashboardResumeThemeRouteImport.update({
+  id: '/resume-theme',
+  path: '/resume-theme',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardResumesRouteRoute = DashboardResumesRouteRouteImport.update({
+  id: '/resumes',
+  path: '/resumes',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardSearchAnalyticsRoute =
@@ -128,113 +153,41 @@ const DashboardSearchAnalyticsRoute =
     path: '/search-analytics',
     getParentRoute: () => DashboardRoute,
   } as any)
-const DashboardResumeThemeRoute = DashboardResumeThemeRouteImport.update({
-  id: '/resume-theme',
-  path: '/resume-theme',
+const DashboardTestRoute = DashboardTestRouteImport.update({
+  id: '/test',
+  path: '/test',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardReportsRoute = DashboardReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => DashboardRoute,
+const CheckoutTierRoute = CheckoutTierRouteImport.update({
+  id: '/checkout/$tier',
+  path: '/checkout/$tier',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardOverviewRoute = DashboardOverviewRouteImport.update({
-  id: '/overview',
-  path: '/overview',
-  getParentRoute: () => DashboardRoute,
+const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
+  id: '/checkout/return',
+  path: '/checkout/return',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardCommentsRoute = DashboardCommentsRouteImport.update({
-  id: '/comments',
-  path: '/comments',
-  getParentRoute: () => DashboardRoute,
+const GithubCallbackRoute = GithubCallbackRouteImport.update({
+  id: '/github/callback',
+  path: '/github/callback',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardCalendarRoute = DashboardCalendarRouteImport.update({
-  id: '/calendar',
-  path: '/calendar',
-  getParentRoute: () => DashboardRoute,
+const SignInCallbackRoute = SignInCallbackRouteImport.update({
+  id: '/callback',
+  path: '/callback',
+  getParentRoute: () => SignInRoute,
 } as any)
-const DashboardBillingRoute = DashboardBillingRouteImport.update({
-  id: '/billing',
-  path: '/billing',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardAiAgentRoute = DashboardAiAgentRouteImport.update({
-  id: '/ai-agent',
-  path: '/ai-agent',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardSplatRoute = DashboardSplatRouteImport.update({
-  id: '/$',
-  path: '/$',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardResumesRouteRoute = DashboardResumesRouteRouteImport.update({
-  id: '/resumes',
-  path: '/resumes',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardArticlesRouteRoute = DashboardArticlesRouteRouteImport.update({
-  id: '/articles',
-  path: '/articles',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardSettingsIndexRoute = DashboardSettingsIndexRouteImport.update({
-  id: '/settings/',
-  path: '/settings/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardProjectsIndexRoute = DashboardProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardArticlesIndexRoute = DashboardArticlesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardArticlesRouteRoute,
-} as any)
+const DashboardAdminUsersRouteRoute =
+  DashboardAdminUsersRouteRouteImport.update({
+    id: '/admin/users',
+    path: '/admin/users',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardApplicationsIndexRoute =
   DashboardApplicationsIndexRouteImport.update({
     id: '/applications/',
     path: '/applications/',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const ArticlesPreviewSlugRoute = ArticlesPreviewSlugRouteImport.update({
-  id: '/articles/preview/$slug',
-  path: '/articles/preview/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardSettingsGithubRoute = DashboardSettingsGithubRouteImport.update({
-  id: '/settings/github',
-  path: '/settings/github',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardProjectsReviewRoute = DashboardProjectsReviewRouteImport.update({
-  id: '/projects/review',
-  path: '/projects/review',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardProjectsIdRoute = DashboardProjectsIdRouteImport.update({
-  id: '/projects/$id',
-  path: '/projects/$id',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardApplicationsNewRoute =
-  DashboardApplicationsNewRouteImport.update({
-    id: '/applications/new',
-    path: '/applications/new',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardApplicationsListRoute =
-  DashboardApplicationsListRouteImport.update({
-    id: '/applications/list',
-    path: '/applications/list',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardApplicationsInterviewPrepRoute =
-  DashboardApplicationsInterviewPrepRouteImport.update({
-    id: '/applications/interview-prep',
-    path: '/applications/interview-prep',
     getParentRoute: () => DashboardRoute,
   } as any)
 const DashboardApplicationsSlugRoute =
@@ -243,33 +196,80 @@ const DashboardApplicationsSlugRoute =
     path: '/applications/$slug',
     getParentRoute: () => DashboardRoute,
   } as any)
+const DashboardApplicationsInterviewPrepRoute =
+  DashboardApplicationsInterviewPrepRouteImport.update({
+    id: '/applications/interview-prep',
+    path: '/applications/interview-prep',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardApplicationsListRoute =
+  DashboardApplicationsListRouteImport.update({
+    id: '/applications/list',
+    path: '/applications/list',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardApplicationsNewRoute =
+  DashboardApplicationsNewRouteImport.update({
+    id: '/applications/new',
+    path: '/applications/new',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardArticlesIndexRoute = DashboardArticlesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardArticlesRouteRoute,
+} as any)
+const DashboardProjectsIndexRoute = DashboardProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardProjectsIdRoute = DashboardProjectsIdRouteImport.update({
+  id: '/projects/$id',
+  path: '/projects/$id',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardProjectsReviewRoute = DashboardProjectsReviewRouteImport.update({
+  id: '/projects/review',
+  path: '/projects/review',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardResumesNewRouteRoute =
   DashboardResumesNewRouteRouteImport.update({
     id: '/new',
     path: '/new',
     getParentRoute: () => DashboardResumesRouteRoute,
   } as any)
-const DashboardAdminUsersRouteRoute =
-  DashboardAdminUsersRouteRouteImport.update({
-    id: '/admin/users',
-    path: '/admin/users',
-    getParentRoute: () => DashboardRoute,
-  } as any)
+const DashboardSettingsIndexRoute = DashboardSettingsIndexRouteImport.update({
+  id: '/settings/',
+  path: '/settings/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSettingsGithubRoute = DashboardSettingsGithubRouteImport.update({
+  id: '/settings/github',
+  path: '/settings/github',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const ArticlesPreviewSlugRoute = ArticlesPreviewSlugRouteImport.update({
+  id: '/articles/preview/$slug',
+  path: '/articles/preview/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardArticlesNewIndexRoute =
   DashboardArticlesNewIndexRouteImport.update({
     id: '/new/',
     path: '/new/',
     getParentRoute: () => DashboardArticlesRouteRoute,
   } as any)
-const UUsernamePSlugRoute = UUsernamePSlugRouteImport.update({
-  id: '/u/$username/p/$slug',
-  path: '/u/$username/p/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DashboardProjectsIdEditRoute = DashboardProjectsIdEditRouteImport.update({
   id: '/edit',
   path: '/edit',
   getParentRoute: () => DashboardProjectsIdRoute,
+} as any)
+const UUsernamePSlugRoute = UUsernamePSlugRouteImport.update({
+  id: '/u/$username/p/$slug',
+  path: '/u/$username/p/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardAdminUsersUserIdReposRepoRoute =
   DashboardAdminUsersUserIdReposRepoRouteImport.update({
@@ -565,32 +565,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sign-in': {
-      id: '/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/onboarding': {
-      id: '/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof OnboardingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_dashboard': {
@@ -600,11 +579,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteRouteImport
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -614,102 +614,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cookies': {
-      id: '/cookies'
-      path: '/cookies'
-      fullPath: '/cookies'
-      preLoaderRoute: typeof CookiesRouteRouteImport
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sign-in/callback': {
-      id: '/sign-in/callback'
-      path: '/callback'
-      fullPath: '/sign-in/callback'
-      preLoaderRoute: typeof SignInCallbackRouteImport
-      parentRoute: typeof SignInRoute
-    }
-    '/github/callback': {
-      id: '/github/callback'
-      path: '/github/callback'
-      fullPath: '/github/callback'
-      preLoaderRoute: typeof GithubCallbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout/return': {
-      id: '/checkout/return'
-      path: '/checkout/return'
-      fullPath: '/checkout/return'
-      preLoaderRoute: typeof CheckoutReturnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout/$tier': {
-      id: '/checkout/$tier'
-      path: '/checkout/$tier'
-      fullPath: '/checkout/$tier'
-      preLoaderRoute: typeof CheckoutTierRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_dashboard/test': {
-      id: '/_dashboard/test'
-      path: '/test'
-      fullPath: '/test'
-      preLoaderRoute: typeof DashboardTestRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/search-analytics': {
-      id: '/_dashboard/search-analytics'
-      path: '/search-analytics'
-      fullPath: '/search-analytics'
-      preLoaderRoute: typeof DashboardSearchAnalyticsRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/resume-theme': {
-      id: '/_dashboard/resume-theme'
-      path: '/resume-theme'
-      fullPath: '/resume-theme'
-      preLoaderRoute: typeof DashboardResumeThemeRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/reports': {
-      id: '/_dashboard/reports'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof DashboardReportsRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/overview': {
-      id: '/_dashboard/overview'
-      path: '/overview'
-      fullPath: '/overview'
-      preLoaderRoute: typeof DashboardOverviewRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/comments': {
-      id: '/_dashboard/comments'
-      path: '/comments'
-      fullPath: '/comments'
-      preLoaderRoute: typeof DashboardCommentsRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/calendar': {
-      id: '/_dashboard/calendar'
-      path: '/calendar'
-      fullPath: '/calendar'
-      preLoaderRoute: typeof DashboardCalendarRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/billing': {
-      id: '/_dashboard/billing'
-      path: '/billing'
-      fullPath: '/billing'
-      preLoaderRoute: typeof DashboardBillingRouteImport
+    '/_dashboard/$': {
+      id: '/_dashboard/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof DashboardSplatRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/ai-agent': {
@@ -719,11 +642,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAiAgentRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_dashboard/$': {
-      id: '/_dashboard/$'
-      path: '/$'
-      fullPath: '/$'
-      preLoaderRoute: typeof DashboardSplatRouteImport
+    '/_dashboard/articles': {
+      id: '/_dashboard/articles'
+      path: '/articles'
+      fullPath: '/articles'
+      preLoaderRoute: typeof DashboardArticlesRouteRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/billing': {
+      id: '/_dashboard/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof DashboardBillingRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/calendar': {
+      id: '/_dashboard/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof DashboardCalendarRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/comments': {
+      id: '/_dashboard/comments'
+      path: '/comments'
+      fullPath: '/comments'
+      preLoaderRoute: typeof DashboardCommentsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/overview': {
+      id: '/_dashboard/overview'
+      path: '/overview'
+      fullPath: '/overview'
+      preLoaderRoute: typeof DashboardOverviewRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/reports': {
+      id: '/_dashboard/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof DashboardReportsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/resume-theme': {
+      id: '/_dashboard/resume-theme'
+      path: '/resume-theme'
+      fullPath: '/resume-theme'
+      preLoaderRoute: typeof DashboardResumeThemeRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/resumes': {
@@ -733,88 +698,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardResumesRouteRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_dashboard/articles': {
-      id: '/_dashboard/articles'
-      path: '/articles'
-      fullPath: '/articles'
-      preLoaderRoute: typeof DashboardArticlesRouteRouteImport
+    '/_dashboard/search-analytics': {
+      id: '/_dashboard/search-analytics'
+      path: '/search-analytics'
+      fullPath: '/search-analytics'
+      preLoaderRoute: typeof DashboardSearchAnalyticsRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_dashboard/settings/': {
-      id: '/_dashboard/settings/'
-      path: '/settings'
-      fullPath: '/settings/'
-      preLoaderRoute: typeof DashboardSettingsIndexRouteImport
+    '/_dashboard/test': {
+      id: '/_dashboard/test'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof DashboardTestRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_dashboard/projects/': {
-      id: '/_dashboard/projects/'
-      path: '/projects'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof DashboardProjectsIndexRouteImport
-      parentRoute: typeof DashboardRoute
+    '/checkout/$tier': {
+      id: '/checkout/$tier'
+      path: '/checkout/$tier'
+      fullPath: '/checkout/$tier'
+      preLoaderRoute: typeof CheckoutTierRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_dashboard/articles/': {
-      id: '/_dashboard/articles/'
-      path: '/'
-      fullPath: '/articles/'
-      preLoaderRoute: typeof DashboardArticlesIndexRouteImport
-      parentRoute: typeof DashboardArticlesRouteRoute
+    '/checkout/return': {
+      id: '/checkout/return'
+      path: '/checkout/return'
+      fullPath: '/checkout/return'
+      preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/github/callback': {
+      id: '/github/callback'
+      path: '/github/callback'
+      fullPath: '/github/callback'
+      preLoaderRoute: typeof GithubCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in/callback': {
+      id: '/sign-in/callback'
+      path: '/callback'
+      fullPath: '/sign-in/callback'
+      preLoaderRoute: typeof SignInCallbackRouteImport
+      parentRoute: typeof SignInRoute
+    }
+    '/_dashboard/admin/users': {
+      id: '/_dashboard/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof DashboardAdminUsersRouteRouteImport
+      parentRoute: typeof DashboardRoute
     }
     '/_dashboard/applications/': {
       id: '/_dashboard/applications/'
       path: '/applications'
       fullPath: '/applications/'
       preLoaderRoute: typeof DashboardApplicationsIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/articles/preview/$slug': {
-      id: '/articles/preview/$slug'
-      path: '/articles/preview/$slug'
-      fullPath: '/articles/preview/$slug'
-      preLoaderRoute: typeof ArticlesPreviewSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_dashboard/settings/github': {
-      id: '/_dashboard/settings/github'
-      path: '/settings/github'
-      fullPath: '/settings/github'
-      preLoaderRoute: typeof DashboardSettingsGithubRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/projects/review': {
-      id: '/_dashboard/projects/review'
-      path: '/projects/review'
-      fullPath: '/projects/review'
-      preLoaderRoute: typeof DashboardProjectsReviewRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/projects/$id': {
-      id: '/_dashboard/projects/$id'
-      path: '/projects/$id'
-      fullPath: '/projects/$id'
-      preLoaderRoute: typeof DashboardProjectsIdRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/applications/new': {
-      id: '/_dashboard/applications/new'
-      path: '/applications/new'
-      fullPath: '/applications/new'
-      preLoaderRoute: typeof DashboardApplicationsNewRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/applications/list': {
-      id: '/_dashboard/applications/list'
-      path: '/applications/list'
-      fullPath: '/applications/list'
-      preLoaderRoute: typeof DashboardApplicationsListRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/applications/interview-prep': {
-      id: '/_dashboard/applications/interview-prep'
-      path: '/applications/interview-prep'
-      fullPath: '/applications/interview-prep'
-      preLoaderRoute: typeof DashboardApplicationsInterviewPrepRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/applications/$slug': {
@@ -824,6 +761,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardApplicationsSlugRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/_dashboard/applications/interview-prep': {
+      id: '/_dashboard/applications/interview-prep'
+      path: '/applications/interview-prep'
+      fullPath: '/applications/interview-prep'
+      preLoaderRoute: typeof DashboardApplicationsInterviewPrepRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/applications/list': {
+      id: '/_dashboard/applications/list'
+      path: '/applications/list'
+      fullPath: '/applications/list'
+      preLoaderRoute: typeof DashboardApplicationsListRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/applications/new': {
+      id: '/_dashboard/applications/new'
+      path: '/applications/new'
+      fullPath: '/applications/new'
+      preLoaderRoute: typeof DashboardApplicationsNewRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/articles/': {
+      id: '/_dashboard/articles/'
+      path: '/'
+      fullPath: '/articles/'
+      preLoaderRoute: typeof DashboardArticlesIndexRouteImport
+      parentRoute: typeof DashboardArticlesRouteRoute
+    }
+    '/_dashboard/projects/': {
+      id: '/_dashboard/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof DashboardProjectsIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/projects/$id': {
+      id: '/_dashboard/projects/$id'
+      path: '/projects/$id'
+      fullPath: '/projects/$id'
+      preLoaderRoute: typeof DashboardProjectsIdRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/projects/review': {
+      id: '/_dashboard/projects/review'
+      path: '/projects/review'
+      fullPath: '/projects/review'
+      preLoaderRoute: typeof DashboardProjectsReviewRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/_dashboard/resumes/new': {
       id: '/_dashboard/resumes/new'
       path: '/new'
@@ -831,12 +817,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardResumesNewRouteRouteImport
       parentRoute: typeof DashboardResumesRouteRoute
     }
-    '/_dashboard/admin/users': {
-      id: '/_dashboard/admin/users'
-      path: '/admin/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof DashboardAdminUsersRouteRouteImport
+    '/_dashboard/settings/': {
+      id: '/_dashboard/settings/'
+      path: '/settings'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof DashboardSettingsIndexRouteImport
       parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/settings/github': {
+      id: '/_dashboard/settings/github'
+      path: '/settings/github'
+      fullPath: '/settings/github'
+      preLoaderRoute: typeof DashboardSettingsGithubRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/articles/preview/$slug': {
+      id: '/articles/preview/$slug'
+      path: '/articles/preview/$slug'
+      fullPath: '/articles/preview/$slug'
+      preLoaderRoute: typeof ArticlesPreviewSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_dashboard/articles/new/': {
       id: '/_dashboard/articles/new/'
@@ -845,19 +845,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardArticlesNewIndexRouteImport
       parentRoute: typeof DashboardArticlesRouteRoute
     }
-    '/u/$username/p/$slug': {
-      id: '/u/$username/p/$slug'
-      path: '/u/$username/p/$slug'
-      fullPath: '/u/$username/p/$slug'
-      preLoaderRoute: typeof UUsernamePSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_dashboard/projects/$id/edit': {
       id: '/_dashboard/projects/$id/edit'
       path: '/edit'
       fullPath: '/projects/$id/edit'
       preLoaderRoute: typeof DashboardProjectsIdEditRouteImport
       parentRoute: typeof DashboardProjectsIdRoute
+    }
+    '/u/$username/p/$slug': {
+      id: '/u/$username/p/$slug'
+      path: '/u/$username/p/$slug'
+      fullPath: '/u/$username/p/$slug'
+      preLoaderRoute: typeof UUsernamePSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_dashboard/admin/users_/$userId/repos/$repo': {
       id: '/_dashboard/admin/users_/$userId/repos/$repo'

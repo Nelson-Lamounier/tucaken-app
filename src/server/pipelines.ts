@@ -116,7 +116,7 @@ const analyseTriggerSchema = z.object({
  * @returns Pipeline state and metadata
  */
 export const getPipelineStatusFn = createServerFn({ method: 'GET' })
-  .inputValidator(slugSchema)
+  .validator(slugSchema)
   .handler(async ({ data: slug }) => {
     await requireAuth()
 
@@ -187,7 +187,7 @@ export const getPipelineStatusFn = createServerFn({ method: 'GET' })
  * @returns Success indicator with slug and action
  */
 export const triggerPipelineActionFn = createServerFn({ method: 'POST' })
-  .inputValidator(pipelineActionSchema)
+  .validator(pipelineActionSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -225,7 +225,7 @@ export const triggerPipelineActionFn = createServerFn({ method: 'POST' })
  * @returns Coach trigger response from admin-api
  */
 export const triggerCoachFn = createServerFn({ method: 'POST' })
-  .inputValidator(coachSchema)
+  .validator(coachSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<JsonRecord>(
@@ -254,7 +254,7 @@ export const triggerCoachFn = createServerFn({ method: 'POST' })
  * @returns Patch response from admin-api
  */
 export const patchStageFn = createServerFn({ method: 'POST' })
-  .inputValidator(patchStageSchema)
+  .validator(patchStageSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<JsonRecord>(
@@ -284,7 +284,7 @@ export const patchStageFn = createServerFn({ method: 'POST' })
  * @param data.prepSelfRating - Optional 1–5 prep self-rating
  */
 export const putStageFeedbackFn = createServerFn({ method: 'POST' })
-  .inputValidator(stageFeedbackSchema)
+  .validator(stageFeedbackSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<JsonRecord>(
@@ -323,7 +323,7 @@ export const putStageFeedbackFn = createServerFn({ method: 'POST' })
  * @returns Trigger response with pipelineId and applicationSlug
  */
 export const triggerApplicationsAnalysisFn = createServerFn({ method: 'POST' })
-  .inputValidator(analyseTriggerSchema)
+  .validator(analyseTriggerSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -364,7 +364,7 @@ export const getFunnelAnalyticsFn = createServerFn({ method: 'GET' })
   })
 
 export const getPipelineRunStatusFn = createServerFn({ method: 'GET' })
-  .inputValidator(z.string().uuid('Pipeline run ID must be a UUID'))
+  .validator(z.string().uuid('Pipeline run ID must be a UUID'))
   .handler(async ({ data: runId }) => {
     await requireAuth()
     const body = await apiFetch<{

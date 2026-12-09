@@ -78,7 +78,7 @@ interface PublishDraftResult {
  * @returns Success response with slug and pipelineRunId for tracking
  */
 export const publishDraftFn = createServerFn({ method: 'POST' })
-  .inputValidator(publishDraftSchema)
+  .validator(publishDraftSchema)
   .handler(async ({ data }): Promise<PublishDraftResult> => {
     await requireAuth()
 

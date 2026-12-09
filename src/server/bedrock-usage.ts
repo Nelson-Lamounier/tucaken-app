@@ -123,7 +123,7 @@ const setBudgetSchema = z.object({
  * @returns UsageSummary with rows, total cost, and breakdowns by pipeline/model
  */
 export const getUsageSummaryFn = createServerFn({ method: 'GET' })
-  .inputValidator(usageSummarySchema)
+  .validator(usageSummarySchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     const params = new URLSearchParams()
@@ -142,7 +142,7 @@ export const getUsageSummaryFn = createServerFn({ method: 'GET' })
  * @returns UserTokenBudget with monthlyLimitCents and alertThresholdPct
  */
 export const getUserBudgetFn = createServerFn({ method: 'GET' })
-  .inputValidator(budgetSchema)
+  .validator(budgetSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     return apiFetch<UserTokenBudget>(
@@ -160,7 +160,7 @@ export const getUserBudgetFn = createServerFn({ method: 'GET' })
  * @returns { ok: boolean }
  */
 export const setUserBudgetFn = createServerFn({ method: 'POST' })
-  .inputValidator(setBudgetSchema)
+  .validator(setBudgetSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     return apiFetch<{ ok: boolean }>(

@@ -26,7 +26,7 @@ export const getChatbotSettingFn = createServerFn({ method: 'GET' }).handler(
 )
 
 export const updateChatbotSettingFn = createServerFn({ method: 'POST' })
-  .inputValidator(ChatbotSettingSchema)
+  .validator(ChatbotSettingSchema)
   .handler(async ({ data }): Promise<{ ok: true; updated: boolean }> => {
     await requireAdmin()
     return apiFetch<{ ok: true; updated: boolean }>('/settings/chatbot', {

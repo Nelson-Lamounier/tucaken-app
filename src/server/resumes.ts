@@ -90,7 +90,7 @@ export const getResumesFn = createServerFn({ method: 'GET' }).handler(
  * @returns Full resume record with content data
  */
 export const getResumeFn = createServerFn({ method: 'GET' })
-  .inputValidator(resumeIdSchema)
+  .validator(resumeIdSchema)
   .handler(async ({ data: resumeId }) => {
     await requireAuth()
     const response = await apiFetch<{ resume: ResumeWithData }>(
@@ -108,7 +108,7 @@ export const getResumeFn = createServerFn({ method: 'GET' })
  * @returns Created resume record
  */
 export const createResumeFn = createServerFn({ method: 'POST' })
-  .inputValidator(createResumeSchema)
+  .validator(createResumeSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     const response = await apiFetch<{ resume: ResumeWithData }>(
@@ -130,7 +130,7 @@ export const createResumeFn = createServerFn({ method: 'POST' })
  * @returns Updated resume record
  */
 export const updateResumeFn = createServerFn({ method: 'POST' })
-  .inputValidator(updateResumeSchema)
+  .validator(updateResumeSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     const response = await apiFetch<{ resume: ResumeWithData }>(
@@ -152,7 +152,7 @@ export const updateResumeFn = createServerFn({ method: 'POST' })
  * @returns Success indicator
  */
 export const deleteResumeFn = createServerFn({ method: 'POST' })
-  .inputValidator(resumeIdSchema)
+  .validator(resumeIdSchema)
   .handler(async ({ data: resumeId }) => {
     await requireAuth()
     await apiFetch<{ deleted: boolean; resumeId: string }>(
@@ -170,7 +170,7 @@ export const deleteResumeFn = createServerFn({ method: 'POST' })
  * @returns The newly activated resume record
  */
 export const setActiveResumeFn = createServerFn({ method: 'POST' })
-  .inputValidator(resumeIdSchema)
+  .validator(resumeIdSchema)
   .handler(async ({ data: resumeId }) => {
     await requireAuth()
     const response = await apiFetch<{ resume: ResumeWithData }>(

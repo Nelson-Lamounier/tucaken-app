@@ -18,7 +18,7 @@ export const getGitHubInstallationFn = createServerFn({ method: 'GET' }).handler
 const installSchema = z.object({ installationId: z.string().min(1) })
 
 export const handleGitHubInstallFn = createServerFn({ method: 'POST' })
-  .inputValidator(installSchema)
+  .validator(installSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ success: boolean }>('/github/installation', {
@@ -53,7 +53,7 @@ const ingestionSchema = z.object({
 })
 
 export const triggerGitHubIngestionFn = createServerFn({ method: 'POST' })
-  .inputValidator(ingestionSchema)
+  .validator(ingestionSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     // /github/connected-repos: inserts repo + sync state, quota-checks, dispatches K8s Job.
@@ -86,7 +86,7 @@ const queueSchema = z.object({
 // Connect a repo WITHOUT dispatching the sync job (onboarding queue).
 // admin-api treats deferSync:true as connect-only (status 'pending').
 export const queueConnectedRepoFn = createServerFn({ method: 'POST' })
-  .inputValidator(queueSchema)
+  .validator(queueSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ status: string; repoFullName: string; jobName: string | null }>(
@@ -129,7 +129,7 @@ export const startConnectedReposSyncFn = createServerFn({ method: 'POST' }).hand
 const removeRepoSchema = z.object({ repoFullName: z.string().min(1) })
 
 export const removeConnectedRepoFn = createServerFn({ method: 'POST' })
-  .inputValidator(removeRepoSchema)
+  .validator(removeRepoSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ success: boolean }>(
@@ -148,7 +148,7 @@ const setRepoFeaturedSchema = z.object({
 })
 
 export const setRepoFeaturedFn = createServerFn({ method: 'POST' })
-  .inputValidator(setRepoFeaturedSchema)
+  .validator(setRepoFeaturedSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ repoFullName: string; isFeatured: boolean; featureRank: number | null }>(
@@ -167,7 +167,7 @@ const retryRepoSchema = z.object({ repoFullName: z.string().min(1) })
 // hits the dedicated retry endpoint, which does NOT consume a new monthly quota
 // credit (the original dispatch already charged one).
 export const retryConnectedRepoFn = createServerFn({ method: 'POST' })
-  .inputValidator(retryRepoSchema)
+  .validator(retryRepoSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ status: string; repoFullName: string; jobName: string }>(
@@ -185,7 +185,7 @@ const markTimedOutSchema = z.object({
 })
 
 export const markReposTimedOutFn = createServerFn({ method: 'POST' })
-  .inputValidator(markTimedOutSchema)
+  .validator(markTimedOutSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ updated: number }>(

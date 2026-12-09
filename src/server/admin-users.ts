@@ -30,7 +30,7 @@ export const updateAdminUserSchema = z
   })
 
 export const listAdminUsersFn = createServerFn({ method: 'GET' })
-  .inputValidator(listAdminUsersSchema)
+  .validator(listAdminUsersSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     const qs = data.tier !== 'all' ? `?tier=${encodeURIComponent(data.tier)}` : ''
@@ -42,7 +42,7 @@ export const listAdminUsersFn = createServerFn({ method: 'GET' })
   })
 
 export const getAdminUserFn = createServerFn({ method: 'GET' })
-  .inputValidator(idSchema)
+  .validator(idSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     const body = await apiFetch<{ user: AdminUserDetail }>(
@@ -53,7 +53,7 @@ export const getAdminUserFn = createServerFn({ method: 'GET' })
   })
 
 export const updateAdminUserFn = createServerFn({ method: 'POST' })
-  .inputValidator(updateAdminUserSchema)
+  .validator(updateAdminUserSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     const { id, ...patch } = data
@@ -65,7 +65,7 @@ export const updateAdminUserFn = createServerFn({ method: 'POST' })
   })
 
 export const restoreAdminUserFn = createServerFn({ method: 'POST' })
-  .inputValidator(idSchema)
+  .validator(idSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     return apiFetch<{ ok: true; restored?: boolean }>(
@@ -81,7 +81,7 @@ export const deleteAdminUserSchema = z.object({
 })
 
 export const deleteAdminUserFn = createServerFn({ method: 'POST' })
-  .inputValidator(deleteAdminUserSchema)
+  .validator(deleteAdminUserSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     const { id, mode, reason } = data
@@ -96,7 +96,7 @@ export const deleteAdminUserFn = createServerFn({ method: 'POST' })
   })
 
 export const disconnectAdminUserGithubFn = createServerFn({ method: 'POST' })
-  .inputValidator(idSchema)
+  .validator(idSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     return apiFetch<{ ok: true; disconnected: boolean; githubUninstall: string }>(
@@ -109,7 +109,7 @@ const repoDetailSchema = z.object({ id: z.string().uuid(), repo: z.string().min(
 
 /** Admin: a user's synced repositories with their RAG (KB-quality + retrieval) metrics. */
 export const getUserRepositoriesFn = createServerFn({ method: 'GET' })
-  .inputValidator(idSchema)
+  .validator(idSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     const body = await apiFetch<{ repositories: RepoRagSummary[] }>(
@@ -121,7 +121,7 @@ export const getUserRepositoriesFn = createServerFn({ method: 'GET' })
 
 /** Admin: a single repo's RAG detail (scores + breakdowns). */
 export const getUserRepositoryFn = createServerFn({ method: 'GET' })
-  .inputValidator(repoDetailSchema)
+  .validator(repoDetailSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     const body = await apiFetch<{ repository: RepoRagSummary }>(
@@ -133,7 +133,7 @@ export const getUserRepositoryFn = createServerFn({ method: 'GET' })
 
 /** Admin: an arbitrary user's full readiness diagnostic (every metric the panel shows). */
 export const getUserDiagnosticFn = createServerFn({ method: 'GET' })
-  .inputValidator(idSchema)
+  .validator(idSchema)
   .handler(async ({ data }) => {
     await requireAdmin()
     return apiFetch<UserDiagnosticResult>(

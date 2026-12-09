@@ -23,7 +23,7 @@ const listProjectsSchema = z
   .default({})
 
 export const listProjectsFn = createServerFn({ method: 'GET' })
-  .inputValidator(listProjectsSchema)
+  .validator(listProjectsSchema)
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -42,7 +42,7 @@ export const listProjectsFn = createServerFn({ method: 'GET' })
 const projectIdSchema = z.string().regex(UUID_REGEX, 'project id must be a UUID')
 
 export const getProjectDetailFn = createServerFn({ method: 'GET' })
-  .inputValidator(projectIdSchema)
+  .validator(projectIdSchema)
   .handler(async ({ data: id }) => {
     await requireAuth()
     return apiFetch<ProjectDetail>(`/projects/${encodeURIComponent(id)}`, {
@@ -69,7 +69,7 @@ const patchProjectSchema = z.object({
 })
 
 export const patchProjectFn = createServerFn({ method: 'POST' })
-  .inputValidator(patchProjectSchema)
+  .validator(patchProjectSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ updated: number }>(`/projects/${encodeURIComponent(data.id)}`, {
@@ -93,7 +93,7 @@ const patchDecisionSchema = z.object({
 })
 
 export const patchDecisionFn = createServerFn({ method: 'POST' })
-  .inputValidator(patchDecisionSchema)
+  .validator(patchDecisionSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ updated: number }>(
@@ -112,7 +112,7 @@ const deleteDecisionSchema = z.object({
 })
 
 export const deleteDecisionFn = createServerFn({ method: 'POST' })
-  .inputValidator(deleteDecisionSchema)
+  .validator(deleteDecisionSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ deleted: number }>(
@@ -132,7 +132,7 @@ interface RegenerateResponse {
 }
 
 export const regenerateProjectFn = createServerFn({ method: 'POST' })
-  .inputValidator(projectIdSchema)
+  .validator(projectIdSchema)
   .handler(async ({ data: id }) => {
     await requireAuth()
     return apiFetch<RegenerateResponse>(`/projects/${encodeURIComponent(id)}/regenerate`, {
@@ -151,7 +151,7 @@ interface ConfirmResponse {
 }
 
 export const confirmProjectFn = createServerFn({ method: 'POST' })
-  .inputValidator(projectIdSchema)
+  .validator(projectIdSchema)
   .handler(async ({ data: id }) => {
     await requireAuth()
     return apiFetch<ConfirmResponse>(`/projects/${encodeURIComponent(id)}/confirm`, {
@@ -161,7 +161,7 @@ export const confirmProjectFn = createServerFn({ method: 'POST' })
   })
 
 export const archiveProjectFn = createServerFn({ method: 'POST' })
-  .inputValidator(projectIdSchema)
+  .validator(projectIdSchema)
   .handler(async ({ data: id }) => {
     await requireAuth()
     return apiFetch<{ archived: boolean }>(`/projects/${encodeURIComponent(id)}`, {
@@ -189,7 +189,7 @@ const mergeProjectsSchema = z.object({
 })
 
 export const mergeProjectsFn = createServerFn({ method: 'POST' })
-  .inputValidator(mergeProjectsSchema)
+  .validator(mergeProjectsSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ componentsReassigned: number; sourcesArchived: number }>(`/projects/merge`, {
@@ -207,7 +207,7 @@ const splitProjectSchema = z.object({
 })
 
 export const splitProjectFn = createServerFn({ method: 'POST' })
-  .inputValidator(splitProjectSchema)
+  .validator(splitProjectSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ newProjectId: string; componentsMoved: number }>(

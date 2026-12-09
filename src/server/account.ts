@@ -66,7 +66,7 @@ async function tryCancelSubscription(subscriptionId: string | null): Promise<voi
 }
 
 export const deleteAccountFn = createServerFn({ method: 'POST' })
-  .inputValidator(DeleteAccountInput)
+  .validator(DeleteAccountInput)
   .handler(async ({ data }) => {
     const user = await requireAuth()
 

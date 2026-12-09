@@ -138,7 +138,7 @@ const listEntriesSchema = z.object({
  * Returns the importId needed for subsequent calls.
  */
 export const getUploadUrlFn = createServerFn({ method: 'GET' })
-  .inputValidator(uploadUrlSchema)
+  .validator(uploadUrlSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     const params = new URLSearchParams({
@@ -156,7 +156,7 @@ export const getUploadUrlFn = createServerFn({ method: 'GET' })
  * Signal that the S3 upload completed. Dispatches the K8s Job.
  */
 export const completeUploadFn = createServerFn({ method: 'POST' })
-  .inputValidator(importIdSchema)
+  .validator(importIdSchema)
   .handler(async ({ data: importId }) => {
     await requireAuth()
     return apiFetch<{ importId: string; status: string }>(
@@ -169,7 +169,7 @@ export const completeUploadFn = createServerFn({ method: 'POST' })
  * Retry a failed import job. Re-dispatches the K8s Job for an existing import record.
  */
 export const retryImportFn = createServerFn({ method: 'POST' })
-  .inputValidator(importIdSchema)
+  .validator(importIdSchema)
   .handler(async ({ data: importId }) => {
     await requireAuth()
     return apiFetch<{ importId: string; status: string }>(
@@ -182,7 +182,7 @@ export const retryImportFn = createServerFn({ method: 'POST' })
  * Poll import status. Call until status is 'ready_for_review', 'completed', or 'failed'.
  */
 export const getImportStatusFn = createServerFn({ method: 'GET' })
-  .inputValidator(importIdSchema)
+  .validator(importIdSchema)
   .handler(async ({ data: importId }) => {
     await requireAuth()
     const response = await apiFetch<{ import: ResumeImportRecord }>(
@@ -197,7 +197,7 @@ export const getImportStatusFn = createServerFn({ method: 'GET' })
  * (progress.retryAfterMs); stop when progress.terminal is true.
  */
 export const getImportProgressFn = createServerFn({ method: 'GET' })
-  .inputValidator(importIdSchema)
+  .validator(importIdSchema)
   .handler(async ({ data: importId }) => {
     await requireAuth()
     const response = await apiFetch<{ progress: ImportProgress }>(
@@ -212,7 +212,7 @@ export const getImportProgressFn = createServerFn({ method: 'GET' })
  * progress.gapReportReady is true. Returns null if no report exists.
  */
 export const getGapReportFn = createServerFn({ method: 'GET' })
-  .inputValidator(importIdSchema)
+  .validator(importIdSchema)
   .handler(async ({ data: importId }) => {
     await requireAuth()
     const response = await apiFetch<{ gapReport: GapAnalysisReport | null }>(
@@ -227,7 +227,7 @@ export const getGapReportFn = createServerFn({ method: 'GET' })
  * Optional type filter: 'experience' | 'education' | ...
  */
 export const listCareerEntriesFn = createServerFn({ method: 'GET' })
-  .inputValidator(listEntriesSchema)
+  .validator(listEntriesSchema)
   .handler(async ({ data }) => {
     await requireAuth()
     const params = data.type ? `?type=${data.type}` : ''
@@ -239,7 +239,7 @@ export const listCareerEntriesFn = createServerFn({ method: 'GET' })
   })
 
 export const updateCareerEntryFn = createServerFn({ method: 'POST' })
-  .inputValidator(
+  .validator(
     z.object({
       id:      z.string().uuid(),
       rawData: z.record(z.string(), z.unknown()),
@@ -258,7 +258,7 @@ export const updateCareerEntryFn = createServerFn({ method: 'POST' })
   })
 
 export const deleteCareerEntryFn = createServerFn({ method: 'POST' })
-  .inputValidator(z.object({ id: z.string().uuid() }))
+  .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }) => {
     await requireAuth()
     return apiFetch<{ deleted: boolean }>(
