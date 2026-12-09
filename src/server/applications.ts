@@ -138,7 +138,7 @@ export const deleteApplicationFn = createServerFn({ method: 'POST' })
  * @returns Success indicator
  */
 export const patchApplicationAnnotationsFn = createServerFn({ method: 'POST' })
-  .validator(z.object({ slug: z.string().min(1), annotations: z.record(z.any()) }))
+  .validator(z.object({ slug: z.string().min(1), annotations: z.record(z.string(), z.any()) }))
   .handler(async ({ data }) => {
     await requireAuth()
 
@@ -249,7 +249,7 @@ export const getTailoredResumesFn = createServerFn({ method: 'GET' }).handler(as
 
 const updateResumeDataSchema = z.object({
   slug: z.string().min(1),
-  resume: z.record(z.unknown()),
+  resume: z.record(z.string(), z.unknown()),
 })
 
 /**

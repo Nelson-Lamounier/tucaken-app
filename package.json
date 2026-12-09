@@ -72,7 +72,6 @@
     "@tanstack/react-router-ssr-query": "^1.167.3",
     "@tanstack/react-start": "^1.170.1",
     "@tanstack/router-plugin": "^1.170.1",
-    "@tanstack/zod-form-adapter": "latest",
     "@visx/axis": "^4.0.0",
     "@visx/event": "^4.0.0",
     "@visx/grid": "^4.0.0",
@@ -98,7 +97,7 @@
     "remark-gfm": "^4.0.1",
     "stripe": "^22.1.1",
     "tailwindcss": "^4.2.2",
-    "zod": "^3.23.8",
+    "zod": "^4.6.7",
     "zustand": "^5.0.12"
   },
   "devDependencies": {

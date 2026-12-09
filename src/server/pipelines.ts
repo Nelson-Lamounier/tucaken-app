@@ -75,8 +75,8 @@ const stageFeedbackSchema = z.object({
 const patchStageSchema = z.object({
   slug: z.string().min(1),
   stage: z.string().min(1),
-  // z.record(z.unknown()) breaks TanStack Start serialization — use z.any() and narrow at the call site
-  userState: z.record(z.any()).optional(),
+  // z.record(z.string(), z.unknown()) breaks TanStack Start serialization — use z.any() and narrow at the call site
+  userState: z.record(z.string(), z.any()).optional(),
   scheduleAt: z.string().nullable().optional(),
   markNotApplicable: z.boolean().optional(),
 })

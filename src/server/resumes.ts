@@ -34,13 +34,13 @@ const resumeIdSchema = z.string().min(1, 'Resume ID is required')
 
 const createResumeSchema = z.object({
   label: z.string().min(1, 'Resume label is required'),
-  data: z.record(z.unknown()),
+  data: z.record(z.string(), z.unknown()),
 })
 
 const updateResumeSchema = z.object({
   resumeId: z.string().min(1),
   label: z.string().min(1, 'Resume label is required'),
-  data: z.record(z.unknown()),
+  data: z.record(z.string(), z.unknown()),
 })
 
 // =============================================================================
