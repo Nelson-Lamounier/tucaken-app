@@ -1,30 +1,16 @@
 /**
  * @format
- * Platform RDS Bootstrap — DDL runner (K8s Job entrypoint)
+ * db-migrate entrypoint: applies the role DDL and every pending migration
+ * (see bootstrap.ts), then exits 0 on success or 1 on error, so a job
+ * runner's retry policy handles failures.
  *
- * Runs idempotent DDL: pgvector extension, all platform tables, indexes,
- * and all numbered migration files in src/migrations/ (in lexical order).
- * Exits 0 on success, non-zero on error (K8s Job backoffLimit handles
- * retries).
- *
- * Connects directly to RDS (not via PgBouncer) — PgBouncer may not be
- * ready on first deploy.
- *
- * Implementation lives in `bootstrap.ts` so the same DDL + migration
- * loader is importable by the migration E2E test without triggering
- * `main()` as a side effect of import.
- *
- * Env vars from ESO-synced secrets:
- *   PGHOST      — RDS endpoint (from platform-rds-config)
- *   PGPORT      — 5432 (from platform-rds-config)
- *   PGDATABASE  — tucaken (from platform-rds-config)
- *   PGUSER      — postgres (from platform-rds-credentials)
- *   PGPASSWORD  — auto-generated (from platform-rds-credentials)
+ * Connection settings: PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD, and
+ * PGSSL=disable for a server without TLS (the local stack).
  */
 import { createPool, runBootstrap } from './bootstrap';
 
 async function main(): Promise<void> {
-    console.log('Platform RDS bootstrap starting...');
+    console.log('db-migrate starting...');
     const pool = createPool();
     try {
         await runBootstrap(pool);
