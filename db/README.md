@@ -1,142 +1,76 @@
-# platform-rds-bootstrap
+# @tucaken/db
 
-Idempotent DDL + migration runner for the platform RDS (`tucaken` DB). Builds
-into a container whose entrypoint (`dist/index.js` → `runBootstrap`) connects
-**directly** to RDS and applies, in lexical order:
+The database schema and the runner that applies it. The image's entrypoint
+(`dist/index.js` → `runBootstrap`) connects to Postgres and applies, in order:
 
-1. the base DDL in [`src/bootstrap.ts`](src/bootstrap.ts) (`users`, `repositories`,
-   `pipeline_runs`, the `tucaken_app` role, the `set_updated_at` trigger fn, …),
-2. every numbered file in [`migrations/`](migrations/).
+1. the role DDL in [`src/bootstrap.ts`](src/bootstrap.ts): only the
+   cluster-level `tucaken_app` role, which a schema dump cannot carry;
+2. every file in [`migrations/`](migrations/), in lexical order, through the
+   checksummed ledger below.
 
-Adding a migration = drop a new `NNN_*.sql` in `migrations/`; it ships in the
-image and applies on the next bootstrap.
+## Layout
+
+| Path | What it is |
+|---|---|
+| `migrations/000_baseline.sql` | The full schema, squashed on 2026-12-10 from the original 124 migrations |
+| `migrations/001_reference_data.sql` | Seed rows those migrations inserted (22 reference tables) |
+| `migrations/002_…` onwards | New migrations |
+| `migrations-archive/` | The original 003–123 migrations, kept for history; **never loaded** |
+
+The squash is exact: a database built from the baseline and one built from the
+124 originals produce byte-identical `pg_dump` output (schema, data, grants,
+RLS policies, triggers). See [`migrations-archive/README.md`](migrations-archive/README.md).
+
+## Adding a migration
+
+Add the next `NNN_description.sql` (starting at `002`) to `migrations/`. It
+ships in the image and applies on the next run.
+
+- **Must apply to an empty database.** CI's *Migrations Apply From Empty* job
+  runs every migration on a blank Postgres 18 + pgvector, then checks a second
+  run applies nothing. Don't seed rows that point at data a job loads later.
+- **Expand/contract**, so the previous image keeps working against the new
+  schema during a deploy. See [ROLLBACK.md](ROLLBACK.md).
+- **Write it idempotently** (`IF NOT EXISTS`, `ON CONFLICT DO NOTHING`) as
+  defence in depth.
 
 ## Migration ledger
 
-The runner tracks applied migrations in a checksummed `schema_migrations`
-ledger (`name` PRIMARY KEY + SHA-256 `checksum`), so each migration runs
-**exactly once** — see [ADR 0010](../../docs/decisions/0010-checksummed-migration-ledger.md).
-Per migration, `applyMigrations` either:
+The runner records each applied migration in `schema_migrations`
+(`name` primary key + SHA-256 `checksum`), so each runs **exactly once**. Per
+migration it either:
 
-- **applies** it (never seen before) and records `(name, checksum)`,
-- **skips** it (already applied, same checksum), or
-- **rejects** it (already applied, **different** checksum).
+- **applies** it (never recorded) and records `(name, checksum)`,
+- **skips** it (recorded with the same checksum), or
+- **rejects** it (recorded with a **different** checksum) and stops.
 
-> **Historical migrations are immutable.** Editing a migration that has already
-> been applied changes its checksum and **fails the bootstrap**. To change
-> behaviour, add a *new* `NNN_*.sql` — never edit a shipped one. (Migrations are
-> still written idempotently — `CREATE … IF NOT EXISTS`, etc. — as defence in
-> depth.)
+> **Applied migrations are immutable.** Editing one changes its checksum and
+> fails the run. Change behaviour with a new migration instead.
 
-**Adoption / baseline:** the first ledgered run against a database the old
-re-apply runner already populated **baselines** — it records every current
-migration as applied *without re-running it* (a non-idempotent historical
-migration must never re-run). Existing-vs-fresh is detected via a `users`
-sentinel before the base DDL. A truly fresh DB applies everything normally.
+## Running it
 
-## How it runs in-cluster (canonical path)
-
-The runner is deployed by the **`kubernetes-bootstrap`** GitOps repo, not from
-here:
-
-- **Chart:** `charts/platform-rds/chart` → `templates/bootstrap-job.yaml`
-- **ArgoCD app:** `platform-rds-eks-development` (namespace `argocd`)
-- **Hook:** the Job carries `argocd.argoproj.io/hook: PostSync` +
-  `hook-delete-policy: BeforeHookCreation`, so on every sync ArgoCD deletes the
-  old completed Job and creates a fresh one.
-- **Namespace:** `platform`. **ServiceAccount:** `platform-rds-bootstrap-sa`.
-- **Env:** from secrets `platform-rds-credentials` + `platform-rds-config`
-  (`PGHOST` → RDS endpoint directly, **not** PgBouncer; PgBouncer may not be up
-  on first deploy).
-- **Image:** `771826808455.dkr.ecr.eu-west-1.amazonaws.com/platform-rds-bootstrap:<tag>`.
-  On **dev** the tag is auto-bumped by ArgoCD Image Updater (see below); on
-  **prod** it is pinned by hand in `values-production.yaml`.
-
-## CI: image build
-
-[`.github/workflows/deploy-platform-rds-bootstrap.yml`](../../.github/workflows/deploy-platform-rds-bootstrap.yml)
-runs on every push to `develop` that touches `applications/platform-rds-bootstrap/**`:
-builds the image, tags it `<git-sha>-r<run_attempt>`, pushes to ECR, and
-publishes the URI to SSM `/k8s/development/job-images/platform-rds-bootstrap`.
-
-## Deploying migrations — dev is automatic, prod is pinned
-
-Building the image does **not** run the migrations; the PostSync Job runs
-whatever tag ArgoCD renders for the chart. There are two regimes:
-
-- **Dev — automatic.** ArgoCD Image Updater watches the
-  `platform-rds-bootstrap` ECR repo and bumps `bootstrap.image.tag` for you
-  (writing
-  `charts/platform-rds/chart/.argocd-source-platform-rds-eks-development.yaml`
-  on `main`). Merge a migration → CI builds the image → Image Updater bumps the
-  tag → ArgoCD syncs → the PostSync Job applies the new SQL. **No manual step.**
-  The annotations live on the `platform-rds-eks-development` Application; the
-  design + verification commands are in `kubernetes-bootstrap`
-  `docs/concepts/platform-rds-schema-management.md` and `argocd-image-updater.md`.
-- **Prod — pinned by hand.** `values-production.yaml` deliberately pins a
-  known-good tag ("do **not** auto-track dev's bleeding edge"); bump it manually
-  at cut-over so unreviewed schema never auto-applies to prod.
-
-> **Historical note.** Before Image Updater was wired (June 2026), the dev tag
-> was bumped manually and drifted: migrations 025–043 were stranded behind the
-> migration-024-era image (`c0e075f0…`) while the cluster re-ran the old image.
-> That class of bug is now closed **for dev**.
-
-### Manual tag bump — prod, or a dev fallback if Image Updater is down
-
-1. Merge the migration to `develop`; let CI build + push the image.
-2. Grab the freshly published image:
-   ```bash
-   aws ssm get-parameter \
-     --name /k8s/development/job-images/platform-rds-bootstrap \
-     --profile dev-account --query Parameter.Value --output text
-   ```
-3. In **`kubernetes-bootstrap`**, set `bootstrap.image.tag` in
-   `charts/platform-rds/chart/values-<env>.yaml` to that tag, commit, push.
-4. ArgoCD auto-syncs → PostSync Job runs the new image → migrations apply.
-
-(On dev this is the break-glass path only — Image Updater normally does step 3
-for you. On prod it is the standard, mandatory procedure.)
-
-### Break-glass — apply now without a GitOps round-trip
-
-When you need the schema applied immediately (or want to verify an image before
-pinning it), run the latest image as a one-shot Job via
-[`k8s/bootstrap-job.yaml`](k8s/bootstrap-job.yaml):
+Against the local stack (Postgres 18 + pgvector in Docker):
 
 ```bash
-AWS_PROFILE=dev-account just db-bootstrap-run
-# or pin a specific image:
-IMAGE=771826808455.dkr.ecr.eu-west-1.amazonaws.com/platform-rds-bootstrap:<tag> \
-  AWS_PROFILE=dev-account just db-bootstrap-run
+just stack-up        # starts the stack and runs the migrations
+just stack-migrate   # re-run; already-applied migrations are skipped
+just stack-psql      # inspect the result
 ```
 
-The on-demand Job uses `generateName: platform-rds-bootstrap-ondemand-`, so it
-never collides with or looks like drift against the ArgoCD-managed
-`platform-rds-bootstrap` Job. On **dev**, Image Updater reconciles the pinned
-tag on its own within a poll cycle, so the GitOps source of truth catches up
-automatically. On **prod** the on-demand Job is **not** a substitute for the
-manual tag bump — do the permanent fix too, or the next ArgoCD sync re-runs the
-stale pinned tag (harmless, since migrations are idempotent, but the GitOps
-source of truth still lies about what's deployed).
+Connection settings come from `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER` and
+`PGPASSWORD`. Set `PGSSL=disable` for a server without TLS, such as the local
+stack.
 
-## Rollback / expand-contract
+On Google Cloud this image becomes the `db-migrate` Cloud Run Job, run by CI
+before each deploy (Phase 3 of the
+[migration strategy](../docs/architecture/gcp-migration-strategy-2026.md)).
+`k8s/` and `docs/projects-migration/` describe the retired AWS deployment.
 
-See [ROLLBACK.md](ROLLBACK.md). All migrations must follow expand/contract so a
-re-run of any prior image is safe.
-
-## Local testing
-
-Unit tests cover the ledger logic (apply / skip / reject / baseline) with a mock
-client — no database needed:
+## Tests
 
 ```bash
 yarn workspace @tucaken/db test
 ```
 
-End-to-end migration test against a real Postgres:
-
-```bash
-PGHOST=localhost PGUSER=postgres PGPASSWORD=postgres PGSSL=disable \
-  just test-projects-migration
-```
+Unit tests cover the ledger (apply / skip / reject) and keep the role DDL free
+of schema objects, using a mock client.
