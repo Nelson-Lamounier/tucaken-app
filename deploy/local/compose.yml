@@ -1,0 +1,116 @@
+# Local stack for the GCP rebuild (Phase 1 of
+# docs/architecture/gcp-migration-strategy-2026.md).
+#
+# Stands up the backing services the app will use on Google Cloud, so the
+# Phase 2 ports (GCS, Identity Platform, Cloud SQL) can be tested end to end
+# with no cloud account:
+#
+#   postgres       Postgres 18 + pgvector      (stands in for Cloud SQL)
+#   db-migrate     one-shot: runs db/ (DDL + numbered migrations)
+#   gcs            fake-gcs-server             (stands in for Cloud Storage)
+#   gcs-init       one-shot: creates the buckets
+#   firebase-auth  Firebase Auth emulator      (stands in for Identity Platform)
+#
+# Usage (from the repo root): just stack-up | stack-down | stack-reset
+# Or:  docker compose -f deploy/local/compose.yml up -d
+#
+# Every credential below is a local-only default. Override any of them in
+# deploy/local/.env (gitignored); see .env.example for the full list.
+
+name: tucaken-local
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_DB: ${STACK_PG_DATABASE:-tucaken}
+      POSTGRES_USER: ${STACK_PG_USER:-postgres}
+      POSTGRES_PASSWORD: ${STACK_PG_PASSWORD:-postgres}
+    ports:
+      # 5433 on the host so a Postgres already running on 5432 does not clash.
+      - "${STACK_PG_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  db-migrate:
+    build:
+      context: ../..
+      dockerfile: db/Dockerfile
+    image: tucaken/db:local
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: ${STACK_PG_DATABASE:-tucaken}
+      PGUSER: ${STACK_PG_USER:-postgres}
+      PGPASSWORD: ${STACK_PG_PASSWORD:-postgres}
+      # Local Postgres has no TLS; Cloud SQL connects through its connector.
+      PGSSL: disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  gcs:
+    image: fsouza/fake-gcs-server:latest
+    command:
+      - -scheme=http
+      - -port=4443
+      - -backend=filesystem
+      - -filesystem-root=/storage
+      - -external-url=http://localhost:${STACK_GCS_PORT:-4443}
+      - -public-host=localhost:${STACK_GCS_PORT:-4443}
+    ports:
+      - "${STACK_GCS_PORT:-4443}:4443"
+    volumes:
+      - gcsdata:/storage
+
+  gcs-init:
+    image: curlimages/curl:latest
+    depends_on:
+      - gcs
+    environment:
+      BUCKETS: ${STACK_GCS_BUCKETS:-uploads article-assets batch}
+    # Creates each bucket through the JSON API. 409 means it already exists,
+    # so re-running is safe.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        for i in $$(seq 1 30); do
+          curl -sf http://gcs:4443/storage/v1/b > /dev/null && break
+          sleep 1
+        done
+        for b in $$BUCKETS; do
+          code=$$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            -H 'Content-Type: application/json' \
+            -d "{\"name\":\"$$b\"}" http://gcs:4443/storage/v1/b)
+          case "$$code" in
+            200|409) echo "bucket $$b ready ($$code)" ;;
+            *) echo "bucket $$b failed ($$code)"; exit 1 ;;
+          esac
+        done
+    restart: "no"
+
+  firebase-auth:
+    build:
+      context: ./firebase
+    image: tucaken/firebase-auth-emulator:local
+    environment:
+      # A demo- project ID keeps the emulator offline: the Firebase CLI never
+      # contacts a real project for one.
+      FIREBASE_PROJECT: ${STACK_FIREBASE_PROJECT:-demo-tucaken}
+    ports:
+      - "${STACK_FIREBASE_AUTH_PORT:-9099}:9099"
+      - "${STACK_FIREBASE_UI_PORT:-4000}:4000"
+    volumes:
+      # Accounts persist across restarts via --import / --export-on-exit.
+      - firebasedata:/data
+
+volumes:
+  pgdata:
+  gcsdata:
+  firebasedata:

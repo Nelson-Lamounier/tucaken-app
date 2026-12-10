@@ -1,0 +1,51 @@
+# Local stack
+
+Runs the backing services Tucaken will use on Google Cloud, on your machine,
+with no cloud account. It is the test bed for Phase 2 of the
+[GCP migration](../../docs/architecture/gcp-migration-strategy-2026.md):
+each AWS seam (storage, auth, database) is ported against these emulators
+first.
+
+| Service | Stands in for | Host address |
+|---|---|---|
+| `postgres` (Postgres 18 + pgvector 0.8) | Cloud SQL | `localhost:5433`, db `tucaken`, user/password `postgres` |
+| `db-migrate` (one-shot) | the migrations job | applies `db/` DDL and `db/migrations/*.sql` |
+| `gcs` (fake-gcs-server) | Cloud Storage | `http://localhost:4443`; buckets `uploads`, `article-assets`, `batch` |
+| `firebase-auth` (Firebase Auth emulator) | Identity Platform | `localhost:9099`, UI at `http://localhost:4000/auth` |
+
+The app services (web, admin-api, public-api, jobs) are not in the stack
+yet. They still call AWS and join it as Phase 2 removes that.
+
+## Commands
+
+Run from the repo root:
+
+| Command | What it does |
+|---|---|
+| `just stack-up` | Build and start everything, then wait for the migrations to finish |
+| `just stack-down` | Stop the stack; data is kept |
+| `just stack-reset` | Stop and **delete all local data**, then start fresh |
+| `just stack-migrate` | Re-run the migrations (already-applied ones are skipped) |
+| `just stack-psql` | Open `psql` on the local database |
+| `just stack-logs` | Follow the logs of every service |
+
+Without `just`: `docker compose -f deploy/local/compose.yml up -d --build`.
+
+## Configuration
+
+Defaults work out of the box. To change a port or credential, copy
+`.env.example` to `deploy/local/.env` (gitignored). That file also lists the
+variables that point each workspace and the Google SDKs at the stack.
+
+## Notes
+
+- **Migrations from empty.** The stack applies every migration to a blank
+  database; CI does the same on each PR, so a migration that only works on
+  the old production data fails early.
+- **Reference data is not seeded.** `skill_ontology` and the
+  `tech_skill_map` seed come from the ontology-importer job, not migrations,
+  so they start empty here.
+- **Auth accounts persist.** The emulator exports its accounts to a volume
+  on shutdown and imports them on start. `just stack-reset` clears them.
+- **Offline by design.** The Firebase project ID starts with `demo-`, so the
+  CLI never contacts a real Firebase project.
