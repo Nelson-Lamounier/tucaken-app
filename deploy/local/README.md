@@ -42,9 +42,10 @@ variables that point each workspace and the Google SDKs at the stack.
 - **Migrations from empty.** The stack applies every migration to a blank
   database; CI does the same on each PR, so a migration that only works on
   the old production data fails early.
-- **Reference data is not seeded.** `skill_ontology` and the
-  `tech_skill_map` seed come from the ontology-importer job, not migrations,
-  so they start empty here.
+- **Reference data is partly seeded.** The migrations load about 1,100
+  reference rows across 22 tables (`db/migrations/001_reference_data.sql`),
+  including 135 skills. The larger ontology the ontology-importer job loads
+  is not included, so only 13 `tech_skill_map` mappings resolve until it runs.
 - **Auth accounts persist.** The emulator exports its accounts to a volume
   on shutdown and imports them on start. `just stack-reset` clears them.
 - **Offline by design.** The Firebase project ID starts with `demo-`, so the
