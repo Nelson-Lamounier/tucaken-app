@@ -29,7 +29,7 @@ END$$;
 `;
 
 export function loadMigrations(
-    migrationsDir: string = path.resolve(__dirname, '../migrations'),
+    migrationsDir: string = path.resolve(__dirname, '../../migrations'),
 ): { name: string; sql: string }[] {
     if (!fs.existsSync(migrationsDir)) return [];
     return fs

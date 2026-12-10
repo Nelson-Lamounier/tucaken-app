@@ -1,9 +1,9 @@
 # @tucaken/db
 
 The database schema and the runner that applies it. The image's entrypoint
-(`dist/index.js` → `runBootstrap`) connects to Postgres and applies, in order:
+(`dist/migrate/index.js` → `runBootstrap`) connects to Postgres and applies, in order:
 
-1. the role DDL in [`src/bootstrap.ts`](src/bootstrap.ts): only the
+1. the role DDL in [`src/migrate/bootstrap.ts`](src/migrate/bootstrap.ts): only the
    cluster-level `tucaken_app` role, which a schema dump cannot carry;
 2. every file in [`migrations/`](migrations/), in lexical order, through the
    checksummed ledger below.

@@ -26,7 +26,7 @@ COPY packages/platform ./packages/platform
 COPY db ./db
 # Project references build @tucaken/platform first; fail the image if the
 # entrypoint was not emitted.
-RUN node_modules/.bin/tsc -b db && test -f db/dist/index.js
+RUN node_modules/.bin/tsc -b db && test -f db/dist/migrate/index.js
 RUN yarn workspaces focus @tucaken/platform @tucaken/db --production
 
 # ── Stage 2: runtime ────────────────────────────────────────────────────────
@@ -41,4 +41,4 @@ COPY --from=builder --chown=appuser:appgroup /app/db/dist ./db/dist
 COPY --from=builder --chown=appuser:appgroup /app/db/migrations ./db/migrations
 USER appuser
 WORKDIR /app/db
-CMD ["node", "dist/index.js"]
+CMD ["node", "dist/migrate/index.js"]

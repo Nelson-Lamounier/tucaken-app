@@ -4,6 +4,7 @@ import {
     checksum,
     decideMigration,
     applyMigrations,
+    loadMigrations,
     type QueryClient,
 } from './bootstrap';
 
@@ -116,5 +117,14 @@ describe('applyMigrations', () => {
         expect(c.ranSql('SQL_A')).toBe(false); // already applied → skipped
         expect(c.ranSql('SQL_B')).toBe(true);  // new → applied
         expect(c.recorded.get('002_b.sql')).toBe(checksum('SQL_B'));
+    });
+});
+
+describe('loadMigrations default directory', () => {
+    // Guards the src/migrate move: a wrong relative path makes existsSync fail
+    // and the runner silently applies zero migrations.
+    it('finds the baseline and reference data in db/migrations', () => {
+        const names = loadMigrations().map((m) => m.name);
+        expect(names.slice(0, 2)).toEqual(['000_baseline.sql', '001_reference_data.sql']);
     });
 });
