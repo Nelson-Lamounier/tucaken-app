@@ -153,6 +153,38 @@ jobs/<job>/src/
   into `db/src/repositories/{inputs,outputs}` behind contracts; `pg` is
   forbidden in `jobs/**` outside `run-*.ts` composition roots.
 - Consequence: a prompt change rebuilds and redeploys only its job.
+- All 25 `new Pool(...)` sites (jobs, public-api, three ai-shared
+  repositories) are replaced by one `createPool()` in `db/src/client/`.
+
+### Out of scope for this restructure (owner, 2026-12-10)
+
+- **No Bedrock → Claude API / Vertex port.** The move keeps Bedrock code
+  byte-for-byte; the owner ports it later, step by step, testing each step.
+- **Database changes are verified by the owner locally** against the
+  `deploy/local` stack as each one is created, not only by CI.
+
+### Model-view-controller (owner requirement, 2026-12-10)
+
+Every job follows model-view-controller on top of the package split:
+
+| Role | Lives in | Does | Never does |
+|---|---|---|---|
+| **Model** | `@tucaken/db` (`contracts/` + `repositories/`) | Data access and row mapping, behind contract interfaces | Business rules, model calls, formatting |
+| **View** | `jobs/<job>/src/views/` (and prompt builders in `src/ai/outputs/prompts/`) | Pure functions: data in, text/JSON/bytes out (resume render, reports, prompt text) | I/O of any kind: no DB, no network, no clock reads |
+| **Controller** | `jobs/<job>/src/controllers/` | One use case each: load via models, call AI via `@tucaken/ai`, shape via views, persist via models | SQL, SDK calls, string formatting |
+
+```
+jobs/<job>/src/
+  run-*.ts         composition root only: read env, createPool, build repositories,
+                   build AI clients, call one controller (Dockerfile CMDs unchanged)
+  controllers/     use-case orchestration
+  views/           pure renderers / formatters
+  ai/inputs/       job-specific context building / retrieval
+  ai/outputs/      job-specific agents, prompts, output schemas
+```
+
+`admin-api` adopts the same split in its own later pass (routes → controllers,
+`lib/repositories` → `@tucaken/db`, response serialisers → views).
 
 ### Dependency direction
 
