@@ -20,16 +20,22 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 RUN corepack enable && corepack prepare yarn@4.12.0 --activate
 COPY --from=manifests /out/ ./
-RUN yarn workspaces focus @tucaken/db
+RUN yarn workspaces focus @tucaken/platform @tucaken/db
+COPY tsconfig.workers.json ./
+COPY packages/platform ./packages/platform
 COPY db ./db
-RUN yarn workspace @tucaken/db build && test -f db/dist/index.js
-RUN yarn workspaces focus @tucaken/db --production
+# Project references build @tucaken/platform first; fail the image if the
+# entrypoint was not emitted.
+RUN node_modules/.bin/tsc -b db && test -f db/dist/index.js
+RUN yarn workspaces focus @tucaken/platform @tucaken/db --production
 
 # ── Stage 2: runtime ────────────────────────────────────────────────────────
 FROM node:22-alpine AS runtime
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup -u 1001
 WORKDIR /app
 COPY --from=builder --chown=appuser:appgroup /app/node_modules ./node_modules
+COPY --from=builder --chown=appuser:appgroup /app/packages/platform/package.json ./packages/platform/
+COPY --from=builder --chown=appuser:appgroup /app/packages/platform/dist ./packages/platform/dist
 COPY --from=builder --chown=appuser:appgroup /app/db/package.json ./db/
 COPY --from=builder --chown=appuser:appgroup /app/db/dist ./db/dist
 COPY --from=builder --chown=appuser:appgroup /app/db/migrations ./db/migrations

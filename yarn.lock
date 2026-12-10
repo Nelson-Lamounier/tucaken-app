@@ -12228,6 +12228,19 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@tucaken/ai@workspace:packages/ai":
+  version: 0.0.0-use.local
+  resolution: "@tucaken/ai@workspace:packages/ai"
+  dependencies:
+    "@tucaken/db": "workspace:*"
+    "@tucaken/platform": "workspace:*"
+    "@types/jest": "npm:^29.5.11"
+    jest: "npm:^29.7.0"
+    ts-jest: "npm:^29.2.6"
+    typescript: "npm:^5.8.3"
+  languageName: unknown
+  linkType: soft
+
 "@tucaken/article-pipeline@workspace:jobs/article-pipeline":
   version: 0.0.0-use.local
   resolution: "@tucaken/article-pipeline@workspace:jobs/article-pipeline"
@@ -12248,10 +12261,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@tucaken/db@workspace:db":
+"@tucaken/db@workspace:*, @tucaken/db@workspace:db":
   version: 0.0.0-use.local
   resolution: "@tucaken/db@workspace:db"
   dependencies:
+    "@tucaken/platform": "workspace:*"
     "@types/jest": "npm:^29.5.11"
     "@types/node": "npm:^22.0.0"
     "@types/pg": "npm:^8.20.0"
@@ -12326,6 +12340,17 @@ __metadata:
     ts-jest: "npm:^29.2.6"
     typescript: "npm:^5.8.3"
     undici: "npm:^7.28.0"
+  languageName: unknown
+  linkType: soft
+
+"@tucaken/platform@workspace:*, @tucaken/platform@workspace:packages/platform":
+  version: 0.0.0-use.local
+  resolution: "@tucaken/platform@workspace:packages/platform"
+  dependencies:
+    "@types/jest": "npm:^29.5.11"
+    jest: "npm:^29.7.0"
+    ts-jest: "npm:^29.2.6"
+    typescript: "npm:^5.8.3"
   languageName: unknown
   linkType: soft
 

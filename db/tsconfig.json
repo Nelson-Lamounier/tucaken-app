@@ -1,23 +1,12 @@
 {
+  "extends": "../tsconfig.workers.json",
   "compilerOptions": {
-    "target": "ES2023",
-    "module": "CommonJS",
-    "moduleResolution": "Node",
-    "lib": ["ES2023"],
-    "strict": true,
-    "noImplicitAny": true,
-    "strictNullChecks": true,
-    "noImplicitReturns": true,
-    "inlineSourceMap": true,
-    "inlineSources": true,
+    "composite": true,
     "outDir": "dist",
     "rootDir": "src",
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "resolveJsonModule": true
+    "types": ["node", "jest"]
   },
-  "include": [
-    "src/**/*.ts"
-  ],
+  "references": [{ "path": "../packages/platform" }],
+  "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist", "**/*.test.ts"]
 }

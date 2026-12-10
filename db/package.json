@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "type": "commonjs",
   "private": true,
-  "description": "Platform RDS DDL bootstrap — runs CREATE EXTENSION + CREATE TABLE IF NOT EXISTS",
+  "exports": {
+    "./contracts": {
+      "types": "./dist/contracts.d.ts",
+      "default": "./dist/contracts.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "description": "Database layer: migrations runner (src/migrate), connection client, repository contracts and Postgres implementations",
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
@@ -11,6 +18,7 @@
     "start": "node dist/index.js"
   },
   "dependencies": {
+    "@tucaken/platform": "workspace:*",
     "@types/pg": "^8.20.0",
     "pg": "^8.20.0"
   },
