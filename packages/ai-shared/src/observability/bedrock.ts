@@ -27,6 +27,7 @@
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 import type { Counter, Registry } from 'prom-client';
+import { onMetricsRegistry } from '@tucaken/platform';
 
 interface Counters {
     tokensTotal: Counter<string>;
@@ -47,6 +48,10 @@ export function setBedrockMetricsRegistry(registry: Registry): void {
     // Force re-registration so a swap mid-process surfaces on the new reg.
     _counters = undefined;
 }
+
+// Bind to the job registry that @tucaken/platform's bootstrapK8sObservability
+// publishes (and to any later swap), so the counters reach Pushgateway on exit.
+onMetricsRegistry(setBedrockMetricsRegistry);
 
 function ensureCounters(): Counters {
     if (_counters) return _counters;

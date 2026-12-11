@@ -10,10 +10,10 @@
 
 import { describe, it, expect, jest, beforeEach, afterEach } from '@jest/globals';
 import { RdsOAuthConnectionsRepository } from './RdsOAuthConnectionsRepository.js';
-import type { KmsEnvelope, EncryptedPayload } from '../../crypto/index.js';
-import * as logger from '../../logger.js';
-import * as emf    from '../../emf.js';
-import { IntegrityError } from '../../crypto/index.js';
+import type { KmsEnvelope, EncryptedPayload } from '@tucaken/platform';
+import * as logger from '@tucaken/platform';
+import * as emf    from '@tucaken/platform';
+import { IntegrityError } from '@tucaken/platform';
 
 // ---------- fakes ----------
 

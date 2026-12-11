@@ -1,13 +1,24 @@
 /**
  * @format
- * Re-exports for the observability sub-namespace under @tucaken/ai-shared.
+ * Observability hub for the ai-shared facade: K8s/OTel bootstrap, Pushgateway
+ * and tracing now live in @tucaken/platform; the GenAI and Bedrock usage
+ * telemetry stays here until it moves to @tucaken/ai (telemetry/).
  */
 
-export { bootstrapK8sObservability, type ObservabilityHandle, type BootstrapOptions } from './k8s';
-export { pushFinalMetrics } from './pushgateway';
-export { jobLogger, type JobLogger } from './logger';
-export { activeTraceContext, withSpan, captureAwsClient } from './lambda';
-export { currentTraceContext, withWorkflowTrace, type WorkflowTrace } from './workflow-trace';
+export {
+    bootstrapK8sObservability,
+    pushFinalMetrics,
+    jobLogger,
+    activeTraceContext,
+    withSpan,
+    captureAwsClient,
+    currentTraceContext,
+    withWorkflowTrace,
+    type ObservabilityHandle,
+    type BootstrapOptions,
+    type JobLogger,
+    type WorkflowTrace,
+} from '@tucaken/platform';
 export { recordGenAiInvocationSpan, type GenAiInvocationSpan } from './genai';
 export {
     recordBedrockUsage,

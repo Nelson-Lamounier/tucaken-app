@@ -39,7 +39,7 @@ import { estimateInvocationCost } from './metrics.js';
 import type { TokenUsage } from './metrics.js';
 import { recordBedrockUsage } from './observability/bedrock.js';
 import { recordGenAiInvocationSpan } from './observability/genai.js';
-import { currentTraceContext } from './observability/workflow-trace.js';
+import { currentTraceContext } from '@tucaken/platform';
 import type { AgentConfig, AgentResult, AgentInvocationLog } from './types.js';
 import type { BasePipelineContext } from './base-agent.js';
 

@@ -1,13 +1,13 @@
 /** @format */
 import type { Pool } from 'pg';
 import { withUserRls } from '../with-user-rls.js';
-import { toPurl } from '../../sbom/purl.js';
+import { toPurl } from '@tucaken/platform';
 import {
     buildCycloneDxBom,
     technologyEvidenceToComponents,
     preferSpecificPurls,
     type CycloneDxBom,
-} from '../../sbom/cyclonedx.js';
+} from '@tucaken/platform';
 import type { TechnologyEvidenceRow } from '../types/techgraph.js';
 
 export class TechnologyEvidenceRepository {

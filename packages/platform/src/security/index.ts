@@ -7,7 +7,7 @@
  *
  * @example
  * ```typescript
- * import { InputSanitiser, OutputSanitiser } from '@tucaken/ai-shared/security';
+ * import { InputSanitiser, OutputSanitiser } from '@tucaken/platform';
  * ```
  */
 

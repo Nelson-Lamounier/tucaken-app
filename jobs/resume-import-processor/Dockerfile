@@ -19,20 +19,23 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 RUN corepack enable && corepack prepare yarn@4.12.0 --activate
 COPY --from=manifests /out/ ./
-RUN yarn workspaces focus @tucaken/ai-shared @tucaken/resume-import-processor
+RUN yarn workspaces focus @tucaken/platform @tucaken/ai-shared @tucaken/resume-import-processor
 COPY tsconfig.workers.json ./
+COPY packages/platform ./packages/platform
 COPY packages/ai-shared ./packages/ai-shared
 COPY jobs/resume-import-processor ./jobs/resume-import-processor
-# Project references build ai-shared first; fail the image if the entrypoint
+# Project references build platform and ai-shared first; fail the image if the entrypoint
 # was not emitted.
 RUN node_modules/.bin/tsc -b jobs/resume-import-processor && test -f jobs/resume-import-processor/dist/run-import.js
-RUN yarn workspaces focus @tucaken/ai-shared @tucaken/resume-import-processor --production
+RUN yarn workspaces focus @tucaken/platform @tucaken/ai-shared @tucaken/resume-import-processor --production
 
 # ── Stage 2: runtime ────────────────────────────────────────────────────────
 FROM node:22-alpine AS runtime
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup -u 1001
 WORKDIR /app
 COPY --from=builder --chown=appuser:appgroup /app/node_modules ./node_modules
+COPY --from=builder --chown=appuser:appgroup /app/packages/platform/package.json ./packages/platform/
+COPY --from=builder --chown=appuser:appgroup /app/packages/platform/dist ./packages/platform/dist
 COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/package.json ./packages/ai-shared/
 COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/dist ./packages/ai-shared/dist
 COPY --from=builder --chown=appuser:appgroup /app/jobs/resume-import-processor/package.json ./jobs/resume-import-processor/

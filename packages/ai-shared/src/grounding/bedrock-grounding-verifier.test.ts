@@ -4,7 +4,10 @@ jest.mock('@aws-sdk/client-bedrock-runtime', () => ({
     ConverseCommand: jest.fn((input) => ({ input })),
 }));
 const emitMock = jest.fn();
-jest.mock('../emf.js', () => ({ emitEmfMetric: (...a: unknown[]) => emitMock(...a) }));
+jest.mock('@tucaken/platform', () => ({
+    ...jest.requireActual<typeof import('@tucaken/platform')>('@tucaken/platform'),
+    emitEmfMetric: (...a: unknown[]) => emitMock(...a),
+}));
 const recordCostMock = jest.fn(async () => {});
 jest.mock('../rds/bedrock-cost.js', () => ({
     ...jest.requireActual('../rds/bedrock-cost.js'),

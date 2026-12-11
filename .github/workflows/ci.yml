@@ -287,6 +287,8 @@ jobs:
       fail-fast: false
       matrix:
         workspace:
+          - platform
+          - ai
           - ai-shared
           - job-strategist
           - ingestion
@@ -388,12 +390,14 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
       - name: Smoke test shared-package resolution
-        if: matrix.image != 'db'
         env:
           IMAGE: tucaken/${{ matrix.image }}:ci
+          # Every workspace package the image ships must resolve at runtime;
+          # a missing COPY of packages/<name> only fails here, not at build.
+          MODULES: ${{ matrix.image == 'db' && '@tucaken/platform @tucaken/db' || '@tucaken/platform @tucaken/ai-shared' }}
         run: |
-          docker run --rm --entrypoint node "$IMAGE" \
-            -e "import('@tucaken/ai-shared').then(() => console.log('ai-shared resolved'))"
+          docker run --rm --entrypoint node -e MODULES="$MODULES" "$IMAGE" \
+            -e "Promise.all(process.env.MODULES.split(' ').map((m) => import(m))).then(() => console.log('resolved:', process.env.MODULES))"
 
   # ── Portfolio: apps/portfolio (Next.js) ──────────────────────────────────
   portfolio:

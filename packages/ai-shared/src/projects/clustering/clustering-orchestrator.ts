@@ -16,8 +16,8 @@ import { createHash } from 'node:crypto';
 import type { Pool } from 'pg';
 
 import type { BasePipelineContext } from '../../base-agent.js';
-import type { ISemanticCache } from '../../cache/cache-types.js';
-import type { WorkflowTrace } from '../../observability/workflow-trace.js';
+import type { ISemanticCache } from '@tucaken/platform';
+import type { WorkflowTrace } from '@tucaken/platform';
 
 import type { ClusteringAgent } from './clustering-agent.js';
 import {

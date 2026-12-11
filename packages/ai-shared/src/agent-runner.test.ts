@@ -38,7 +38,8 @@ jest.mock('./metrics.js', () => ({
 
 const currentTraceContextMock = jest.fn(() => ({}));
 
-jest.mock('./observability/workflow-trace.js', () => ({
+jest.mock('@tucaken/platform', () => ({
+    ...jest.requireActual<typeof import('@tucaken/platform')>('@tucaken/platform'),
     currentTraceContext: currentTraceContextMock,
 }));
 

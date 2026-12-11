@@ -5,8 +5,9 @@ jest.mock('../rds/index.js', () => ({
     TitanEmbeddingProvider: { fromEnvironment: () => ({ embed: embedMock }) },
 }));
 const emitMock = jest.fn();
-jest.mock('../emf.js', () => ({ emitEmfMetric: (...a: unknown[]) => emitMock(...a) }));
-jest.mock('../security/index.js', () => ({
+jest.mock('@tucaken/platform', () => ({
+    ...jest.requireActual<typeof import('@tucaken/platform')>('@tucaken/platform'),
+    emitEmfMetric: (...a: unknown[]) => emitMock(...a),
     PiiScrubber: jest.fn(() => ({ scrub: (t: string) => ({ redacted: t }) })),
 }));
 
@@ -110,7 +111,7 @@ describe('PgSemanticCache', () => {
     });
 
     it('scrubs PII from query_text before inserting into the DB', async () => {
-        const { PiiScrubber } = jest.requireMock('../security/index.js') as
+        const { PiiScrubber } = jest.requireMock('@tucaken/platform') as
             { PiiScrubber: jest.Mock };
         PiiScrubber.mockImplementationOnce(() => ({
             scrub: (t: string) => ({ redacted: t.replace(/\S+/g, w => (w.includes('@') ? '[EMAIL]' : w)) }),

@@ -19,10 +19,10 @@ import type {
     NewOAuthConnection,
     OAuthConnection,
 } from '../interfaces/IOAuthConnectionsRepository.js';
-import type { KmsEnvelope } from '../../crypto/index.js';
-import { IntegrityError } from '../../crypto/index.js';
-import { log } from '../../logger.js';
-import { emitEmfMetric } from '../../emf.js';
+import type { KmsEnvelope } from '@tucaken/platform';
+import { IntegrityError } from '@tucaken/platform';
+import { log } from '@tucaken/platform';
+import { emitEmfMetric } from '@tucaken/platform';
 
 interface Row {
     id:                       string;

@@ -1,6 +1,6 @@
 /**
  * @format
- * Shared observability bootstrap for K8s workloads in @tucaken/ai-shared.
+ * Shared observability bootstrap for K8s workloads in @tucaken/platform.
  *
  * Used by:
  *   - applications/platform-job-watcher  (long-running Deployment)
@@ -27,6 +27,8 @@ import http from 'node:http';
 import type { Logger as PinoLogger } from 'pino';
 import type { Registry as PromRegistry } from 'prom-client';
 import type { Context as OtelContext } from '@opentelemetry/api';
+
+import { publishMetricsRegistry } from './metrics-registry';
 
 let bootstrapped = false;
 
@@ -181,12 +183,10 @@ export function bootstrapK8sObservability(opts: BootstrapOptions): Observability
         },
     };
 
-    // Bind Bedrock metrics to the bootstrap registry so any subsequent
-    // `recordBedrockUsage()` call lands on the same registry that gets
-    // pushed to Pushgateway on Job exit.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { setBedrockMetricsRegistry } = require('./bedrock');
-    setBedrockMetricsRegistry(registry);
+    // Publish the bootstrap registry so listeners (e.g. the LLM usage counters
+    // in ai-shared) bind to the same registry that gets pushed to Pushgateway
+    // on Job exit.
+    publishMetricsRegistry(registry);
 
     (globalThis as { __obsHandle?: ObservabilityHandle }).__obsHandle = handle;
 

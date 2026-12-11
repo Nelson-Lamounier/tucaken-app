@@ -10,8 +10,8 @@
 
 import { Pool } from 'pg';
 
-import { emitEmfMetric } from '../emf.js';
-import { PiiScrubber } from '../security/index.js';
+import { emitEmfMetric } from '@tucaken/platform';
+import { PiiScrubber } from '@tucaken/platform';
 import { TitanEmbeddingProvider } from '../rds/index.js';
 import type {
     ISemanticCache,
@@ -19,7 +19,7 @@ import type {
     SemanticCacheGetResult,
     SemanticCachePutInput,
     SemanticCacheInvalidateInput,
-} from './cache-types.js';
+} from '@tucaken/platform';
 
 const NS = 'BedrockSharedSafety';
 

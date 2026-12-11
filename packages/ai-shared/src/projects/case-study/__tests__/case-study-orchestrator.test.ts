@@ -30,7 +30,7 @@ import {
 } from '../case-study-orchestrator.js';
 import { CASE_STUDY_PROMPT_VERSION } from '../case-study-agent.js';
 import type { BasePipelineContext } from '../../../base-agent.js';
-import type { WorkflowTrace } from '../../../observability/workflow-trace.js';
+import type { WorkflowTrace } from '@tucaken/platform';
 import type { LoadCaseStudyContextResult } from '../case-study-loader.js';
 import type { CaseStudy, CaseStudyContext, SourceSignal } from '../case-study-types.js';
 

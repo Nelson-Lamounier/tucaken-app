@@ -121,17 +121,17 @@ export type {
 } from './types.js';
 
 // ─── Structured Logger ───────────────────────────────────────────────────────
-export { log, createLogger } from './logger.js';
+export { log, createLogger } from '@tucaken/platform';
 
-export type { LogLevel, LogFunction } from './logger.js';
+export type { LogLevel, LogFunction } from '@tucaken/platform';
 
 // ─── EMF Metric Emission ─────────────────────────────────────────────────────
-export { emitEmfMetric } from './emf.js';
+export { emitEmfMetric } from '@tucaken/platform';
 
 // ─── MCP HTTP Client ─────────────────────────────────────────────────────────
-export { callMcpTool } from './mcp-client.js';
+export { callMcpTool } from '@tucaken/platform';
 
-export type { EmfMetricEntry } from './emf.js';
+export type { EmfMetricEntry } from '@tucaken/platform';
 
 // ─── Strategist Pipeline Types ───────────────────────────────────────────────
 export type {
@@ -228,7 +228,7 @@ export type {
 
 // ─── Repo Entities + GitHub Errors (contract shared outside ingestion) ──────
 export * from './repo-entities.js';
-export { RepoNotFoundError, GitHubResponseShapeError } from './github-errors.js';
+export { RepoNotFoundError, GitHubResponseShapeError } from '@tucaken/platform';
 
 // ─── RDS pgvector (Vector Store) ─────────────────────────────────────────────
 export type {
@@ -391,12 +391,12 @@ export type {
 } from './rds/index.js';
 
 // ─── Crypto (KMS Envelope Encryption) ────────────────────────────────────────
-export { createKmsEnvelope, KmsEnvelopeError } from './crypto/index.js';
-export type { KmsEnvelope, EncryptedPayload } from './crypto/index.js';
+export { createKmsEnvelope, KmsEnvelopeError } from '@tucaken/platform';
+export type { KmsEnvelope, EncryptedPayload } from '@tucaken/platform';
 
 // ─── GitHub App Helpers ──────────────────────────────────────────────────────
-export { signGitHubAppJwt, GitHubAppJwtError, verifyWebhookSignature } from './github/index.js';
-export type { AppJwtOptions } from './github/index.js';
+export { signGitHubAppJwt, GitHubAppJwtError, verifyWebhookSignature } from '@tucaken/platform';
+export type { AppJwtOptions } from '@tucaken/platform';
 
 // ─── Retrieval (Reranking + pgvector) ────────────────────────────────────────
 export type {
@@ -414,7 +414,30 @@ export { BedrockReranker, PgVectorRetriever } from './retrieval/index.js';
 // ─── Security (Input/Output Sanitisation + PII Scrubbing) ────────────────────
 // Single source of truth — re-export the security barrel rather than
 // re-listing every symbol (kept these two lists in lockstep otherwise).
-export * from './security/index.js';
+export {
+    InputSanitiser,
+    InputSanitisationError,
+    OutputSanitiser,
+    PiiScrubber,
+    RegexPiiDetector,
+    ComprehendPiiDetector,
+    DEFAULT_REDACTION_POLICY,
+} from '@tucaken/platform';
+export type {
+    InputSanitiserConfig,
+    OutputSanitiserConfig,
+    InputPattern,
+    OutputRedactionRule,
+    PiiPattern,
+    SanitiseInputResult,
+    SanitisationResult,
+    PiiScrubberConfig,
+    PiiScrubResult,
+    IPiiDetector,
+    PiiSpan,
+    PiiType,
+    RedactionPolicy,
+} from '@tucaken/platform';
 
 // ─── Chatbot utilities ────────────────────────────────────────────────────────
 export { buildChatContext, expandQuery, CHATBOT_SYSTEM_PROMPT, recordZeroResultRetrieval } from './chatbot/index.js';
@@ -604,10 +627,10 @@ export {
 export type { RepoRoleSignals, ConfirmedRefreshSummary } from './projects/index.js';
 
 // ─── SBOM / supply-chain (CycloneDX 1.6 + Package URL) ──────────────────────
-export { toPurl } from './sbom/purl.js';
-export type { PurlInput } from './sbom/purl.js';
-export { buildCycloneDxBom, technologyEvidenceToComponents, preferSpecificPurls } from './sbom/cyclonedx.js';
-export type { SbomComponent, CycloneDxBom, BomMeta, EvidenceComponentInput } from './sbom/cyclonedx.js';
+export { toPurl } from '@tucaken/platform';
+export type { PurlInput } from '@tucaken/platform';
+export { buildCycloneDxBom, technologyEvidenceToComponents, preferSpecificPurls } from '@tucaken/platform';
+export type { SbomComponent, CycloneDxBom, BomMeta, EvidenceComponentInput } from '@tucaken/platform';
 export { buildCroissant } from './rag/croissant.js';
 export type { CroissantDataset, CroissantInput } from './rag/croissant.js';
 export { resolvePortfolioOwnerId } from './rds/index.js';

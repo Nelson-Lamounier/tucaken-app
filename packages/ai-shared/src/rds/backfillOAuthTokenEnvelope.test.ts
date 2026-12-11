@@ -5,7 +5,7 @@
 
 import { describe, it, expect, jest } from '@jest/globals';
 import { runBackfill } from './backfillOAuthTokenEnvelope.js';
-import type { KmsEnvelope } from '../crypto/index.js';
+import type { KmsEnvelope } from '@tucaken/platform';
 
 interface Call { sql: string; params: unknown[] }
 

@@ -14,7 +14,7 @@ import {
 } from '@aws-sdk/client-bedrock-runtime';
 import type { Pool } from 'pg';
 
-import { emitEmfMetric } from '../emf.js';
+import { emitEmfMetric } from '@tucaken/platform';
 import {
     computeCostCents,
     recordBedrockCost,

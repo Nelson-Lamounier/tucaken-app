@@ -21,7 +21,7 @@
 import { createHash } from 'node:crypto';
 
 import type { BasePipelineContext } from '../../base-agent.js';
-import type { ISemanticCache } from '../../cache/cache-types.js';
+import type { ISemanticCache } from '@tucaken/platform';
 
 import type { CaseStudy } from '../case-study/case-study-types.js';
 import { SystemTourSchema, type SystemTour } from './system-tour-types.js';

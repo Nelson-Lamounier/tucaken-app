@@ -2,8 +2,11 @@ import { describe, it, expect, jest, beforeEach } from '@jest/globals';
 
 const logMock = jest.fn();
 const emitMock = jest.fn();
-jest.mock('../../logger.js', () => ({ log: (...a: unknown[]) => logMock(...a) }));
-jest.mock('../../emf.js', () => ({ emitEmfMetric: (...a: unknown[]) => emitMock(...a) }));
+jest.mock('@tucaken/platform', () => ({
+    ...jest.requireActual<typeof import('@tucaken/platform')>('@tucaken/platform'),
+    log: (...a: unknown[]) => logMock(...a),
+    emitEmfMetric: (...a: unknown[]) => emitMock(...a),
+}));
 
 import { recordZeroResultRetrieval } from '../zero-result.js';
 

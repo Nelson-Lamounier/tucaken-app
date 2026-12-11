@@ -15,7 +15,7 @@ import {
 import type { DocumentType as __DocumentType } from '@smithy/types';
 import type { Pool } from 'pg';
 
-import { emitEmfMetric } from '../emf.js';
+import { emitEmfMetric } from '@tucaken/platform';
 import { recordBedrockCost } from '../rds/bedrock-cost.js';
 import { assembleProseLinterSystemPrompt } from './prompt/system-prompt.js';
 import { PROSE_QUALITY_TOOL } from './prompt/tool-schema.js';

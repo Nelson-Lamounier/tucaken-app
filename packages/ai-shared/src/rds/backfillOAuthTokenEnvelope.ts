@@ -12,7 +12,7 @@
  */
 
 import type { Pool } from 'pg';
-import type { KmsEnvelope } from '../crypto/index.js';
+import type { KmsEnvelope } from '@tucaken/platform';
 
 export interface BackfillResult {
     encrypted: number;

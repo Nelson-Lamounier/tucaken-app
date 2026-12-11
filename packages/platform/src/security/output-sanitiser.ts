@@ -11,7 +11,7 @@
  *
  * **Default patterns**:
  * ```typescript
- * import { OutputSanitiser } from '@tucaken/ai-shared';
+ * import { OutputSanitiser } from '@tucaken/platform';
  *
  * const sanitiser = new OutputSanitiser();
  * const safe = sanitiser.sanitise(rawAgentResponse);

@@ -24,7 +24,7 @@ import {
     runClusteringOrchestration,
 } from '../clustering-orchestrator.js';
 import type { BasePipelineContext } from '../../../base-agent.js';
-import type { WorkflowTrace } from '../../../observability/workflow-trace.js';
+import type { WorkflowTrace } from '@tucaken/platform';
 import type {
     ClusteringResult,
     ClusteringSignals,

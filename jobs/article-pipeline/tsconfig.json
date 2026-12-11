@@ -5,10 +5,19 @@
     "rootDir": "src"
   },
   "references": [
-    { "path": "../../packages/ai-shared" }
+    {
+      "path": "../../packages/platform"
+    },
+    {
+      "path": "../../packages/ai-shared"
+    }
   ],
   "include": [
     "src/**/*.ts"
   ],
-  "exclude": ["node_modules", "dist", "**/*.test.ts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts"
+  ]
 }

@@ -40,7 +40,7 @@
  */
 
 import { runAgent } from './agent-runner.js';
-import { log } from './logger.js';
+import { log } from '@tucaken/platform';
 import type { AgentConfig, AgentResult, AgentInvocationLog } from './types.js';
 
 // =============================================================================

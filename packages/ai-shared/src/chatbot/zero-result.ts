@@ -8,8 +8,8 @@
 
 import { createHash } from 'node:crypto';
 
-import { log } from '../logger.js';
-import { emitEmfMetric } from '../emf.js';
+import { log } from '@tucaken/platform';
+import { emitEmfMetric } from '@tucaken/platform';
 
 export interface ZeroResultRetrievalParams {
     /** CloudWatch namespace of the calling app (e.g. 'BedrockChatbotPublic'). */
