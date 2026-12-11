@@ -106,7 +106,7 @@ services:
   # the postgres superuser, so it keeps pgAdmin's own login (server mode, CSRF
   # protected) and a 127.0.0.1-only port.
   pgadmin:
-    image: dpage/pgadmin4:9.11
+    image: dpage/pgadmin4:9.20
     profiles: ["tools"]
     environment:
       PGADMIN_DEFAULT_EMAIL: ${STACK_PGADMIN_EMAIL:-admin@tucaken.dev}
@@ -116,6 +116,9 @@ services:
       # Do not nag for a master password: the only saved credential is the
       # local-only default below.
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      # The version is pinned above and bumped through a PR, so the in-app
+      # "new version available" banner is noise.
+      PGADMIN_CONFIG_UPGRADE_CHECK_ENABLED: "False"
     configs:
       - source: pgadmin-servers
         target: /pgadmin4/servers.json
