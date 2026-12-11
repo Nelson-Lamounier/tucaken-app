@@ -1,9 +1,10 @@
+import type * as Platform from '@tucaken/platform';
 import { describe, it, expect, jest, beforeEach } from '@jest/globals';
 
 const logMock = jest.fn();
 const emitMock = jest.fn();
 jest.mock('@tucaken/platform', () => ({
-    ...jest.requireActual<typeof import('@tucaken/platform')>('@tucaken/platform'),
+    ...jest.requireActual<typeof Platform>('@tucaken/platform'),
     log: (...a: unknown[]) => logMock(...a),
     emitEmfMetric: (...a: unknown[]) => emitMock(...a),
 }));

@@ -1,3 +1,4 @@
+import type * as Platform from '@tucaken/platform';
 /** @format */
 const sendMock = jest.fn();
 jest.mock('@aws-sdk/client-bedrock-runtime', () => ({
@@ -6,7 +7,7 @@ jest.mock('@aws-sdk/client-bedrock-runtime', () => ({
 }));
 const emitMock = jest.fn();
 jest.mock('@tucaken/platform', () => ({
-    ...jest.requireActual<typeof import('@tucaken/platform')>('@tucaken/platform'),
+    ...jest.requireActual<typeof Platform>('@tucaken/platform'),
     emitEmfMetric: (...a: unknown[]) => emitMock(...a),
 }));
 const recordCostMock = jest.fn(async () => {});

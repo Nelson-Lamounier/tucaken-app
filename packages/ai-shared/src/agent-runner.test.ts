@@ -1,3 +1,4 @@
+import type * as Platform from '@tucaken/platform';
 /**
  * @format
  * Agent Runner — Unit Tests
@@ -39,7 +40,7 @@ jest.mock('./metrics.js', () => ({
 const currentTraceContextMock = jest.fn(() => ({}));
 
 jest.mock('@tucaken/platform', () => ({
-    ...jest.requireActual<typeof import('@tucaken/platform')>('@tucaken/platform'),
+    ...jest.requireActual<typeof Platform>('@tucaken/platform'),
     currentTraceContext: currentTraceContextMock,
 }));
 

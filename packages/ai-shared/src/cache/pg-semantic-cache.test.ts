@@ -1,3 +1,4 @@
+import type * as Platform from '@tucaken/platform';
 const queryMock = jest.fn();
 jest.mock('pg', () => ({ Pool: jest.fn(() => ({ query: queryMock })) }));
 const embedMock = jest.fn();
@@ -6,7 +7,7 @@ jest.mock('../rds/index.js', () => ({
 }));
 const emitMock = jest.fn();
 jest.mock('@tucaken/platform', () => ({
-    ...jest.requireActual<typeof import('@tucaken/platform')>('@tucaken/platform'),
+    ...jest.requireActual<typeof Platform>('@tucaken/platform'),
     emitEmfMetric: (...a: unknown[]) => emitMock(...a),
     PiiScrubber: jest.fn(() => ({ scrub: (t: string) => ({ redacted: t }) })),
 }));

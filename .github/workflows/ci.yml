@@ -276,6 +276,8 @@ jobs:
       - run: yarn build:workers
       - run: yarn workspace @tucaken/public-api typecheck
       - run: yarn workspace @tucaken/db typecheck
+      - name: Package boundaries (platform / db / ai)
+        run: bash scripts/check-boundaries.sh
 
   workers-test:
     name: Workers Tests (${{ matrix.workspace }})
