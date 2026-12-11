@@ -39,10 +39,15 @@ Two options, both against the stack's Postgres on port **5433**:
 - **pgweb** (read-only, in the browser): `just stack-db-ui`, then log in with
   `tucaken` / `tucaken-local`. It connects as a role that can read every table
   but cannot write.
-- **pgAdmin 4** (full access, desktop): register a server with host
+- **pgAdmin 4 in Docker** (full access, in the browser): `just stack-pgadmin`,
+  then log in at http://localhost:5050 with `admin@tucaken.dev` /
+  `tucaken-local`. The server **tucaken (local docker)** is already registered
+  with its password saved; expand it to Databases > tucaken > Schemas > public
+  > Tables. Server definitions load only on pgAdmin's first start: to reload
+  them, `docker volume rm tucaken-local_pgadmindata`.
+- **pgAdmin 4 desktop app** (optional): register a server with host
   `localhost`, port `5433`, maintenance database `tucaken`, username and
-  password `postgres`, and tick "Save password". Tables are under
-  Databases > tucaken > Schemas > public > Tables.
+  password `postgres`, and tick "Save password".
 
 pgAdmin connects as the superuser: use it to look and to try queries, and make
 schema changes through migrations so `just stack-reset` can rebuild them.

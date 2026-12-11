@@ -11,6 +11,7 @@
 #   gcs-init       one-shot: creates the buckets
 #   firebase-auth  Firebase Auth emulator      (stands in for Identity Platform)
 #   db-ui          pgweb, opt-in: read-only DB browser at http://localhost:8081
+#   pgadmin        pgAdmin 4, opt-in: full DB admin at http://localhost:5050
 #
 # Usage (from the repo root): just stack-up | stack-down | stack-reset
 # Or:  docker compose -f deploy/local/compose.yml up -d
@@ -100,6 +101,34 @@ services:
       db-ui-init:
         condition: service_completed_successfully
 
+  # pgAdmin 4 in the browser, with the local database pre-registered.
+  # Opt-in (profile "tools", started by `just stack-pgadmin`). Full access as
+  # the postgres superuser, so it keeps pgAdmin's own login (server mode, CSRF
+  # protected) and a 127.0.0.1-only port.
+  pgadmin:
+    image: dpage/pgadmin4:9.11
+    profiles: ["tools"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${STACK_PGADMIN_EMAIL:-admin@tucaken.dev}
+      PGADMIN_DEFAULT_PASSWORD: ${STACK_PGADMIN_PASSWORD:-tucaken-local}
+      PGADMIN_DISABLE_POSTFIX: "true"
+      PGPASS_FILE: /pgadmin-seed/pgpass
+      # Do not nag for a master password: the only saved credential is the
+      # local-only default below.
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    configs:
+      - source: pgadmin-servers
+        target: /pgadmin4/servers.json
+      - source: pgadmin-pgpass
+        target: /pgadmin-seed/pgpass
+    ports:
+      - "127.0.0.1:${STACK_PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmindata:/var/lib/pgadmin
+    depends_on:
+      db-migrate:
+        condition: service_completed_successfully
+
   gcs:
     image: fsouza/fake-gcs-server:latest
     command:
@@ -155,7 +184,27 @@ services:
       # Accounts persist across restarts via --import / --export-on-exit.
       - firebasedata:/data
 
+# Seed files for pgadmin, generated here so .env overrides flow through.
+# servers.json is read only on pgAdmin's first start (empty pgadmindata).
+configs:
+  pgadmin-servers:
+    content: |
+      {"Servers": {"1": {
+        "Name": "tucaken (local docker)",
+        "Group": "Servers",
+        "Host": "postgres",
+        "Port": 5432,
+        "MaintenanceDB": "${STACK_PG_DATABASE:-tucaken}",
+        "Username": "${STACK_PG_USER:-postgres}",
+        "SSLMode": "disable",
+        "PassFile": "/.pgpass"
+      }}}
+  pgadmin-pgpass:
+    content: |
+      postgres:5432:*:${STACK_PG_USER:-postgres}:${STACK_PG_PASSWORD:-postgres}
+
 volumes:
   pgdata:
   gcsdata:
   firebasedata:
+  pgadmindata:

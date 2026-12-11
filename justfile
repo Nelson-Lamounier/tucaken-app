@@ -120,6 +120,11 @@ stack-db-ui:
     {{stack_compose}} --profile tools up -d db-ui
     open http://localhost:8081
 
+# Open pgAdmin 4 in the browser (login admin@tucaken.dev / tucaken-local)
+stack-pgadmin:
+    {{stack_compose}} --profile tools up -d pgadmin
+    open http://localhost:5050
+
 # Follow logs from every local-stack service
 stack-logs:
     {{stack_compose}} logs -f
