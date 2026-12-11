@@ -11,4 +11,5 @@ export type * from './contracts/inputs/ISyncStateRepository';
 export type * from './contracts/inputs/IVectorStore';
 export type * from './contracts/outputs/IUserProfileRollupRepository';
 export type * from './contracts/outputs/case-study';
+export type * from './contracts/outputs/clustering';
 

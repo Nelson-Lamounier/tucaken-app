@@ -49,6 +49,7 @@ export * from './repositories/inputs/TechnologyParityRunRepository';
 export * from './repositories/inputs/croissant';
 export * from './repositories/outputs/ArticleTopicCandidateRepository';
 export * from './repositories/outputs/PgCaseStudyRepository';
+export * from './repositories/outputs/PgClusteringRepository';
 export * from './repositories/outputs/RdsUserProfileRollupRepository';
 export type * from './contracts/inputs/ICareerHistoryReadRepository';
 export type * from './contracts/inputs/IDiagnosticInputsReadRepository';
@@ -57,4 +58,5 @@ export type * from './contracts/inputs/ISyncStateRepository';
 export type * from './contracts/inputs/IVectorStore';
 export type * from './contracts/outputs/IUserProfileRollupRepository';
 export type * from './contracts/outputs/case-study';
+export type * from './contracts/outputs/clustering';
 
