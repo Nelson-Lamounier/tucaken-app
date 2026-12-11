@@ -3,16 +3,23 @@
 // (docs/superpowers/specs/2026-12-10-ai-db-layer-restructure-design.md).
 // Shared by eslint.workers.config.mjs (normal linting) and
 // eslint.boundaries.config.mjs (the blocking CI gate, boundary rules only).
+//
+// Two rules per package, because no-restricted-imports only sees static
+// `import` / `export ... from`: no-restricted-syntax covers `require()` and
+// `import()`, which this codebase uses for lazy loading.
 
-const MODEL_SDKS = [
-  { name: '@anthropic-ai/sdk', message: 'Model SDKs belong in @tucaken/ai only.' },
-  { name: '@google-cloud/vertexai', message: 'Model SDKs belong in @tucaken/ai only.' },
-];
-const MODEL_SDK_PATTERNS = [
-  { group: ['@aws-sdk/client-bedrock*'], message: 'Model SDKs belong in @tucaken/ai only.' },
-];
-const PG = [
-  { name: 'pg', message: 'Database access belongs in @tucaken/db.' },
+const AI_ONLY = 'Model SDKs belong in @tucaken/ai only.';
+const DB_ONLY = 'Database access belongs in @tucaken/db.';
+const LEAF = '@tucaken/platform is the leaf: no database, AI or workspace dependencies.';
+
+/**
+ * Restricts `require('<x>')` and `import('<x>')` for specifiers matching `re`.
+ * @param {string} re esquery regex literal, e.g. '/^pg$/'
+ * @param {string} message
+ */
+const restrictDynamic = (re, message) => [
+  { selector: `CallExpression[callee.name='require'][arguments.0.value=${re}]`, message },
+  { selector: `ImportExpression[source.value=${re}]`, message },
 ];
 
 /** @type {import('typescript-eslint').ConfigArray} */
@@ -23,12 +30,18 @@ export const boundaryConfigs = [
     rules: {
       '@typescript-eslint/no-restricted-imports': ['error', {
         paths: [
-          ...PG,
+          { name: 'pg', message: DB_ONLY },
           { name: '@tucaken/db', message: '@tucaken/ai may only use `import type` from @tucaken/db/contracts.' },
           { name: '@tucaken/db/contracts', allowTypeImports: true, message: 'Contracts are types only: use `import type`.' },
           { name: '@tucaken/ai-shared', message: '@tucaken/ai must not depend on the ai-shared facade.' },
         ],
+        patterns: [
+          { group: ['@tucaken/ai-shared/*', '**/db/src/**', '**/packages/ai-shared/**'], message: 'Cross-package deep imports bypass the boundary.' },
+        ],
       }],
+      'no-restricted-syntax': ['error',
+        ...restrictDynamic(String.raw`/^(pg|@tucaken\/db|@tucaken\/ai-shared)(\/|$)/`, DB_ONLY),
+      ],
     },
   },
   {
@@ -37,12 +50,19 @@ export const boundaryConfigs = [
     rules: {
       '@typescript-eslint/no-restricted-imports': ['error', {
         paths: [
-          ...MODEL_SDKS,
+          { name: '@anthropic-ai/sdk', message: AI_ONLY },
+          { name: '@google-cloud/vertexai', message: AI_ONLY },
           { name: '@tucaken/ai', message: '@tucaken/db must not depend on @tucaken/ai.' },
           { name: '@tucaken/ai-shared', message: '@tucaken/db must not depend on the ai-shared facade.' },
         ],
-        patterns: MODEL_SDK_PATTERNS,
+        patterns: [
+          { group: ['@aws-sdk/client-bedrock*'], message: AI_ONLY },
+          { group: ['@tucaken/ai/*', '@tucaken/ai-shared/*', '**/packages/ai/**', '**/packages/ai-shared/**'], message: '@tucaken/db must not depend on AI code.' },
+        ],
       }],
+      'no-restricted-syntax': ['error',
+        ...restrictDynamic(String.raw`/^(@tucaken\/ai|@anthropic-ai\/sdk|@google-cloud\/vertexai|@aws-sdk\/client-bedrock)/`, AI_ONLY),
+      ],
     },
   },
   {
@@ -51,15 +71,18 @@ export const boundaryConfigs = [
     rules: {
       '@typescript-eslint/no-restricted-imports': ['error', {
         paths: [
-          ...PG,
-          { name: '@tucaken/db', message: '@tucaken/platform is the leaf: no workspace dependencies.' },
-          { name: '@tucaken/ai', message: '@tucaken/platform is the leaf: no workspace dependencies.' },
-          { name: '@tucaken/ai-shared', message: '@tucaken/platform is the leaf: no workspace dependencies.' },
+          { name: 'pg', message: LEAF },
+          { name: '@tucaken/db', message: LEAF },
+          { name: '@tucaken/ai', message: LEAF },
+          { name: '@tucaken/ai-shared', message: LEAF },
         ],
         patterns: [
-          { group: ['@tucaken/db/*'], message: '@tucaken/platform is the leaf: no workspace dependencies.' },
+          { group: ['@tucaken/db/*', '@tucaken/ai/*', '@tucaken/ai-shared/*', '**/db/src/**', '**/packages/ai/**', '**/packages/ai-shared/**'], message: LEAF },
         ],
       }],
+      'no-restricted-syntax': ['error',
+        ...restrictDynamic(String.raw`/^(pg|@tucaken\/db|@tucaken\/ai)(\/|-shared|$)/`, LEAF),
+      ],
     },
   },
 ];

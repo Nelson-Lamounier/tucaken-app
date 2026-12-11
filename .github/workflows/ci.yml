@@ -94,6 +94,9 @@ jobs:
               - 'tsconfig.workers.json'
               - 'tsconfig.workers.base.json'
               - 'eslint.workers.config.mjs'
+              - 'eslint.boundaries.mjs'
+              - 'eslint.boundaries.config.mjs'
+              - 'scripts/check-boundaries.sh'
               - 'jest.config.base.cjs'
               - 'deploy/local/**'
             portfolio:

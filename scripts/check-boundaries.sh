@@ -26,8 +26,8 @@ for fixture in packages/*/lint-fixtures/forbidden-*.ts db/lint-fixtures/forbidde
   # Capture first: grep -q exits early, and under pipefail the SIGPIPE'd
   # eslint would turn a match into a failure.
   out=$("${ESLINT[@]}" --no-ignore "$fixture" 2>&1)
-  if ! grep -q 'no-restricted-imports' <<<"$out"; then
-    echo "boundaries: $fixture was not rejected by no-restricted-imports" >&2
+  if ! grep -qE 'no-restricted-(imports|syntax)' <<<"$out"; then
+    echo "boundaries: $fixture was not rejected by a boundary rule" >&2
     status=1
   fi
 done

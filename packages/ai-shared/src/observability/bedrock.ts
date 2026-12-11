@@ -18,9 +18,9 @@
  *   - bedrock_cost_usd_total{model, service, route}        estimated USD
  *
  * Routing wiring:
- *   K8s pipelines call setBedrockMetricsRegistry(handle.registry) inside
- *   bootstrapK8sObservability so the counters live on the bootstrap registry
- *   and get pushed to Pushgateway on Job exit.
+ *   This module subscribes via onMetricsRegistry (below); @tucaken/platform's
+ *   bootstrapK8sObservability publishes its registry, so the counters live on
+ *   the bootstrap registry and get pushed to Pushgateway on Job exit.
  *   Lambdas don't call it; counters register against prom-client's default
  *   global registry — present but unscaped, no harm.
  */
@@ -39,9 +39,9 @@ let _counters: Counters | undefined;
 let _activeRegistry: Registry | undefined;
 
 /**
- * Bind the bedrock counters to a specific registry. Called from
- * bootstrapK8sObservability so the metrics flow into Pushgateway on exit.
- * Must run before the first recordBedrockUsage() — bootstrap-time is fine.
+ * Bind the bedrock counters to a specific registry. Invoked through the
+ * onMetricsRegistry subscription when bootstrapK8sObservability publishes,
+ * so the metrics flow into Pushgateway on exit.
  */
 export function setBedrockMetricsRegistry(registry: Registry): void {
     _activeRegistry = registry;
