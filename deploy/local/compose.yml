@@ -10,7 +10,7 @@
 #   gcs            fake-gcs-server             (stands in for Cloud Storage)
 #   gcs-init       one-shot: creates the buckets
 #   firebase-auth  Firebase Auth emulator      (stands in for Identity Platform)
-#   db-ui          pgweb: browse tables and run SQL at http://localhost:8081
+#   db-ui          pgweb, opt-in: read-only DB browser at http://localhost:8081
 #
 # Usage (from the repo root): just stack-up | stack-down | stack-reset
 # Or:  docker compose -f deploy/local/compose.yml up -d
@@ -56,16 +56,48 @@ services:
         condition: service_healthy
     restart: "no"
 
+  # Read-only login role for db-ui. pg_read_all_data can SELECT every table
+  # but cannot write, change roles or run server programs (COPY ... PROGRAM),
+  # so a cross-site request that reaches pgweb can at worst read local data.
+  db-ui-init:
+    image: pgvector/pgvector:pg18
+    profiles: ["tools"]
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${STACK_PG_DATABASE:-tucaken}
+      PGUSER: ${STACK_PG_USER:-postgres}
+      PGPASSWORD: ${STACK_PG_PASSWORD:-postgres}
+      RO_PASSWORD: ${STACK_DB_UI_RO_PASSWORD:-pgweb_ro_local}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        psql -v ON_ERROR_STOP=1 -v ro_pw="$$RO_PASSWORD" <<'SQL'
+        SELECT format('CREATE ROLE pgweb_ro LOGIN PASSWORD %L', :'ro_pw')
+          WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pgweb_ro') \gexec
+        SELECT format('ALTER ROLE pgweb_ro PASSWORD %L', :'ro_pw') \gexec
+        GRANT pg_read_all_data TO pgweb_ro;
+        SQL
+    depends_on:
+      db-migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
   # Browser UI for the local database: tables, rows, structure and a SQL
-  # editor. No login, so the host port is bound to 127.0.0.1 only.
+  # editor. Opt-in (profile "tools", started by `just stack-db-ui`).
+  # Defence in depth against CSRF / DNS rebinding from other browser tabs:
+  # read-only role, --readonly session, basic auth, and 127.0.0.1-only port.
   db-ui:
     image: sosedoff/pgweb:0.17.0
+    profiles: ["tools"]
+    command: ["--readonly", "--lock-session"]
     environment:
-      PGWEB_DATABASE_URL: postgres://${STACK_PG_USER:-postgres}:${STACK_PG_PASSWORD:-postgres}@postgres:5432/${STACK_PG_DATABASE:-tucaken}?sslmode=disable
+      PGWEB_DATABASE_URL: postgres://pgweb_ro:${STACK_DB_UI_RO_PASSWORD:-pgweb_ro_local}@postgres:5432/${STACK_PG_DATABASE:-tucaken}?sslmode=disable
+      PGWEB_AUTH_USER: ${STACK_DB_UI_USER:-tucaken}
+      PGWEB_AUTH_PASS: ${STACK_DB_UI_PASS:-tucaken-local}
     ports:
       - "127.0.0.1:${STACK_DB_UI_PORT:-8081}:8081"
     depends_on:
-      db-migrate:
+      db-ui-init:
         condition: service_completed_successfully
 
   gcs:

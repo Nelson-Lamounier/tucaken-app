@@ -9,7 +9,7 @@ first.
 | Service | Stands in for | Host address |
 |---|---|---|
 | `postgres` (Postgres 18 + pgvector 0.8) | Cloud SQL | `localhost:5433`, db `tucaken`, user/password `postgres` |
-| `db-ui` (pgweb 0.17) | Cloud SQL Studio | http://localhost:8081 (`just stack-db-ui`): browse tables, rows and run SQL |
+| `db-ui` (pgweb 0.17) | Cloud SQL Studio | http://localhost:8081 (`just stack-db-ui`, login `tucaken` / `tucaken-local`): read-only browsing and SELECT queries |
 | `db-migrate` (one-shot) | the migrations job | applies `db/` DDL and `db/migrations/*.sql` |
 | `gcs` (fake-gcs-server) | Cloud Storage | `http://localhost:4443`; buckets `uploads`, `article-assets`, `batch` |
 | `firebase-auth` (Firebase Auth emulator) | Identity Platform | `localhost:9099`, UI at `http://localhost:4000/auth` |
