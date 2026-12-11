@@ -54,9 +54,11 @@ export const boundaryConfigs = [
           { name: '@google-cloud/vertexai', message: AI_ONLY },
           { name: '@tucaken/ai', message: '@tucaken/db must not depend on @tucaken/ai.' },
           { name: '@tucaken/ai-shared', message: '@tucaken/db must not depend on the ai-shared facade.' },
+          { name: '@tucaken/db', message: 'Inside @tucaken/db, import with a relative path: a self-import resolves through dist.' },
         ],
         patterns: [
           { group: ['@aws-sdk/client-bedrock*'], message: AI_ONLY },
+          { group: ['@tucaken/db/*'], message: 'Inside @tucaken/db, import with a relative path: a self-import resolves through dist.' },
           { group: ['@tucaken/ai/*', '@tucaken/ai-shared/*', '**/packages/ai/**', '**/packages/ai-shared/**'], message: '@tucaken/db must not depend on AI code.' },
         ],
       }],

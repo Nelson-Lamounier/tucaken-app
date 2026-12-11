@@ -13,7 +13,7 @@
  * or live Bedrock. A route, chatbot tool, or coach can call this with a file path.
  */
 
-import type { FileChange, PerfMetric } from '../../rds/implementations/RdsRepoActivityStore.js';
+import type { FileChange, PerfMetric } from '@tucaken/db';
 import { buildFileChangeImpact, buildChangeImpactReport } from './change-metrics.js';
 import type { ChangeImpactReport } from './change-metrics.js';
 import { narrateChangeImpact } from './change-impact-narrator.js';

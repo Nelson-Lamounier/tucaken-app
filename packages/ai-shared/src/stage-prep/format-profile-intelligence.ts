@@ -1,5 +1,5 @@
 /** @format */
-import type { DirectionJson, ReconciliationJson } from '../rds/interfaces/IUserProfileRollupRepository.js';
+import type { DirectionJson, ReconciliationJson } from '@tucaken/db';
 
 /**
  * Render the JD-relevant slices of a user's "Profile Intelligence" (the

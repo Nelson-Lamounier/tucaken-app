@@ -30,6 +30,9 @@
       "@tucaken/db/contracts": [
         "./db/src/contracts.ts"
       ],
+      "@tucaken/db/domain/*": [
+        "./db/src/domain/*"
+      ],
       "@tucaken/ai": [
         "./packages/ai/src/index.ts"
       ],

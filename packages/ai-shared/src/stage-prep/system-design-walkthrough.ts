@@ -1,7 +1,7 @@
 /** @format */
 import type {
   ConcernCoverage, SystemDesignWalkthroughCard, SystemDesignFollowUp,
-} from './system-design-concerns-types.js';
+} from '@tucaken/db/domain/system-design-concerns-types';
 
 const GAP_ARTICULATION =
   'Your project has no evidence for this concern yet. Be honest: describe how you would ' +

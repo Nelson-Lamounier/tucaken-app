@@ -3,16 +3,16 @@
  * RDS Implementations — Barrel Export
  */
 
-export { RdsVectorStore } from './RdsVectorStore.js';
-export type { RdsClientConfig } from './RdsVectorStore.js';
+export { RdsVectorStore } from '@tucaken/db';
+export type { RdsClientConfig } from '@tucaken/db';
 
-export { RdsSyncStateRepository } from './RdsSyncStateRepository.js';
+export { RdsSyncStateRepository } from '@tucaken/db';
 
 export { TitanEmbeddingProvider } from './TitanEmbeddingProvider.js';
 
 export { BedrockChunkEnricher }   from './BedrockChunkEnricher.js';
 export type { BedrockChunkEnricherConfig } from './BedrockChunkEnricher.js';
 
-export { RdsUserProfileRollupRepository } from './RdsUserProfileRollupRepository.js';
-export { RdsCareerHistoryReadRepository } from './RdsCareerHistoryReadRepository.js';
-export { RdsDiagnosticInputsReadRepository } from './RdsDiagnosticInputsReadRepository.js';
+export { RdsUserProfileRollupRepository } from '@tucaken/db';
+export { RdsCareerHistoryReadRepository } from '@tucaken/db';
+export { RdsDiagnosticInputsReadRepository } from '@tucaken/db';

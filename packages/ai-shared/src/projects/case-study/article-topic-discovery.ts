@@ -19,7 +19,7 @@ import {
     ArticleTopicCandidateRepository,
     type ArticleTopicCandidateInput,
     type EvidenceRef,
-} from '../../rds/implementations/ArticleTopicCandidateRepository.js';
+} from '@tucaken/db';
 import type { CaseStudy, SourceSignal } from './case-study-types.js';
 
 /** The subset of a case study the discovery step reads. */

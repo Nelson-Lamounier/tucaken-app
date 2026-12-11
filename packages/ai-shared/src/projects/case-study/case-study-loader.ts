@@ -21,7 +21,7 @@ import type { Pool } from 'pg';
 
 import type { CaseStudyContext } from './case-study-types.js';
 import { packContext } from './case-study-context-budget.js';
-import { RdsProjectOntologyRepository } from '../../rds/implementations/RdsProjectOntologyRepository.js';
+import { RdsProjectOntologyRepository } from '@tucaken/db';
 import { classifyArchetype } from '../archetype/archetype-classifier.js';
 import { pickStage, stickyStage } from '../archetype/derive-stage.js';
 import { deriveDepthMarkers, deriveDifficultySignals, deriveEvidenceMix } from './case-study-depth.js';

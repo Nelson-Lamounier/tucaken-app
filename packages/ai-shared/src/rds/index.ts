@@ -26,19 +26,19 @@ export type {
     RepoSyncState,
     SyncStatus,
     IngestionReport,
-} from './types.js';
+} from '@tucaken/db/domain/rds-types';
 
 // Interfaces
-export type { IVectorStore }          from './interfaces/IVectorStore.js';
-export type { ISyncStateRepository }  from './interfaces/ISyncStateRepository.js';
+export type { IVectorStore }          from '@tucaken/db';
+export type { ISyncStateRepository }  from '@tucaken/db';
 export type { IEmbeddingProvider }    from './interfaces/IEmbeddingProvider.js';
 export type { IChunkEnricher, ChunkEnrichment } from './interfaces/IChunkEnricher.js';
 
 // Implementations
-export { RdsVectorStore }            from './implementations/RdsVectorStore.js';
-export type { RdsClientConfig }      from './implementations/RdsVectorStore.js';
-export { RdsExperienceVectorStore }  from './implementations/RdsExperienceVectorStore.js';
-export { RdsSyncStateRepository }    from './implementations/RdsSyncStateRepository.js';
+export { RdsVectorStore }            from '@tucaken/db';
+export type { RdsClientConfig }      from '@tucaken/db';
+export { RdsExperienceVectorStore }  from '@tucaken/db';
+export { RdsSyncStateRepository }    from '@tucaken/db';
 export { TitanEmbeddingProvider }    from './implementations/TitanEmbeddingProvider.js';
 export type { TitanCostContext }     from './implementations/TitanEmbeddingProvider.js';
 export { BedrockChunkEnricher }      from './implementations/BedrockChunkEnricher.js';
@@ -67,24 +67,24 @@ export type {
     UserProfileRollupResult,
 } from './profile/computeUserProfileRollup.js';
 
-export type { IUserProfileRollupRepository, MirrorJson, RevealJson, ArchetypeFit, SeniorityCall, DirectionJson, UnsupportedClaim, UndersoldStrength, ReconciliationJson, DiagnosticJson, RollupRow } from './interfaces/IUserProfileRollupRepository.js';
-export { RdsUserProfileRollupRepository } from './implementations/RdsUserProfileRollupRepository.js';
+export type { IUserProfileRollupRepository, MirrorJson, RevealJson, ArchetypeFit, SeniorityCall, DirectionJson, UnsupportedClaim, UndersoldStrength, ReconciliationJson, DiagnosticJson, RollupRow } from '@tucaken/db';
+export { RdsUserProfileRollupRepository } from '@tucaken/db';
 
-export type { ICareerHistoryReadRepository, ResumeForReconciliation, ResumeSkillGroup, ResumeExperienceEntry, ResumeProjectEntry } from './interfaces/ICareerHistoryReadRepository.js';
-export { RdsCareerHistoryReadRepository } from './implementations/RdsCareerHistoryReadRepository.js';
+export type { ICareerHistoryReadRepository, ResumeForReconciliation, ResumeSkillGroup, ResumeExperienceEntry, ResumeProjectEntry } from '@tucaken/db';
+export { RdsCareerHistoryReadRepository } from '@tucaken/db';
 
-export type { IDiagnosticInputsReadRepository, DiagnosticInputs, KbStats, ResumeEntryCounts } from './interfaces/IDiagnosticInputsReadRepository.js';
-export { RdsDiagnosticInputsReadRepository } from './implementations/RdsDiagnosticInputsReadRepository.js';
+export type { IDiagnosticInputsReadRepository, DiagnosticInputs, KbStats, ResumeEntryCounts } from '@tucaken/db';
+export { RdsDiagnosticInputsReadRepository } from '@tucaken/db';
 
-export type { IOAuthConnectionsRepository, OAuthConnection, NewOAuthConnection } from './interfaces/IOAuthConnectionsRepository.js';
-export { RdsOAuthConnectionsRepository } from './implementations/RdsOAuthConnectionsRepository.js';
+export type { IOAuthConnectionsRepository, OAuthConnection, NewOAuthConnection } from '@tucaken/db';
+export { RdsOAuthConnectionsRepository } from '@tucaken/db';
 
-export { RdsRepoActivityStore } from './implementations/RdsRepoActivityStore.js';
-export { RdsRepoFileStateRepository } from './implementations/RdsRepoFileStateRepository.js';
+export { RdsRepoActivityStore } from '@tucaken/db';
+export { RdsRepoFileStateRepository } from '@tucaken/db';
 
 // Rename self-heal — re-stamp the denormalised repo_full_name label everywhere
 // from the immutable github_repo_id (twin of the admin-api reconcile).
-export { reconcileRepoName } from './reconcileRepoName.js';
+export { reconcileRepoName } from '@tucaken/db';
 
 // Diagnostic (pure deterministic formula)
 export { computeUserDiagnostic, WEIGHTS, KB_SCORE_THRESHOLD } from './diagnostic/computeUserDiagnostic.js';
@@ -120,8 +120,8 @@ export { SkillEmbeddingResolver, DEFAULT_SKILL_MATCH_THRESHOLD } from './ontolog
 export type { SkillMatch } from './ontology/SkillEmbeddingResolver.js';
 export { PhraseSkillResolver } from './ontology/PhraseSkillResolver.js';
 export { canonicaliseSkills } from './ontology/canonicaliseSkills.js';
-export { RdsOntologyGapRecorder, NullOntologyGapRecorder } from './ontology/OntologyGapRecorder.js';
-export type { IOntologyGapRecorder, OntologyGap, OntologyGapContext } from './ontology/OntologyGapRecorder.js';
+export { RdsOntologyGapRecorder, NullOntologyGapRecorder } from '@tucaken/db';
+export type { IOntologyGapRecorder, OntologyGap, OntologyGapContext } from '@tucaken/db';
 export { dedupeSkillCanonicals } from './ontology/dedupeSkillCanonicals.js';
 export type { DedupCandidate, DedupAction, DedupOptions } from './ontology/dedupeSkillCanonicals.js';
 export { groupChunksByFile } from './enrichment/groupChunksByFile.js';
@@ -129,56 +129,56 @@ export type { FileEnrichUnit } from './enrichment/groupChunksByFile.js';
 export { assignSkillsToChunks } from './enrichment/assignSkillsToChunks.js';
 export type { SkillAssignment, SkillEvidence } from './enrichment/assignSkillsToChunks.js';
 export { tier1SkillsFromTech } from './enrichment/tier1-skill-rules.js';
-export { TechSkillMapRepository } from './implementations/TechSkillMapRepository.js';
+export { TechSkillMapRepository } from '@tucaken/db';
 export { packChunks } from './enrichment/packChunks.js';
 export type { PackItem, ChunkPack } from './enrichment/packChunks.js';
 export { buildCanonicalExtractionBody, parseCanonicalSkills } from './implementations/canonicalVocabExtraction.js';
 export type { CanonicalSplit } from './implementations/canonicalVocabExtraction.js';
-export { SkillOntologyWriteRepository } from './implementations/SkillOntologyWriteRepository.js';
+export { SkillOntologyWriteRepository } from '@tucaken/db';
 export { scoreSkillResolution } from './ontology/evaluateSkillResolution.js';
 export type { ResolutionOutcome, ResolutionScore } from './ontology/evaluateSkillResolution.js';
 export { backfillSkillEmbeddings } from './ontology/backfillSkillEmbeddings.js';
 export type { BackfillSkillEmbeddingsOptions } from './ontology/backfillSkillEmbeddings.js';
-export { TechnologyOntologyRepository }     from './implementations/TechnologyOntologyRepository.js';
-export type { TechTransferGroup, TransferTier } from './implementations/TechnologyOntologyRepository.js';
-export { SkillOntologyRepository }          from './implementations/SkillOntologyRepository.js';
-export type { RepoConceptRow }              from './implementations/SkillOntologyRepository.js';
-export { RepoFactsReadRepository }          from './implementations/RepoFactsReadRepository.js';
+export { TechnologyOntologyRepository }     from '@tucaken/db';
+export type { TechTransferGroup, TransferTier } from '@tucaken/db';
+export { SkillOntologyRepository }          from '@tucaken/db';
+export type { RepoConceptRow }              from '@tucaken/db';
+export { RepoFactsReadRepository }          from '@tucaken/db';
 export type {
     RepoFactRow, RepoFactsPayload, RepoFactEntry, RepoFactConceptEntry,
-} from './implementations/RepoFactsReadRepository.js';
-export { TechnologyEvidenceRepository }     from './implementations/TechnologyEvidenceRepository.js';
-export { TechnologyCandidateRepository }    from './implementations/TechnologyCandidateRepository.js';
-export { TechnologyParityRunRepository }    from './implementations/TechnologyParityRunRepository.js';
-export { ArticleTopicCandidateRepository }  from './implementations/ArticleTopicCandidateRepository.js';
+} from '@tucaken/db';
+export { TechnologyEvidenceRepository }     from '@tucaken/db';
+export { TechnologyCandidateRepository }    from '@tucaken/db';
+export { TechnologyParityRunRepository }    from '@tucaken/db';
+export { ArticleTopicCandidateRepository }  from '@tucaken/db';
 export type {
     ArticleTopicCandidate,
     ArticleTopicCandidateInput,
     ArticleTopicCandidateStatus,
     VerifiedMetric,
     EvidenceRef,
-} from './implementations/ArticleTopicCandidateRepository.js';
+} from '@tucaken/db';
 export type {
     SourceLayer, RawTechnologyEvidence, TechnologyEvidenceRow,
     OntologyRow, ParityRunRow,
-} from './types/techgraph.js';
-export { CONFIDENCE_BY_LAYER } from './types/techgraph.js';
-export type { CandidateUpsertInput } from './implementations/TechnologyCandidateRepository.js';
+} from '@tucaken/db/domain/techgraph';
+export { CONFIDENCE_BY_LAYER } from '@tucaken/db/domain/techgraph';
+export type { CandidateUpsertInput } from '@tucaken/db';
 
 // Ontology import (Tier 2 importer)
 export type {
     RawImportEntry, OntologyCategory, CategorizationResult, ImportRunCounts,
-} from './types/ontology-import.js';
-export { ONTOLOGY_CATEGORIES } from './types/ontology-import.js';
-export { OntologyImportRunRepository }    from './implementations/OntologyImportRunRepository.js';
-export { OntologyImportSourceRepository } from './implementations/OntologyImportSourceRepository.js';
-export { OntologyWriteRepository }        from './implementations/OntologyWriteRepository.js';
-export { OntologyReviewQueueRepository }    from './implementations/OntologyReviewQueueRepository.js';
-export type { OntologyReviewQueueInput }    from './implementations/OntologyReviewQueueRepository.js';
-export { OntologySkippedImportRepository }  from './implementations/OntologySkippedImportRepository.js';
-export type { OntologySkippedImportInput }  from './implementations/OntologySkippedImportRepository.js';
+} from '@tucaken/db/domain/ontology-import';
+export { ONTOLOGY_CATEGORIES } from '@tucaken/db/domain/ontology-import';
+export { OntologyImportRunRepository }    from '@tucaken/db';
+export { OntologyImportSourceRepository } from '@tucaken/db';
+export { OntologyWriteRepository }        from '@tucaken/db';
+export { OntologyReviewQueueRepository }    from '@tucaken/db';
+export type { OntologyReviewQueueInput }    from '@tucaken/db';
+export { OntologySkippedImportRepository }  from '@tucaken/db';
+export type { OntologySkippedImportInput }  from '@tucaken/db';
 
-export { resolvePortfolioOwnerId } from './portfolioOwner.js';
+export { resolvePortfolioOwnerId } from '@tucaken/db';
 
 // RLS demoting transaction helper — the canonical BEGIN / SET LOCAL ROLE /
 // set_config / COMMIT ritual, the only implementation in the repo.

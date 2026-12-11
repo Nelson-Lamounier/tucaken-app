@@ -1,5 +1,5 @@
 /** @format */
-import type { RoleFamily, CompSeniority } from './stage-prep-types.js';
+import type { RoleFamily, CompSeniority } from '@tucaken/db/domain/stage-prep-types';
 
 /** Ordered keyword → family. First match wins; devops before backend so "platform" maps right. */
 const ROLE_KEYWORDS: ReadonlyArray<readonly [RegExp, RoleFamily]> = [

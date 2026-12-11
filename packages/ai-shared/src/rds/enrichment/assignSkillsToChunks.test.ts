@@ -1,7 +1,7 @@
 /** @format */
 import { assignSkillsToChunks } from './assignSkillsToChunks.js';
 import type { FileEnrichUnit } from './groupChunksByFile.js';
-import type { RawChunk } from '../types.js';
+import type { RawChunk } from '@tucaken/db/domain/rds-types';
 
 function chunk(chunkIndex: number, content: string): RawChunk {
     return { filePath: 'f.ts', chunkIndex, content, totalChunks: 0 };

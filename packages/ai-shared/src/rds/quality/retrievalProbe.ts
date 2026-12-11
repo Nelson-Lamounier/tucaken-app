@@ -12,9 +12,9 @@
  */
 
 import { createHash } from 'node:crypto';
-import type { RawChunk } from '../types.js';
+import type { RawChunk } from '@tucaken/db/domain/rds-types';
 import type { IEmbeddingProvider } from '../interfaces/IEmbeddingProvider.js';
-import type { IVectorStore } from '../interfaces/IVectorStore.js';
+import type { IVectorStore } from '@tucaken/db';
 
 // ===== Contract ==============================================================
 

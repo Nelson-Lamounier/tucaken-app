@@ -4,7 +4,7 @@
  */
 
 import { computeKbQuality } from './computeKbQuality.js';
-import type { RawChunk } from '../types.js';
+import type { RawChunk } from '@tucaken/db/domain/rds-types';
 
 function chunk(p: Partial<RawChunk> & { filePath: string; content: string }): RawChunk {
     return {

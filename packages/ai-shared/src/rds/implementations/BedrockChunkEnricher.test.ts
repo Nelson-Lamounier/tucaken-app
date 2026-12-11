@@ -14,7 +14,7 @@ const mockRecordBedrockCost = jest.fn<() => Promise<void>>(async () => {});
 jest.mock('../bedrock-cost.js', () => ({ recordBedrockCost: mockRecordBedrockCost }));
 
 import { BedrockChunkEnricher } from './BedrockChunkEnricher.js';
-import type { RawChunk } from '../types.js';
+import type { RawChunk } from '@tucaken/db/domain/rds-types';
 import type { Pool } from 'pg';
 
 function chunk(): RawChunk {

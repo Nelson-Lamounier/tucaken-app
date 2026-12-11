@@ -1,8 +1,8 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
 import { summariseCommitChange, cyclomaticComplexityDelta, buildFileChangeImpact, percentChange, buildChangeImpactReport } from '../change-metrics.js';
-import type { CommitDetail } from '../../../repo-entities.js';
-import type { FileChange, PerfMetric } from '../../../rds/implementations/RdsRepoActivityStore.js';
+import type { CommitDetail } from '@tucaken/db/domain/repo-entities';
+import type { FileChange, PerfMetric } from '@tucaken/db';
 
 const detail = (over: Partial<CommitDetail> = {}): CommitDetail => ({
     sha: 'abc', additions: 0, deletions: 0, filesChanged: 0, files: [], ...over,

@@ -4,7 +4,7 @@ import {
     scoreRetrieval,
     buildRetrievalSuggestions,
 } from './retrievalProbe.js';
-import type { RawChunk } from '../types.js';
+import type { RawChunk } from '@tucaken/db/domain/rds-types';
 
 function chunk(filePath: string, chunkIndex: number, tag: string, content = 'x'.repeat(50)): RawChunk {
     return { filePath, chunkIndex, content, tags: [tag] } as RawChunk;

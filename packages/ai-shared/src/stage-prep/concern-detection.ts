@@ -2,7 +2,7 @@
 import type { ProjectEvidenceInput } from './skill-transfer-types.js';
 import type {
   SystemDesignConcern, ConcernCoverage, DetectedConcern, ConcernEvidenceRef, ConcernStrength,
-} from './system-design-concerns-types.js';
+} from '@tucaken/db/domain/system-design-concerns-types';
 
 // Local tokenizer — intentionally does NOT strip 'system'/'design' (unlike skill-transfer's),
 // since those are meaningful here. Lowercase alphanumeric tokens length >= 3.

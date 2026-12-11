@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect, jest } from '@jest/globals';
 import { backfillSkillEmbeddings } from './backfillSkillEmbeddings.js';
-import type { SkillOntologyRepository } from '../implementations/SkillOntologyRepository.js';
+import type { SkillOntologyRepository } from '@tucaken/db';
 import type { IEmbeddingProvider } from '../interfaces/IEmbeddingProvider.js';
 
 /** Repo stub that hands out a fixed queue of batches, then empties. */

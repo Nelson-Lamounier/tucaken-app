@@ -1,6 +1,6 @@
 import { describe, it, expect } from '@jest/globals';
 import { classifyArchetype } from '../archetype-classifier.js';
-import type { ArchetypeDef } from '../archetype-types.js';
+import type { ArchetypeDef } from '@tucaken/db/domain/archetype-types';
 
 const ARCHETYPES: ArchetypeDef[] = [
     { id: 'production_saas', name: 'P', description: '', expectedSections: [], expectedArtifacts: [],

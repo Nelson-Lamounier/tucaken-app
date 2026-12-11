@@ -2,7 +2,7 @@
 import { describe, it, expect } from '@jest/globals';
 import { narrateFileChangeImpact } from '../change-impact-service.js';
 import type { ChangeImpactStore } from '../change-impact-service.js';
-import type { FileChange, PerfMetric } from '../../../rds/implementations/RdsRepoActivityStore.js';
+import type { FileChange, PerfMetric } from '@tucaken/db';
 
 const HISTORY: FileChange[] = [
     { commitSha: 'new', status: 'modified', additions: 10, deletions: 4, changes: 14, patch: '@@\n+  if (x) y();', patchTruncated: false, authoredAt: '2026-02-01T00:00:00Z', message: 'tune loop' },

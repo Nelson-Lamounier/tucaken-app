@@ -13,3 +13,46 @@ export {
     type DbConnectRetryOptions,
 } from './client/withDbConnectRetry';
 export { hydrateRdsEnv } from './client/hydrate-rds-env';
+
+// Repositories and maintenance jobs moved from @tucaken/ai-shared (Task 7).
+// The shared record model is imported per module: @tucaken/db/domain/<name>.
+export * from './maintenance/backfillGithubRepoId';
+export * from './maintenance/backfillOAuthTokenEnvelope';
+export * from './maintenance/portfolioOwner';
+export * from './maintenance/reconcileRepoName';
+export * from './repositories/inputs/OntologyGapRecorder';
+export * from './repositories/inputs/OntologyImportRunRepository';
+export * from './repositories/inputs/OntologyImportSourceRepository';
+export * from './repositories/inputs/OntologyReviewQueueRepository';
+export * from './repositories/inputs/OntologySkippedImportRepository';
+export * from './repositories/inputs/OntologyWriteRepository';
+export * from './repositories/inputs/RdsCareerHistoryReadRepository';
+export * from './repositories/inputs/RdsDiagnosticInputsReadRepository';
+export * from './repositories/inputs/RdsExperienceVectorStore';
+export * from './repositories/inputs/RdsOAuthConnectionsRepository';
+export * from './repositories/inputs/RdsProjectOntologyRepository';
+export * from './repositories/inputs/RdsRepoActivityStore';
+export * from './repositories/inputs/RdsRepoFileStateRepository';
+export * from './repositories/inputs/RdsStagePrepOntologyRepository';
+export * from './repositories/inputs/RdsSyncStateRepository';
+export * from './repositories/inputs/RdsSystemDesignConcernRepository';
+export * from './repositories/inputs/RdsVectorStore';
+export * from './repositories/inputs/RepoFactsReadRepository';
+export * from './repositories/inputs/RoleOntologyRepository';
+export * from './repositories/inputs/SkillOntologyRepository';
+export * from './repositories/inputs/SkillOntologyWriteRepository';
+export * from './repositories/inputs/TechSkillMapRepository';
+export * from './repositories/inputs/TechnologyCandidateRepository';
+export * from './repositories/inputs/TechnologyEvidenceRepository';
+export * from './repositories/inputs/TechnologyOntologyRepository';
+export * from './repositories/inputs/TechnologyParityRunRepository';
+export * from './repositories/inputs/croissant';
+export * from './repositories/outputs/ArticleTopicCandidateRepository';
+export * from './repositories/outputs/RdsUserProfileRollupRepository';
+export type * from './contracts/inputs/ICareerHistoryReadRepository';
+export type * from './contracts/inputs/IDiagnosticInputsReadRepository';
+export type * from './contracts/inputs/IOAuthConnectionsRepository';
+export type * from './contracts/inputs/ISyncStateRepository';
+export type * from './contracts/inputs/IVectorStore';
+export type * from './contracts/outputs/IUserProfileRollupRepository';
+

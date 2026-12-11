@@ -1,5 +1,5 @@
 /** @format */
-import type { SkillOntologyRepository } from '../implementations/SkillOntologyRepository.js';
+import type { SkillOntologyRepository } from '@tucaken/db';
 import type { IEmbeddingProvider } from '../interfaces/IEmbeddingProvider.js';
 
 export interface BackfillSkillEmbeddingsOptions {

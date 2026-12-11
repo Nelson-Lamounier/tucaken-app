@@ -8,8 +8,8 @@
  * not invent a number absent from them. Pure — no I/O, no clock, no randomness.
  */
 
-import type { CommitDetail } from '../../repo-entities.js';
-import type { FileChange, PerfMetric } from '../../rds/implementations/RdsRepoActivityStore.js';
+import type { CommitDetail } from '@tucaken/db/domain/repo-entities';
+import type { FileChange, PerfMetric } from '@tucaken/db';
 
 export interface CommitChangeMetrics {
     readonly sha: string;

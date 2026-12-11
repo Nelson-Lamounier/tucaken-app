@@ -28,12 +28,12 @@ import {
 } from '@aws-sdk/client-bedrock-runtime';
 
 import type { IChunkEnricher, ChunkEnrichment } from '../interfaces/IChunkEnricher.js';
-import type { RawChunk } from '../types.js';
+import type { RawChunk } from '@tucaken/db/domain/rds-types';
 import type { Pool } from 'pg';
 import { recordBedrockCost } from '../bedrock-cost.js';
 import { canonicaliseSkills } from '../ontology/canonicaliseSkills.js';
-import { NullOntologyGapRecorder } from '../ontology/OntologyGapRecorder.js';
-import type { IOntologyGapRecorder } from '../ontology/OntologyGapRecorder.js';
+import { NullOntologyGapRecorder } from '@tucaken/db';
+import type { IOntologyGapRecorder } from '@tucaken/db';
 import { buildExtractionBody, buildPackExtractionBody, parsePackSkills, type PackBodyItem } from './extractionBody.js';
 import { buildCanonicalExtractionBody, buildCanonicalPackExtractionBody, parseCanonicalSkills, parseCanonicalPackSkills, type CanonicalSplit } from './canonicalVocabExtraction.js';
 import { BedrockBatchEnrich, buildEnrichRecords, type BatchEnrichItem } from '../../bedrock/BedrockBatchEnrich.js';

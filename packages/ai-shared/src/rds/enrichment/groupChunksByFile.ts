@@ -1,5 +1,5 @@
 /** @format */
-import type { RawChunk } from '../types.js';
+import type { RawChunk } from '@tucaken/db/domain/rds-types';
 
 /**
  * One enrichment unit = the grouping a single model call covers. Per-file

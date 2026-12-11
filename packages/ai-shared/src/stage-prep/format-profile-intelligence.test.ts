@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
 import { formatProfileIntelligence, type ProfileIntelligenceInput } from './format-profile-intelligence.js';
-import type { DirectionJson, ReconciliationJson } from '../rds/interfaces/IUserProfileRollupRepository.js';
+import type { DirectionJson, ReconciliationJson } from '@tucaken/db';
 
 const direction = (over: Partial<DirectionJson> = {}): DirectionJson => ({
   archetypes: [

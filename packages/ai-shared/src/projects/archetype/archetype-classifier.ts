@@ -1,5 +1,5 @@
 /** @format */
-import type { ArchetypeDef } from './archetype-types.js';
+import type { ArchetypeDef } from '@tucaken/db/domain/archetype-types';
 
 function priorFor(projectType: string): string | null {
     switch (projectType) {

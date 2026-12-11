@@ -19,7 +19,7 @@
  *   valid and explicitly NOT a failure.
  */
 
-import type { RawChunk } from '../types.js';
+import type { RawChunk } from '@tucaken/db/domain/rds-types';
 import type { BatchEnrichItem } from '../../bedrock/BedrockBatchEnrich.js';
 import type { PackBodyItem } from '../implementations/extractionBody.js';
 

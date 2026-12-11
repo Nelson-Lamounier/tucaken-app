@@ -1,5 +1,6 @@
 /** @format */
-import { describe, it, expect } from '@jest/globals';
+import { describe, it, expect, jest } from '@jest/globals';
+import { SkillOntologyRepository } from '@tucaken/db';
 import { OntologyResolver, normalizeAlias } from './OntologyResolver.js';
 
 describe('normalizeAlias', () => {
@@ -28,4 +29,23 @@ describe('OntologyResolver', () => {
     it('normalizes input before lookup', () => {
         expect(resolver.resolve('  REACT ')).toBe('tech-react');
     });
+});
+
+// Moved from SkillOntologyRepository.test.ts when the repository moved to @tucaken/db:
+// it exercises the resolver (AI side) fed by the repository (db side).
+function fakePool(rows: unknown[]) {
+    return { query: jest.fn(async () => ({ rows })) } as never;
+}
+
+describe('OntologyResolver fed by SkillOntologyRepository', () => {
+    it('feeds the generic OntologyResolver: a raw skill variant resolves to one canonical id', async () => {
+        const repo = new SkillOntologyRepository(fakePool([
+            { alias: 'k8s networking', skill_id: 'sk-1' },
+            { alias: 'kubernetes networking', skill_id: 'sk-1' },
+        ]));
+        const resolver = new OntologyResolver(await repo.loadAliasMap());
+        expect(resolver.resolve('K8s Networking')).toBe('sk-1'); // normalizeAlias lowercases
+        expect(resolver.resolve('unknown skill')).toBeNull();
+    });
+
 });

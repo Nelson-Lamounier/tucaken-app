@@ -227,7 +227,7 @@ export type {
 } from './strategist-types.js';
 
 // ─── Repo Entities + GitHub Errors (contract shared outside ingestion) ──────
-export * from './repo-entities.js';
+export * from '@tucaken/db/domain/repo-entities';
 export { RepoNotFoundError, GitHubResponseShapeError } from '@tucaken/platform';
 
 // ─── RDS pgvector (Vector Store) ─────────────────────────────────────────────
@@ -599,12 +599,12 @@ export type {
     SystemTourCache,
 } from './projects/index.js';
 export * from './stage-prep/index.js';
-export { RdsStagePrepOntologyRepository } from './rds/implementations/RdsStagePrepOntologyRepository.js';
-export { RdsSystemDesignConcernRepository } from './rds/implementations/RdsSystemDesignConcernRepository.js';
+export { RdsStagePrepOntologyRepository } from '@tucaken/db';
+export { RdsSystemDesignConcernRepository } from '@tucaken/db';
 
 // ─── Role Ontology ────────────────────────────────────────────────────────────
-export { RoleOntologyRepository } from './rds/implementations/RoleOntologyRepository.js';
-export type { RoleFamily, RoleClass, RoleCandidateType, RoleLearningCandidate, NewFamily, CompanyType } from './rds/types/role-ontology.js';
+export { RoleOntologyRepository } from '@tucaken/db';
+export type { RoleFamily, RoleClass, RoleCandidateType, RoleLearningCandidate, NewFamily, CompanyType } from '@tucaken/db/domain/role-ontology';
 
 export {
     stampUserEvidenceMetadata,
@@ -631,7 +631,7 @@ export { toPurl } from '@tucaken/platform';
 export type { PurlInput } from '@tucaken/platform';
 export { buildCycloneDxBom, technologyEvidenceToComponents, preferSpecificPurls } from '@tucaken/platform';
 export type { SbomComponent, CycloneDxBom, BomMeta, EvidenceComponentInput } from '@tucaken/platform';
-export { buildCroissant } from './rag/croissant.js';
-export type { CroissantDataset, CroissantInput } from './rag/croissant.js';
+export { buildCroissant } from '@tucaken/db';
+export type { CroissantDataset, CroissantInput } from '@tucaken/db';
 export { resolvePortfolioOwnerId } from './rds/index.js';
 export { withUserRls } from './rds/index.js';

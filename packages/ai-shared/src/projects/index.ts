@@ -200,11 +200,11 @@ export { deriveRepoSignals, REPO_SIGNAL_KEYS } from './evidence/repo-signals.js'
 export type { RepoFileEntry, DeriveRepoSignalsOptions, RepoSignalKey } from './evidence/repo-signals.js';
 export { deriveEvidenceTopology } from './evidence/evidence-topology.js';
 export type { EvidenceTopology } from './evidence/evidence-topology.js';
-export { ARCHETYPE_IDS, STAGE_IDS } from './archetype/archetype-types.js';
+export { ARCHETYPE_IDS, STAGE_IDS } from '@tucaken/db/domain/archetype-types';
 export type {
     ArchetypeId,
     StageId,
     ArchetypeDef,
     StageOverlay,
     ClassificationSignals,
-} from './archetype/archetype-types.js';
+} from '@tucaken/db/domain/archetype-types';

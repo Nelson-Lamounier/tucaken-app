@@ -1,5 +1,5 @@
 /** @format */
-import type { StageId } from './archetype-types.js';
+import type { StageId } from '@tucaken/db/domain/archetype-types';
 
 const LEVEL_TO_STAGE: Record<string, StageId> = {
     'junior': 'junior', 'mid': 'mid', 'mid-senior': 'senior', 'senior': 'senior', 'staff+': 'staff',

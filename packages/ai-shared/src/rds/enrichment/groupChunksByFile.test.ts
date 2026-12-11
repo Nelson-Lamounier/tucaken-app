@@ -1,6 +1,6 @@
 /** @format */
 import { groupChunksByFile } from './groupChunksByFile.js';
-import type { RawChunk } from '../types.js';
+import type { RawChunk } from '@tucaken/db/domain/rds-types';
 
 function chunk(filePath: string, chunkIndex: number, content: string, heading?: string): RawChunk {
     return { filePath, chunkIndex, content, heading, totalChunks: 0 };

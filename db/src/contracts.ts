@@ -1,5 +1,13 @@
 /** @format */
 // Types-only entry point: `@tucaken/db/contracts`.
 // Record types and repository interfaces. No runtime code and no `pg` import:
-// @tucaken/ai depends on this file with `import type` only.
-export {};
+// @tucaken/ai depends on this file with `import type` only. Shared record
+// types live per module under @tucaken/db/domain/<name> (two modules define
+// different RoleFamily / CompanyType types, so they are not merged here).
+export type * from './contracts/inputs/ICareerHistoryReadRepository';
+export type * from './contracts/inputs/IDiagnosticInputsReadRepository';
+export type * from './contracts/inputs/IOAuthConnectionsRepository';
+export type * from './contracts/inputs/ISyncStateRepository';
+export type * from './contracts/inputs/IVectorStore';
+export type * from './contracts/outputs/IUserProfileRollupRepository';
+

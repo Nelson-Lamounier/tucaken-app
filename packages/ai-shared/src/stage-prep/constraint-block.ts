@@ -2,7 +2,7 @@
 import type {
     StageExpectation, ProcessStage, CompBenchmark, PrepScaffold, ScaffoldKind,
     CompanyInterviewProfile,
-} from './stage-prep-types.js';
+} from '@tucaken/db/domain/stage-prep-types';
 
 /** Reader surface this module needs — RdsStagePrepOntologyRepository satisfies it structurally. */
 export interface StagePrepOntologyReader {
