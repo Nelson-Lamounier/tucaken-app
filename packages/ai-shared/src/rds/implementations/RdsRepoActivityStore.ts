@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
-import { withUserRls } from '../with-user-rls.js';
+import { withUserRls } from '@tucaken/db';
 import type { RepoCommit, RepoPullRequest, RepoContributor, CommitDetail } from '../../repo-entities.js';
 
 /** A measured performance metric recorded at a commit SHA (never LLM-produced). */

@@ -19,15 +19,16 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 RUN corepack enable && corepack prepare yarn@4.12.0 --activate
 COPY --from=manifests /out/ ./
-RUN yarn workspaces focus @tucaken/platform @tucaken/ai-shared @tucaken/ingestion
+RUN yarn workspaces focus @tucaken/platform @tucaken/db @tucaken/ai-shared @tucaken/ingestion
 COPY tsconfig.workers.json ./
 COPY packages/platform ./packages/platform
+COPY db ./db
 COPY packages/ai-shared ./packages/ai-shared
 COPY jobs/ingestion ./jobs/ingestion
 # Project references build platform and ai-shared first; fail the image if the entrypoint
 # was not emitted.
 RUN node_modules/.bin/tsc -b jobs/ingestion && test -f jobs/ingestion/dist/run-ingestion.js
-RUN yarn workspaces focus @tucaken/platform @tucaken/ai-shared @tucaken/ingestion --production
+RUN yarn workspaces focus @tucaken/platform @tucaken/db @tucaken/ai-shared @tucaken/ingestion --production
 
 # syft generates the SBOM the ingestion pipeline reads (SYFT_BIN).
 FROM anchore/syft:v1.44.0 AS syft
@@ -39,6 +40,8 @@ WORKDIR /app
 COPY --from=builder --chown=appuser:appgroup /app/node_modules ./node_modules
 COPY --from=builder --chown=appuser:appgroup /app/packages/platform/package.json ./packages/platform/
 COPY --from=builder --chown=appuser:appgroup /app/packages/platform/dist ./packages/platform/dist
+COPY --from=builder --chown=appuser:appgroup /app/db/package.json ./db/
+COPY --from=builder --chown=appuser:appgroup /app/db/dist ./db/dist
 COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/package.json ./packages/ai-shared/
 COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/dist ./packages/ai-shared/dist
 COPY --from=builder --chown=appuser:appgroup /app/jobs/ingestion/package.json ./jobs/ingestion/

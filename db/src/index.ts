@@ -6,3 +6,10 @@
  * `src/migrate/index.ts` and is not part of this barrel.
  */
 export { createPool, poolConfigFromEnv, type PoolConfigInput } from './client/create-pool';
+export { withUserRls } from './client/with-user-rls';
+export {
+    withDbConnectRetry,
+    isConnectionError,
+    type DbConnectRetryOptions,
+} from './client/withDbConnectRetry';
+export { hydrateRdsEnv } from './client/hydrate-rds-env';

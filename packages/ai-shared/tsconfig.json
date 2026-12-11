@@ -20,6 +20,9 @@
   "references": [
     {
       "path": "../platform"
+    },
+    {
+      "path": "../../db"
     }
   ]
 }

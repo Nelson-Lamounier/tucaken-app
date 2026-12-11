@@ -1,7 +1,7 @@
 /** @format */
 import type { Pool } from 'pg';
 
-import { withUserRls } from '../rds/with-user-rls.js';
+import { withUserRls } from '@tucaken/db';
 import type { StoryCandidate } from './story-mining-types.js';
 import type { MineCommitInput, MinePullInput } from './story-mining.js';
 

@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
-import { withUserRls } from '../with-user-rls.js';
+import { withUserRls } from '@tucaken/db';
 import type { ParityRunRow } from '../types/techgraph.js';
 
 export class TechnologyParityRunRepository {

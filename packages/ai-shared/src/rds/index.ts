@@ -45,7 +45,7 @@ export { BedrockChunkEnricher }      from './implementations/BedrockChunkEnriche
 export type { BedrockChunkEnricherConfig } from './implementations/BedrockChunkEnricher.js';
 
 // Runtime credential hydration — SSM host + Secrets Manager password
-export { hydrateRdsEnv }             from './hydrate-rds-env.js';
+export { hydrateRdsEnv }             from '@tucaken/db';
 
 // Quality
 export { computeKbQuality } from './quality/computeKbQuality.js';
@@ -182,4 +182,4 @@ export { resolvePortfolioOwnerId } from './portfolioOwner.js';
 
 // RLS demoting transaction helper — the canonical BEGIN / SET LOCAL ROLE /
 // set_config / COMMIT ritual, the only implementation in the repo.
-export { withUserRls } from './with-user-rls.js';
+export { withUserRls } from '@tucaken/db';

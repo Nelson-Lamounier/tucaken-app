@@ -1,6 +1,6 @@
 /** @format */
 import { describe, it, expect, jest } from '@jest/globals';
-import { withUserRls } from './with-user-rls.js';
+import { withUserRls } from './with-user-rls';
 
 interface RecordedQuery {
     sql:     string;

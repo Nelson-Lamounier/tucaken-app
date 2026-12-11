@@ -7,7 +7,7 @@
  * `tucaken_app` and stamps `app.current_user_id` in the same transaction.
  */
 import type { Pool } from 'pg';
-import { withUserRls } from '../with-user-rls.js';
+import { withUserRls } from '@tucaken/db';
 import type { IUserProfileRollupRepository, MirrorJson, RevealJson, DirectionJson, ReconciliationJson, DiagnosticJson, RollupRow } from '../interfaces/IUserProfileRollupRepository.js';
 import type {
     ProfileAggInput,

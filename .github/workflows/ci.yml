@@ -399,7 +399,7 @@ jobs:
           IMAGE: tucaken/${{ matrix.image }}:ci
           # Every workspace package the image ships must resolve at runtime;
           # a missing COPY of packages/<name> only fails here, not at build.
-          MODULES: ${{ matrix.image == 'db' && '@tucaken/platform @tucaken/db' || '@tucaken/platform @tucaken/ai-shared' }}
+          MODULES: ${{ matrix.image == 'db' && '@tucaken/platform @tucaken/db' || '@tucaken/platform @tucaken/db @tucaken/ai-shared' }}
         run: |
           docker run --rm --entrypoint node -e MODULES="$MODULES" "$IMAGE" \
             -e "Promise.all(process.env.MODULES.split(' ').map((m) => import(m))).then(() => console.log('resolved:', process.env.MODULES))"

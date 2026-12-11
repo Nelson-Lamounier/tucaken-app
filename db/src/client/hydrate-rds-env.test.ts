@@ -4,7 +4,7 @@
 import { mockClient } from 'aws-sdk-client-mock';
 import { SSMClient, GetParameterCommand } from '@aws-sdk/client-ssm';
 import { SecretsManagerClient, GetSecretValueCommand } from '@aws-sdk/client-secrets-manager';
-import { hydrateRdsEnv } from './hydrate-rds-env.js';
+import { hydrateRdsEnv } from './hydrate-rds-env';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- aws-sdk-client-mock@4 vs @aws-sdk/client-*@3.1001 type mismatch; the repo's KMS test uses the same `as any` shim.
 const ssmMock: any = mockClient(SSMClient as any);

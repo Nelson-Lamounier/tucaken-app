@@ -10,6 +10,9 @@
     },
     {
       "path": "../../packages/ai-shared"
+    },
+    {
+      "path": "../../db"
     }
   ],
   "include": [

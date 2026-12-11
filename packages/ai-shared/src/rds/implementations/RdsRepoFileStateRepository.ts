@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
-import { withUserRls } from '../with-user-rls.js';
+import { withUserRls } from '@tucaken/db';
 
 export interface RepoFileEntry {
     readonly path:      string;

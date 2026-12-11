@@ -14,7 +14,7 @@
  */
 import type { Pool } from 'pg';
 
-import { withUserRls } from '../../rds/with-user-rls.js';
+import { withUserRls } from '@tucaken/db';
 import type { SystemTour } from './system-tour-types.js';
 
 export class RdsSystemTourRepository {

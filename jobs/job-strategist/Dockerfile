@@ -20,9 +20,10 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 RUN corepack enable && corepack prepare yarn@4.12.0 --activate
 COPY --from=manifests /out/ ./
-RUN yarn workspaces focus @tucaken/platform @tucaken/ai-shared @tucaken/job-strategist
+RUN yarn workspaces focus @tucaken/platform @tucaken/db @tucaken/ai-shared @tucaken/job-strategist
 COPY tsconfig.workers.json ./
 COPY packages/platform ./packages/platform
+COPY db ./db
 COPY packages/ai-shared ./packages/ai-shared
 COPY jobs/job-strategist ./jobs/job-strategist
 # Project references build platform and ai-shared first; fail the image if the entrypoint
@@ -36,7 +37,7 @@ RUN test -f jobs/job-strategist/dist/run-coach.js \
              strategist/skills-agent strategist/cover-letter-agent strategist/summary jd-extractor-persona; do \
       test -f "jobs/job-strategist/dist/prompts/content/$f.md" || { echo "missing prompt $f"; exit 1; }; \
     done
-RUN yarn workspaces focus @tucaken/platform @tucaken/ai-shared @tucaken/job-strategist --production
+RUN yarn workspaces focus @tucaken/platform @tucaken/db @tucaken/ai-shared @tucaken/job-strategist --production
 
 # ── Stage 2: runtime ────────────────────────────────────────────────────────
 FROM node:22-alpine AS runtime
@@ -45,6 +46,8 @@ WORKDIR /app
 COPY --from=builder --chown=appuser:appgroup /app/node_modules ./node_modules
 COPY --from=builder --chown=appuser:appgroup /app/packages/platform/package.json ./packages/platform/
 COPY --from=builder --chown=appuser:appgroup /app/packages/platform/dist ./packages/platform/dist
+COPY --from=builder --chown=appuser:appgroup /app/db/package.json ./db/
+COPY --from=builder --chown=appuser:appgroup /app/db/dist ./db/dist
 COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/package.json ./packages/ai-shared/
 COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/dist ./packages/ai-shared/dist
 COPY --from=builder --chown=appuser:appgroup /app/jobs/job-strategist/package.json ./jobs/job-strategist/

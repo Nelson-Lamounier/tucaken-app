@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect, jest } from '@jest/globals';
 
-import { isConnectionError, withDbConnectRetry } from './withDbConnectRetry.js';
+import { isConnectionError, withDbConnectRetry } from './withDbConnectRetry';
 
 const connErr = (over: Record<string, unknown>): Error => Object.assign(new Error(String(over.message ?? 'boom')), over);
 
