@@ -32,6 +32,32 @@ Run from the repo root:
 
 Without `just`: `docker compose -f deploy/local/compose.yml up -d --build`.
 
+## Browsing the database
+
+Two options, both against the stack's Postgres on port **5433**:
+
+- **pgweb** (read-only, in the browser): `just stack-db-ui`, then log in with
+  `tucaken` / `tucaken-local`. It connects as a role that can read every table
+  but cannot write.
+- **pgAdmin 4** (full access, desktop): register a server with host
+  `localhost`, port `5433`, maintenance database `tucaken`, username and
+  password `postgres`, and tick "Save password". Tables are under
+  Databases > tucaken > Schemas > public > Tables.
+
+pgAdmin connects as the superuser: use it to look and to try queries, and make
+schema changes through migrations so `just stack-reset` can rebuild them.
+
+Troubleshooting:
+
+- Port **5432** is the default in every Postgres client, and this stack uses
+  5433 so it does not clash with a native install. A client left on the default
+  reaches the wrong server, or nothing.
+- `password authentication failed for user "postgres"` with the right port
+  means the client sent a different password (often one saved from a native
+  PostgreSQL install). In pgAdmin: right-click the server > Clear Saved
+  Password, then reconnect with `postgres`. pgAdmin's own "master password"
+  only unlocks pgAdmin's saved passwords; it is not the database password.
+
 ## Configuration
 
 Defaults work out of the box. To change a port or credential, copy
