@@ -14,27 +14,14 @@
  *      layer; this module is the read path.
  *
  * Hot path is small (≤ a few hundred repos per user); we don't paginate.
+ * The SQL lives in `@tucaken/db` `PgProjectContextReader`.
  */
 import type { Pool } from 'pg';
 
+import { PgProjectContextReader } from '@tucaken/db';
+
 import type { DescriptionEmbedding } from './clustering-signals.js';
 import type { RepoClusteringDigest } from '../types.js';
-
-interface RepoRow {
-    repository_id:     string;
-    full_name:         string;
-    primary_language:  string | null;
-    topics:            string[] | null;
-    added_at:          Date | null;
-    indexed_at:        Date | null;
-    tech_stack:        string[] | null;
-    classification:    string | null;
-}
-
-interface EmbeddingRow {
-    repo_full_name: string;
-    embedding:      string; // pgvector returns text by default
-}
 
 function shortName(fullName: string): string {
     const idx = fullName.indexOf('/');
@@ -64,34 +51,9 @@ export async function loadRepoDigests(
     pool: Pool,
     userId: string,
 ): Promise<RepoClusteringDigest[]> {
-    const r = await pool.query<RepoRow>(
-        `SELECT
-            r.id                                                 AS repository_id,
-            r.full_name                                          AS full_name,
-            r.primary_language                                   AS primary_language,
-            r.topics                                             AS topics,
-            r.added_at                                           AS added_at,
-            r.indexed_at                                         AS indexed_at,
-            -- repository_profiles.extracted->'tech_stack' is a JSON array of
-            -- strings; coerce to text[] for the digest.
-            COALESCE(
-                ARRAY(
-                    SELECT jsonb_array_elements_text(
-                        COALESCE(rp.extracted -> 'tech_stack', '[]'::jsonb)
-                    )
-                ),
-                '{}'::text[]
-            )                                                    AS tech_stack,
-            rp.classification                                    AS classification
-         FROM repositories r
-         LEFT JOIN repository_profiles rp
-           ON rp.user_id = r.user_id AND rp.repo_full_name = r.full_name
-         WHERE r.user_id = $1
-         ORDER BY r.full_name`,
-        [userId],
-    );
+    const rows = await new PgProjectContextReader(pool).listRepoDigests(userId);
 
-    return r.rows.map((row) => ({
+    return rows.map((row) => ({
         repositoryId:    row.repository_id,
         fullName:        row.full_name,
         shortName:       shortName(row.full_name),
@@ -113,17 +75,8 @@ export async function loadDescriptionEmbeddings(
     pool: Pool,
     userId: string,
 ): Promise<DescriptionEmbedding[]> {
-    const r = await pool.query<EmbeddingRow>(
-        `SELECT
-            rp.repo_full_name           AS repo_full_name,
-            rpe.embedding::text         AS embedding
-         FROM repository_profile_embeddings rpe
-         JOIN repository_profiles rp ON rp.id = rpe.profile_id
-         WHERE rpe.user_id = $1
-           AND rpe.chunk_type = 'description'`,
-        [userId],
-    );
-    return r.rows.map((row) => ({
+    const rows = await new PgProjectContextReader(pool).listDescriptionEmbeddings(userId);
+    return rows.map((row) => ({
         repoFullName: row.repo_full_name,
         embedding:    parsePgvector(row.embedding),
     }));

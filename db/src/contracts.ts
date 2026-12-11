@@ -8,6 +8,7 @@ export type * from './contracts/inputs/ICareerHistoryReadRepository';
 export type * from './contracts/inputs/IDiagnosticInputsReadRepository';
 export type * from './contracts/inputs/IOAuthConnectionsRepository';
 export type * from './contracts/inputs/ISyncStateRepository';
+export type * from './contracts/inputs/project-context';
 export type * from './contracts/inputs/stage-prep-evidence';
 export type * from './contracts/inputs/stage-prep-topics';
 export type * from './contracts/inputs/IVectorStore';

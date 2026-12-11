@@ -6,23 +6,17 @@
  * Joins the archetype map + evidence topology (repo_sync_state) and the
  * fileClass lane counts (document_embeddings) onto each repository, plus tech
  * stack / topics / primary language. The row→signals mapping is pure (tested);
- * the query is a thin wrapper.
+ * the query lives in `@tucaken/db` `PgProjectContextReader`.
  */
 
 import type { Pool } from 'pg';
 
+import { PgProjectContextReader } from '@tucaken/db';
+import type { RoleSignalsRow } from '@tucaken/db/contracts';
+
 import type { RepoRoleSignals } from './component-kind.js';
 
-/** Raw row shape returned by the role-signals query. */
-export interface RoleSignalsRow {
-    repository_id:     string;
-    primary_language:  string | null;
-    topics:            string[] | null;
-    tech_stack:        string[] | null;
-    archetype_signals: Record<string, unknown> | null;
-    evidence_topology: Record<string, unknown> | null;
-    file_class_counts: Record<string, number> | null;
-}
+export type { RoleSignalsRow } from '@tucaken/db/contracts';
 
 const ARCHETYPE_KEYS = [
     'has_iac', 'has_k8s_manifests', 'has_helm_chart', 'has_argocd_apps', 'has_dockerfile', 'has_ci',
@@ -69,34 +63,9 @@ export function extractRoleSignals(row: RoleSignalsRow): RepoRoleSignals {
 
 /** Load grounded role signals for every repo the user owns, keyed by repository id. */
 export async function loadRepoRoleSignals(pool: Pool, userId: string): Promise<Map<string, RepoRoleSignals>> {
-    const r = await pool.query<RoleSignalsRow>(
-        `SELECT
-            r.id              AS repository_id,
-            r.primary_language AS primary_language,
-            r.topics           AS topics,
-            COALESCE(ARRAY(
-                SELECT jsonb_array_elements_text(COALESCE(rp.extracted -> 'tech_stack', '[]'::jsonb))
-            ), '{}'::text[]) AS tech_stack,
-            s.archetype_signals AS archetype_signals,
-            s.evidence_topology AS evidence_topology,
-            (
-                SELECT jsonb_object_agg(fc, cnt) FROM (
-                    SELECT d.metadata->>'fileClass' AS fc, count(*) AS cnt
-                    FROM document_embeddings d
-                    WHERE d.user_id = r.user_id
-                      AND d.repo_full_name = r.full_name
-                      AND d.metadata->>'fileClass' IS NOT NULL
-                    GROUP BY d.metadata->>'fileClass'
-                ) t
-            ) AS file_class_counts
-         FROM repositories r
-         LEFT JOIN repository_profiles rp ON rp.user_id = r.user_id AND rp.repo_full_name = r.full_name
-         LEFT JOIN repo_sync_state    s  ON s.user_id  = r.user_id AND s.repo_full_name  = r.full_name
-         WHERE r.user_id = $1`,
-        [userId],
-    );
+    const rows = await new PgProjectContextReader(pool).listRoleSignalRows(userId);
 
     const out = new Map<string, RepoRoleSignals>();
-    for (const row of r.rows) out.set(row.repository_id, extractRoleSignals(row));
+    for (const row of rows) out.set(row.repository_id, extractRoleSignals(row));
     return out;
 }
