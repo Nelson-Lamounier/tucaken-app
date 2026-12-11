@@ -28,26 +28,38 @@ Run from the repo root:
 | `just stack-reset` | Stop and **delete all local data**, then start fresh |
 | `just stack-migrate` | Re-run the migrations (already-applied ones are skipped) |
 | `just stack-psql` | Open `psql` on the local database |
+| `just stack-pgadmin` | Start pgAdmin and open it in the browser |
+| `just stack-db-ui` | Start pgweb (read-only) and open it in the browser |
+| `just db-it` | Run the `@tucaken/db` integration tests against the local database |
 | `just stack-logs` | Follow the logs of every service |
 
 Without `just`: `docker compose -f deploy/local/compose.yml up -d --build`.
 
 ## Browsing the database
 
-Two options, both against the stack's Postgres on port **5433**:
+Both tools run in the stack and are opt-in. Every credential is a local-only
+default (override them in `deploy/local/.env`).
 
-- **pgweb** (read-only, in the browser): `just stack-db-ui`, then log in with
-  `tucaken` / `tucaken-local`. It connects as a role that can read every table
-  but cannot write.
-- **pgAdmin 4 in Docker** (full access, in the browser): `just stack-pgadmin`,
-  then log in at http://localhost:5050 with `admin@tucaken.dev` /
-  `tucaken-local`. The server **tucaken (local docker)** is already registered
-  with its password saved; expand it to Databases > tucaken > Schemas > public
-  > Tables. Server definitions load only on pgAdmin's first start: to reload
-  them, `docker volume rm tucaken-local_pgadmindata`.
-- **pgAdmin 4 desktop app** (optional): register a server with host
-  `localhost`, port `5433`, maintenance database `tucaken`, username and
-  password `postgres`, and tick "Save password".
+| Tool | Start | URL | Login | Access |
+|---|---|---|---|---|
+| **pgAdmin 4** | `just stack-pgadmin` | http://localhost:5050 | `admin@tucaken.dev` / `tucaken-local` | Full (superuser) |
+| **pgweb** | `just stack-db-ui` | http://localhost:8081 | `tucaken` / `tucaken-local` | Read-only |
+
+The pgAdmin login is pgAdmin's own account. Inside it, the server
+**tucaken (local docker)** is already registered with the database password
+saved, so it connects without asking: expand it to
+Databases > tucaken > Schemas > public > Tables. Server definitions load only on
+pgAdmin's first start; to reload them, `docker volume rm tucaken-local_pgadmindata`.
+
+Connecting any other client (pgAdmin desktop, TablePlus, DBeaver, `psql`):
+
+| Field | Value |
+|---|---|
+| Host | `localhost` |
+| Port | `5433` |
+| Database | `tucaken` |
+| Username / password | `postgres` / `postgres` |
+| SSL | off |
 
 pgAdmin connects as the superuser: use it to look and to try queries, and make
 schema changes through migrations so `just stack-reset` can rebuild them.
