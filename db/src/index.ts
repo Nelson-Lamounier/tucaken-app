@@ -50,6 +50,9 @@ export * from './repositories/inputs/croissant';
 export * from './repositories/outputs/ArticleTopicCandidateRepository';
 export * from './repositories/outputs/PgCaseStudyRepository';
 export * from './repositories/outputs/PgClusteringRepository';
+export * from './repositories/outputs/PgConfirmedProjectRepository';
+export * from './repositories/outputs/PgEvidenceStampRepository';
+export * from './repositories/outputs/RdsSystemTourRepository';
 export * from './repositories/outputs/RdsUserProfileRollupRepository';
 export type * from './contracts/inputs/ICareerHistoryReadRepository';
 export type * from './contracts/inputs/IDiagnosticInputsReadRepository';
@@ -59,4 +62,7 @@ export type * from './contracts/inputs/IVectorStore';
 export type * from './contracts/outputs/IUserProfileRollupRepository';
 export type * from './contracts/outputs/case-study';
 export type * from './contracts/outputs/clustering';
+export type * from './contracts/outputs/confirmed-project';
+export type * from './contracts/outputs/evidence-stamp';
+export type * from './contracts/outputs/system-tour';
 
