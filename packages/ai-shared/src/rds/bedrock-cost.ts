@@ -1,4 +1,8 @@
 import type { Pool } from 'pg';
+
+import { PgUsageRepository } from '@tucaken/db';
+import type { UsageEntry } from '@tucaken/db/contracts';
+
 import type { AgentInvocationLog } from '../types.js';
 
 // Pricing in USD cents per 1K tokens (eu-west-1, May 2026).
@@ -34,7 +38,6 @@ const PRICING: Record<string, { inputCentsPerK: number; outputCentsPerK: number 
 };
 
 const DEFAULT_PRICING = { inputCentsPerK: 0.300, outputCentsPerK: 1.500 };
-const DEFAULT_MONTHLY_LIMIT_CENTS = 500;
 
 export interface CostRecord {
   userId:       string;
@@ -88,82 +91,56 @@ export function computeCostCents(
   };
 }
 
-async function getMonthlySpendCents(pool: Pool, userId: string): Promise<number> {
-  const result = await pool.query<{ total: string }>(
-    `SELECT COALESCE(SUM(total_cost_cents), 0) AS total
-       FROM prompt_invocations
-      WHERE user_id = $1::uuid
-        AND invoked_at >= date_trunc('month', NOW())`,
-    [userId],
-  );
-  return Number.parseFloat(result.rows[0]?.total ?? '0');
-}
-
-async function getOrCreateBudget(
-  pool: Pool,
-  userId: string,
-): Promise<{ monthlyLimitCents: number; alertThresholdPct: number }> {
-  await pool.query(
-    `INSERT INTO user_token_budgets (user_id) VALUES ($1::uuid)
-     ON CONFLICT (user_id) DO NOTHING`,
-    [userId],
-  );
-  const result = await pool.query<{ monthly_limit_cents: number; alert_threshold_pct: number }>(
-    `SELECT monthly_limit_cents, alert_threshold_pct FROM user_token_budgets WHERE user_id = $1::uuid`,
-    [userId],
-  );
-  const row = result.rows[0];
-  return {
-    monthlyLimitCents: row?.monthly_limit_cents  ?? DEFAULT_MONTHLY_LIMIT_CENTS,
-    alertThresholdPct: row?.alert_threshold_pct  ?? 80,
-  };
-}
-
 function orNull<T>(value: T | undefined): T | null {
   return value ?? null;
 }
 
-export async function recordBedrockCost(pool: Pool, record: CostRecord): Promise<void> {
+/** Price a cost record and resolve the sentinel defaults into a ledger entry. */
+const toUsageEntry = (record: CostRecord): UsageEntry => {
   const { inputCostCents, outputCostCents, totalCostCents } = computeCostCents(
     record.modelId, record.inputTokens, record.outputTokens,
   );
-
   // agent / system_prompt_hash are NOT NULL. Converse agents pass their real
   // values; raw InvokeModel callers (embeddings, enrichment) fall back to the
   // __direct_invoke__ sentinel.
-  await pool.query(
-    `INSERT INTO prompt_invocations
-       (pipeline, agent, model_id, system_prompt_hash, input_cost_cents, output_cost_cents,
-       total_cost_cents, latency_ms, user_id, import_id, repo_name,
-        application_id, project_id, sync_kind, trace_id,
-        system_prompt_tokens, user_message_tokens, output_tokens, github_repo_id, prompt_id, prompt_version)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::uuid, $10, $11, $12::uuid, $13::uuid, $14, $15, 0, $16, $17, $18, $19, $20)`,
-    [
-      record.pipeline,                            // $1  pipeline
-      record.agent ?? '__direct_invoke__',        // $2  agent
-      record.modelId,                             // $3  model_id
-      record.systemPromptHash ?? '__direct_invoke__', // $4  system_prompt_hash
-      inputCostCents,                             // $5  input_cost_cents
-      outputCostCents,                            // $6  output_cost_cents
-      totalCostCents,                             // $7  total_cost_cents
-      record.latencyMs ?? 0,                      // $8  latency_ms
-      record.userId,                              // $9  user_id
-      record.importId ?? null,                    // $10 import_id
-      record.repoName ?? null,                    // $11 repo_name
-      record.applicationId ?? null,               // $12 application_id
-      record.projectId ?? null,                   // $13 project_id
-      record.syncKind ?? null,                    // $14 sync_kind
-      record.traceId ?? null,                     // $15 trace_id
-      record.inputTokens,                         // $16 user_message_tokens
-      record.outputTokens,                        // $17 output_tokens
-      record.githubRepoId ?? null,                // $18 github_repo_id
-      orNull(record.promptId),                    // $19 prompt_id
-      orNull(record.promptVersion),               // $20 prompt_version
-    ],
-  );
+  return {
+    pipeline:          record.pipeline,
+    agent:             record.agent ?? '__direct_invoke__',
+    modelId:           record.modelId,
+    systemPromptHash:  record.systemPromptHash ?? '__direct_invoke__',
+    inputCostCents,
+    outputCostCents,
+    totalCostCents,
+    latencyMs:         record.latencyMs ?? 0,
+    userId:            record.userId,
+    importId:          orNull(record.importId),
+    repoName:          orNull(record.repoName),
+    applicationId:     orNull(record.applicationId),
+    projectId:         orNull(record.projectId),
+    syncKind:          orNull(record.syncKind),
+    traceId:           orNull(record.traceId),
+    userMessageTokens: record.inputTokens,
+    outputTokens:      record.outputTokens,
+    githubRepoId:      record.githubRepoId ?? null,
+    promptId:          orNull(record.promptId),
+    promptVersion:     orNull(record.promptVersion),
+  };
+};
 
-  const spend  = await getMonthlySpendCents(pool, record.userId);
-  const budget = await getOrCreateBudget(pool, record.userId);
+/**
+ * Book one model call into the usage ledger, then warn when the user's
+ * month-to-date spend crosses the alert threshold or the limit. The SQL lives
+ * in `@tucaken/db` `PgUsageRepository`.
+ *
+ * @deprecated transitional — removed when the pipelines take an `IUsageSink`
+ * (Phase 3) and the jobs are repointed (Phase 4).
+ */
+export async function recordBedrockCost(pool: Pool, record: CostRecord): Promise<void> {
+  const usage = new PgUsageRepository(pool);
+  await usage.record(toUsageEntry(record));
+
+  const spend  = await usage.monthToDateCents(record.userId);
+  const budget = await usage.getOrCreateBudget(record.userId);
   const threshold = budget.monthlyLimitCents * (budget.alertThresholdPct / 100);
 
   if (spend >= budget.monthlyLimitCents) {

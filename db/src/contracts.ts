@@ -19,4 +19,5 @@ export type * from './contracts/outputs/confirmed-project';
 export type * from './contracts/outputs/evidence-stamp';
 export type * from './contracts/outputs/story-candidates';
 export type * from './contracts/outputs/system-tour';
+export type * from './contracts/outputs/usage';
 

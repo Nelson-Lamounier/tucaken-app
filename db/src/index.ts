@@ -58,6 +58,7 @@ export * from './repositories/outputs/PgCaseStudyRepository';
 export * from './repositories/outputs/PgClusteringRepository';
 export * from './repositories/outputs/PgConfirmedProjectRepository';
 export * from './repositories/outputs/PgEvidenceStampRepository';
+export * from './repositories/outputs/PgUsageRepository';
 export * from './repositories/outputs/RdsStoryCandidateRepository';
 export * from './repositories/outputs/RdsSystemTourRepository';
 export * from './repositories/outputs/RdsUserProfileRollupRepository';
@@ -76,4 +77,5 @@ export type * from './contracts/outputs/confirmed-project';
 export type * from './contracts/outputs/evidence-stamp';
 export type * from './contracts/outputs/story-candidates';
 export type * from './contracts/outputs/system-tour';
+export type * from './contracts/outputs/usage';
 
