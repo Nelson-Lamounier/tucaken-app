@@ -23,15 +23,6 @@ export const createTestUser = async (pool: Pool): Promise<TestUser> => {
     };
 };
 
-/** RdsClientConfig-shaped settings for repositories that still take a config. */
-export const testClientConfig = (env: NodeJS.ProcessEnv = process.env) => ({
-    host: env.STACK_PG_HOST ?? 'localhost',
-    port: env.STACK_PG_PORT ? Number.parseInt(env.STACK_PG_PORT, 10) : 5433,
-    database: env.STACK_PG_DATABASE ?? 'tucaken',
-    user: env.STACK_PG_USER ?? 'postgres',
-    password: env.STACK_PG_PASSWORD ?? 'postgres',
-});
-
 /** A 1024-dimension unit vector with 1 at `axis`, matching vector(1024). */
 export const unitVector = (axis: number, dims = 1024): number[] =>
     Array.from({ length: dims }, (_, i) => (i === axis ? 1 : 0));

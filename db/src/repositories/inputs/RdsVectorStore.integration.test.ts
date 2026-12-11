@@ -5,12 +5,12 @@
 import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
 
 import { testPool } from '../../client/test-pool';
-import { createTestUser, testClientConfig, unitVector, type TestUser } from '../../client/test-fixtures';
+import { createTestUser, unitVector, type TestUser } from '../../client/test-fixtures';
 import { RdsVectorStore } from './RdsVectorStore';
 
 describe('RdsVectorStore (integration)', () => {
     const pool = testPool();
-    const store = new RdsVectorStore(testClientConfig(), pool);
+    const store = new RdsVectorStore(pool);
     const repoName = 'it-owner/it-repo';
     let user: TestUser;
 

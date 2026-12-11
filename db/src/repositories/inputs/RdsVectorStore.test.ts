@@ -15,7 +15,7 @@ function chunk(over: Partial<DocumentChunk> = {}): DocumentChunk {
 
 function store(query: jest.Mock): RdsVectorStore {
     const pool = { query } as unknown as Pool;
-    return new RdsVectorStore({ host: 'h', port: 5432, database: 'd', user: 'u', password: 'p' }, pool);
+    return new RdsVectorStore(pool);
 }
 
 describe('RdsVectorStore.upsertBatch (multi-row)', () => {
@@ -53,7 +53,6 @@ describe('RdsVectorStore.upsertBatch (multi-row)', () => {
         const query = jest.fn(async () => ({ rows: [{ was_inserted: true }] }));
         const pool = { query } as unknown as Pool;
         const vs = new RdsVectorStore(
-            { host: 'h', port: 5432, database: 'd', user: 'u', password: 'p' },
             pool,
             4242,
         );
@@ -76,7 +75,6 @@ describe('RdsVectorStore.upsertBatch (multi-row)', () => {
         const query = jest.fn(async () => ({ rows: [{ was_inserted: true }] }));
         const pool = { query } as unknown as Pool;
         const vs = new RdsVectorStore(
-            { host: 'h', port: 5432, database: 'd', user: 'u', password: 'p' },
             pool, 4242, 'commitabc',
         );
         await vs.upsertBatch([chunk({ filePath: 'a.ts', metadata: { lineStart: 1, lineEnd: 9 } })]);
@@ -98,7 +96,6 @@ describe('RdsVectorStore.upsertBatch (multi-row)', () => {
         const pool = { query } as unknown as Pool;
         const lineage = { embedding_model: 'titan-v2', embedding_dim: 1024, enrichment_model: 'haiku' };
         const vs = new RdsVectorStore(
-            { host: 'h', port: 5432, database: 'd', user: 'u', password: 'p' },
             pool, null, null, lineage,
         );
         await vs.upsertBatch([chunk({ filePath: 'a.ts', metadata: { lineStart: 1 } })]);

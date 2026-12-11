@@ -8,8 +8,9 @@
 
 import type { ISyncStateRepository } from '../../contracts/inputs/ISyncStateRepository';
 import type { RepoSyncState, SyncStatus, IngestionPhase } from '../../domain/rds-types';
-import type { RdsClientConfig } from './RdsVectorStore';
-import { Pool } from 'pg';
+import type { Pool } from 'pg';
+
+import { sharedPoolFromEnv } from '../../client/shared-pool';
 
 // =============================================================================
 // ROW SHAPE
@@ -46,42 +47,17 @@ export class RdsSyncStateRepository implements ISyncStateRepository {
      */
     private readonly githubRepoId: number | null;
 
-    constructor(config: RdsClientConfig, githubRepoId: number | null = null) {
+    constructor(pool: Pool, githubRepoId: number | null = null) {
+        this.pool = pool;
         this.githubRepoId = githubRepoId;
-        this.pool = new Pool({
-            host:               config.host,
-            port:               config.port,
-            database:           config.database,
-            user:               config.user,
-            password:           config.password,
-            max:                5,
-            idleTimeoutMillis:  30_000,
-            // PgBouncer runs with client_tls_sslmode=disable — no SSL on the
-            // client→PgBouncer leg. PgBouncer handles the PgBouncer→RDS leg.
-            ssl:                false,
-        });
     }
 
+    /**
+     * @deprecated transitional — inject the job's pool instead. Uses the
+     * process-wide shared pool.
+     */
     static fromEnvironment(): RdsSyncStateRepository {
-        const host     = process.env.RDS_HOST;
-        const port     = process.env.RDS_PORT;
-        const database = process.env.RDS_DB_NAME;
-        const user     = process.env.RDS_USER;
-        const password = process.env.RDS_PASSWORD;
-
-        if (!host || !port || !database || !user || !password) {
-            throw new Error(
-                'RdsSyncStateRepository: missing environment variables. ' +
-                'Required: RDS_HOST, RDS_PORT, RDS_DB_NAME, RDS_USER, RDS_PASSWORD',
-            );
-        }
-
-        return new RdsSyncStateRepository({ host, port: parseInt(port, 10), database, user, password });
-    }
-
-    /** Release all pool connections. Call on graceful shutdown if needed. */
-    async end(): Promise<void> {
-        await this.pool.end();
+        return new RdsSyncStateRepository(sharedPoolFromEnv());
     }
 
     // =========================================================================

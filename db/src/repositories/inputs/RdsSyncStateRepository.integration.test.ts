@@ -5,12 +5,12 @@
 import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
 
 import { testPool } from '../../client/test-pool';
-import { createTestUser, testClientConfig, type TestUser } from '../../client/test-fixtures';
+import { createTestUser, type TestUser } from '../../client/test-fixtures';
 import { RdsSyncStateRepository } from './RdsSyncStateRepository';
 
 describe('RdsSyncStateRepository (integration)', () => {
     const pool = testPool();
-    const repo = new RdsSyncStateRepository(testClientConfig(), 4242);
+    const repo = new RdsSyncStateRepository(pool, 4242);
     const repoName = 'it-owner/it-repo';
     let user: TestUser;
 
@@ -20,7 +20,6 @@ describe('RdsSyncStateRepository (integration)', () => {
 
     afterAll(async () => {
         await user.cleanup();
-        await repo.end();
         await pool.end();
     });
 

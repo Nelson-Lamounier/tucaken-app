@@ -20,8 +20,7 @@ function fakePool() {
 describe('RdsSyncStateRepository retrieval persistence', () => {
     it('writes retrieval_score and retrieval_breakdown via upsert/markComplete', async () => {
         const pool = fakePool();
-        const repo = new RdsSyncStateRepository({} as never);
-        (repo as unknown as { pool: typeof pool }).pool = pool;
+        const repo = new RdsSyncStateRepository(pool as never);
         await repo.markComplete('u1', 'owner/repo', 3, 42, 0.8, { version: 1 }, 0.66, { version: 1, status: 'ok' });
         const upsert = pool.calls.find(c => c.sql.includes('INSERT INTO repo_sync_state'));
         expect(upsert).toBeDefined();
@@ -36,8 +35,7 @@ describe('RdsSyncStateRepository retrieval persistence', () => {
         // probe, and markError omits quality entirely — both used to overwrite
         // the stored scores with NULL. The DO UPDATE must retain prior values.
         const pool = fakePool();
-        const repo = new RdsSyncStateRepository({} as never);
-        (repo as unknown as { pool: typeof pool }).pool = pool;
+        const repo = new RdsSyncStateRepository(pool as never);
         await repo.markComplete('u1', 'owner/repo', 1, 1);
         const upsert = pool.calls.find(c => c.sql.includes('INSERT INTO repo_sync_state'))!;
         for (const col of ['kb_quality_score', 'kb_quality_breakdown', 'retrieval_score', 'retrieval_breakdown']) {
@@ -47,8 +45,7 @@ describe('RdsSyncStateRepository retrieval persistence', () => {
 
     it('passes null for both retrieval params when omitted', async () => {
         const pool = fakePool();
-        const repo = new RdsSyncStateRepository({} as never);
-        (repo as unknown as { pool: typeof pool }).pool = pool;
+        const repo = new RdsSyncStateRepository(pool as never);
         await repo.markComplete('u1', 'owner/repo', 1, 1, 0.5, { version: 1 });
         const upsert = pool.calls.find(c => c.sql.includes('INSERT INTO repo_sync_state'))!;
         // retrieval pair precedes github_repo_id, enrichment_mode, enrichment_model.
@@ -60,8 +57,7 @@ describe('RdsSyncStateRepository retrieval persistence', () => {
 describe('RdsSyncStateRepository github_repo_id dual-write', () => {
     it('binds the injected github_repo_id as param $12 in the upsert', async () => {
         const pool = fakePool();
-        const repo = new RdsSyncStateRepository({} as never, 4242);
-        (repo as unknown as { pool: typeof pool }).pool = pool;
+        const repo = new RdsSyncStateRepository(pool as never, 4242);
         await repo.markComplete('u1', 'owner/repo', 1, 1);
         const upsert = pool.calls.find(c => c.sql.includes('INSERT INTO repo_sync_state'))!;
         expect(upsert.sql).toContain('github_repo_id');
@@ -75,8 +71,7 @@ describe('RdsSyncStateRepository github_repo_id dual-write', () => {
 
     it('binds null when no github_repo_id is injected (pre-backfill run)', async () => {
         const pool = fakePool();
-        const repo = new RdsSyncStateRepository({} as never);
-        (repo as unknown as { pool: typeof pool }).pool = pool;
+        const repo = new RdsSyncStateRepository(pool as never);
         await repo.markComplete('u1', 'owner/repo', 1, 1);
         const upsert = pool.calls.find(c => c.sql.includes('INSERT INTO repo_sync_state'))!;
         expect(upsert.params[11]).toBeNull();
@@ -86,8 +81,7 @@ describe('RdsSyncStateRepository github_repo_id dual-write', () => {
 describe('RdsSyncStateRepository.saveArchetypeSignals', () => {
     it('issues a targeted UPDATE of archetype_signals scoped by user_id + repo_full_name', async () => {
         const pool = fakePool();
-        const repo = new RdsSyncStateRepository({} as never);
-        (repo as unknown as { pool: typeof pool }).pool = pool;
+        const repo = new RdsSyncStateRepository(pool as never);
 
         const signals = { has_ci: true, has_dockerfile: false, has_iac: true };
         await repo.saveArchetypeSignals('u1', 'owner/repo', signals);
@@ -104,8 +98,7 @@ describe('RdsSyncStateRepository.saveArchetypeSignals', () => {
 
     it('is a no-op-safe single UPDATE (mirrors markPhase: plain pool.query, no txn/set_config)', async () => {
         const pool = fakePool();
-        const repo = new RdsSyncStateRepository({} as never);
-        (repo as unknown as { pool: typeof pool }).pool = pool;
+        const repo = new RdsSyncStateRepository(pool as never);
 
         await repo.saveArchetypeSignals('u1', 'owner/repo', { has_ci: true });
 
@@ -123,8 +116,7 @@ describe('RdsSyncStateRepository.getLastSyncedCommitSha', () => {
             pool.calls.push({ sql, params });
             return { rows: [{ last_synced_commit_sha: 'abc123' }] };
         }) as never);
-        const repo = new RdsSyncStateRepository({} as never);
-        (repo as unknown as { pool: typeof pool }).pool = pool;
+        const repo = new RdsSyncStateRepository(pool as never);
 
         const sha = await repo.getLastSyncedCommitSha('u1', 'owner/repo');
 
@@ -137,8 +129,7 @@ describe('RdsSyncStateRepository.getLastSyncedCommitSha', () => {
 
     it('returns null when no row exists', async () => {
         const pool = fakePool(); // default query returns { rows: [] }
-        const repo = new RdsSyncStateRepository({} as never);
-        (repo as unknown as { pool: typeof pool }).pool = pool;
+        const repo = new RdsSyncStateRepository(pool as never);
 
         const sha = await repo.getLastSyncedCommitSha('u1', 'owner/repo');
 
@@ -149,8 +140,7 @@ describe('RdsSyncStateRepository.getLastSyncedCommitSha', () => {
 describe('RdsSyncStateRepository.setLastSyncedCommitSha', () => {
     it('issues UPDATE repo_sync_state SET last_synced_commit_sha = $3 with [userId, repoFullName, sha]', async () => {
         const pool = fakePool();
-        const repo = new RdsSyncStateRepository({} as never);
-        (repo as unknown as { pool: typeof pool }).pool = pool;
+        const repo = new RdsSyncStateRepository(pool as never);
 
         await repo.setLastSyncedCommitSha('u1', 'owner/repo', 'abc123');
 

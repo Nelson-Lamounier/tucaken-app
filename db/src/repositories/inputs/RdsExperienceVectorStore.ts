@@ -1,7 +1,8 @@
 /** @format */
-import { Pool } from 'pg';
+import type { Pool } from 'pg';
+
+import { sharedPoolFromEnv } from '../../client/shared-pool';
 import type { QueryParams, SimilarityResult } from '../../domain/rds-types';
-import type { RdsClientConfig } from './RdsVectorStore';
 
 interface ExperienceRow {
     id: string;
@@ -19,22 +20,16 @@ interface ExperienceRow {
 export class RdsExperienceVectorStore {
     private readonly pool: Pool;
 
-    constructor(config: RdsClientConfig, pool?: Pool) {
-        this.pool = pool ?? new Pool({
-            host: config.host, port: config.port, database: config.database,
-            user: config.user, password: config.password,
-            max: 5, idleTimeoutMillis: 30_000, ssl: false,
-        });
+    constructor(pool: Pool) {
+        this.pool = pool;
     }
 
+    /**
+     * @deprecated transitional — inject the job's pool instead; removed when
+     * job-strategist is repointed. Uses the process-wide shared pool.
+     */
     static fromEnvironment(): RdsExperienceVectorStore {
-        const host = process.env.RDS_HOST, port = process.env.RDS_PORT,
-            database = process.env.RDS_DB_NAME, user = process.env.RDS_USER,
-            password = process.env.RDS_PASSWORD;
-        if (!host || !port || !database || !user || !password) {
-            throw new Error('RdsExperienceVectorStore: missing env. Required: RDS_HOST, RDS_PORT, RDS_DB_NAME, RDS_USER, RDS_PASSWORD');
-        }
-        return new RdsExperienceVectorStore({ host, port: parseInt(port, 10), database, user, password });
+        return new RdsExperienceVectorStore(sharedPoolFromEnv());
     }
 
     async querySimilar(params: QueryParams): Promise<SimilarityResult[]> {

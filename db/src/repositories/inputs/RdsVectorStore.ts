@@ -11,9 +11,10 @@
  *   measuring that the pool handles concurrent requests without timeout.
  */
 
-import { Pool, type QueryResult } from 'pg';
+import type { Pool, QueryResult } from 'pg';
 
 import { buildCroissant, type CroissantDataset } from './croissant';
+import { sharedPoolFromEnv } from '../../client/shared-pool';
 import { withDbConnectRetry } from '../../client/withDbConnectRetry';
 import { COMMIT_HISTORY_PATH_PREFIX } from '../../domain/repo-entities';
 import type { IVectorStore } from '../../contracts/inputs/IVectorStore';
@@ -31,6 +32,7 @@ import type {
 // CONFIG
 // =============================================================================
 
+/** @deprecated no store takes a config any more: inject a Pool (see createPool). */
 export interface RdsClientConfig {
     readonly host: string;
     readonly port: number;
@@ -155,62 +157,25 @@ export class RdsVectorStore implements IVectorStore {
     private readonly lineage: Record<string, unknown> | null;
 
     constructor(
-        config: RdsClientConfig,
-        pool?: Pool,
+        pool: Pool,
         githubRepoId: number | null = null,
         commitSha: string | null = null,
         lineage: Record<string, unknown> | null = null,
     ) {
+        this.pool = pool;
         this.githubRepoId = githubRepoId;
         this.commitSha = commitSha;
         this.lineage = lineage;
-        this.pool = pool ?? new Pool({
-            host:               config.host,
-            port:               config.port,
-            database:           config.database,
-            user:               config.user,
-            password:           config.password,
-            max:                5,
-            idleTimeoutMillis:  30_000,
-            // PgBouncer runs with client_tls_sslmode=disable — no SSL on the
-            // client→PgBouncer leg. PgBouncer handles the PgBouncer→RDS leg.
-            // Overridable for the local-over-tunnel path (direct RDS, SSL enforced).
-            ssl:                config.ssl ?? false,
-        });
     }
 
     /**
-     * Resolve config from Lambda environment variables.
-     * Lambda handler is responsible for resolving RDS_PASSWORD from
-     * Secrets Manager before cold start completes.
+     * @deprecated transitional — inject the job's pool instead; removed when
+     * job-strategist is repointed. Uses the process-wide shared pool (one per
+     * process, RDS_SSL=require semantics unchanged) instead of a new pool per
+     * call, which leaked a 5-connection pool at every call site.
      */
     static fromEnvironment(): RdsVectorStore {
-        const host     = process.env.RDS_HOST;
-        const port     = process.env.RDS_PORT;
-        const database = process.env.RDS_DB_NAME;
-        const user     = process.env.RDS_USER;
-        const password = process.env.RDS_PASSWORD;
-
-        if (!host || !port || !database || !user || !password) {
-            throw new Error(
-                'RdsVectorStore: missing environment variables. ' +
-                'Required: RDS_HOST, RDS_PORT, RDS_DB_NAME, RDS_USER, RDS_PASSWORD',
-            );
-        }
-
-        // RDS_SSL=require → encrypt the leg (RDS enforces force_ssl). Used ONLY by the
-        // local eval, which reaches RDS through a 127.0.0.1 SSM port-forward tunnel:
-        // the cert CN is the RDS endpoint, so hostname verification can't pass over the
-        // tunnel → rejectUnauthorized:false. This is not a security downgrade — the SSM
-        // tunnel (AWS mutual-TLS + IAM) is the MITM boundary; the in-cluster path is
-        // unaffected (ssl:false to PgBouncer). Never set RDS_SSL in production.
-        const ssl = process.env.RDS_SSL === 'require' ? { rejectUnauthorized: false } : false;
-        return new RdsVectorStore({ host, port: parseInt(port, 10), database, user, password, ssl });
-    }
-
-    /** Release all pool connections. Call on graceful shutdown if needed. */
-    async end(): Promise<void> {
-        await this.pool.end();
+        return new RdsVectorStore(sharedPoolFromEnv());
     }
 
     /**
