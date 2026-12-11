@@ -10,6 +10,7 @@
 #   gcs            fake-gcs-server             (stands in for Cloud Storage)
 #   gcs-init       one-shot: creates the buckets
 #   firebase-auth  Firebase Auth emulator      (stands in for Identity Platform)
+#   db-ui          pgweb: browse tables and run SQL at http://localhost:8081
 #
 # Usage (from the repo root): just stack-up | stack-down | stack-reset
 # Or:  docker compose -f deploy/local/compose.yml up -d
@@ -54,6 +55,18 @@ services:
       postgres:
         condition: service_healthy
     restart: "no"
+
+  # Browser UI for the local database: tables, rows, structure and a SQL
+  # editor. No login, so the host port is bound to 127.0.0.1 only.
+  db-ui:
+    image: sosedoff/pgweb:0.17.0
+    environment:
+      PGWEB_DATABASE_URL: postgres://${STACK_PG_USER:-postgres}:${STACK_PG_PASSWORD:-postgres}@postgres:5432/${STACK_PG_DATABASE:-tucaken}?sslmode=disable
+    ports:
+      - "127.0.0.1:${STACK_DB_UI_PORT:-8081}:8081"
+    depends_on:
+      db-migrate:
+        condition: service_completed_successfully
 
   gcs:
     image: fsouza/fake-gcs-server:latest

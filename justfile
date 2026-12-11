@@ -115,6 +115,11 @@ stack-migrate:
 stack-psql:
     {{stack_compose}} exec postgres psql -U postgres -d tucaken
 
+# Open the local database in the browser (pgweb)
+stack-db-ui:
+    {{stack_compose}} up -d db-ui
+    open http://localhost:8081
+
 # Follow logs from every local-stack service
 stack-logs:
     {{stack_compose}} logs -f
