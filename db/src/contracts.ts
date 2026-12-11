@@ -8,11 +8,14 @@ export type * from './contracts/inputs/ICareerHistoryReadRepository';
 export type * from './contracts/inputs/IDiagnosticInputsReadRepository';
 export type * from './contracts/inputs/IOAuthConnectionsRepository';
 export type * from './contracts/inputs/ISyncStateRepository';
+export type * from './contracts/inputs/stage-prep-evidence';
+export type * from './contracts/inputs/stage-prep-topics';
 export type * from './contracts/inputs/IVectorStore';
 export type * from './contracts/outputs/IUserProfileRollupRepository';
 export type * from './contracts/outputs/case-study';
 export type * from './contracts/outputs/clustering';
 export type * from './contracts/outputs/confirmed-project';
 export type * from './contracts/outputs/evidence-stamp';
+export type * from './contracts/outputs/story-candidates';
 export type * from './contracts/outputs/system-tour';
 

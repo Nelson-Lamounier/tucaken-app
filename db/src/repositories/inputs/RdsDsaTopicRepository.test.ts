@@ -1,6 +1,6 @@
 /** @format */
 import { describe, it, expect, jest } from '@jest/globals';
-import { RdsDsaTopicRepository } from './dsa-topics.js';
+import { RdsDsaTopicRepository } from './RdsDsaTopicRepository';
 
 function fakePool(rows: unknown[]) {
   const query = jest.fn(async () => ({ rows }));
