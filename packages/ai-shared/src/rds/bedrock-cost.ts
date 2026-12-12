@@ -1,6 +1,6 @@
 import type { Pool } from 'pg';
 
-import { computeCostCents, toUsageEntry, type CostRecord } from '@tucaken/ai';
+import { checkBudget, computeCostCents, toUsageEntry, type CostRecord } from '@tucaken/ai';
 import { PgUsageRepository } from '@tucaken/db';
 
 import type { AgentInvocationLog } from '../types.js';
@@ -19,24 +19,22 @@ export async function recordBedrockCost(pool: Pool, record: CostRecord): Promise
   const usage = new PgUsageRepository(pool);
   await usage.record(toUsageEntry(record));
 
-  const spend  = await usage.monthToDateCents(record.userId);
-  const budget = await usage.getOrCreateBudget(record.userId);
-  const threshold = budget.monthlyLimitCents * (budget.alertThresholdPct / 100);
+  const budget = await checkBudget(usage, record.userId);
 
-  if (spend >= budget.monthlyLimitCents) {
+  if (budget.level === 'exceeded') {
     console.warn('[bedrock-cost] user exceeded monthly budget', {
       userId:     record.userId,
-      spendCents: spend,
-      limitCents: budget.monthlyLimitCents,
+      spendCents: budget.spendCents,
+      limitCents: budget.limitCents,
     });
     // NOTE(production): throw BudgetExceededError here to reject job start
     // when spend >= monthlyLimitCents (pre-flight check, not post-call).
-  } else if (spend >= threshold) {
+  } else if (budget.level === 'approaching') {
     console.warn('[bedrock-cost] user approaching monthly budget', {
       userId:     record.userId,
-      spendCents: spend,
-      limitCents: budget.monthlyLimitCents,
-      pct: Math.round((spend / budget.monthlyLimitCents) * 100),
+      spendCents: budget.spendCents,
+      limitCents: budget.limitCents,
+      pct: budget.pct,
     });
   }
 }

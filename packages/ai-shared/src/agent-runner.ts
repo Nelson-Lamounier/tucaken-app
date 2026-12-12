@@ -37,8 +37,8 @@ import type { DocumentType as __DocumentType } from '@smithy/types';
 
 import { estimateInvocationCost } from '@tucaken/ai';
 import type { TokenUsage } from '@tucaken/ai';
-import { recordBedrockUsage } from './observability/bedrock.js';
-import { recordGenAiInvocationSpan } from './observability/genai.js';
+import { recordBedrockUsage } from '@tucaken/ai';
+import { recordGenAiInvocationSpan } from '@tucaken/ai';
 import { currentTraceContext } from '@tucaken/platform';
 import type { AgentConfig, AgentResult, AgentInvocationLog } from './types.js';
 import type { BasePipelineContext } from './base-agent.js';

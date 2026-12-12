@@ -2,7 +2,7 @@
 import { Registry } from 'prom-client';
 import { publishMetricsRegistry } from '@tucaken/platform';
 
-import { recordBedrockUsage } from './bedrock';
+import { recordBedrockUsage } from './bedrock.js';
 
 // bootstrapK8sObservability (platform) publishes the job registry; the Bedrock
 // counters must land on it so they are pushed to Pushgateway on exit.

@@ -5,3 +5,8 @@
 export * from './models/metrics';
 export * from './models/summary-cost';
 export * from './models/usage-pricing';
+
+// ─── telemetry ───────────────────────────────────────────────────────────────
+export * from './telemetry/bedrock';
+export * from './telemetry/budget';
+export * from './telemetry/genai';
