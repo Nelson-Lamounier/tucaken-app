@@ -1,8 +1,8 @@
 /** @format */
 import { describe, it, expect, jest } from '@jest/globals';
 
-import { careerIdentityKey, persistCareerEntries } from '../career-persist.js';
-import type { ExtractedCareerData } from '../bedrock/extract-career.js';
+import { careerIdentityKey, persistCareerEntries } from '../career-entries.js';
+import type { ExtractedCareerData } from '../../ai/outputs/agents/extract-career.js';
 
 function makeData(overrides: Partial<ExtractedCareerData> = {}): ExtractedCareerData {
   return {

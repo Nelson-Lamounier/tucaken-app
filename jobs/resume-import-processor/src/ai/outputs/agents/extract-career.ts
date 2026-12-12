@@ -317,7 +317,7 @@ export async function extractCareerData(
     cumulativeCostUsd: 0,
   };
 
-  const { bedrockDurationSeconds } = await import('../metrics.js');
+  const { bedrockDurationSeconds } = await import('../../../metrics.js');
   const stop = bedrockDurationSeconds().startTimer({ purpose: 'extract' });
   try {
     const result = await runAgent<ExtractedCareerData>({

@@ -1,6 +1,6 @@
 /** @format */
 import type { Pool, PoolClient } from 'pg';
-import type { ExtractedCareerData } from './bedrock/extract-career.js';
+import type { ExtractedCareerData } from '../ai/outputs/agents/extract-career.js';
 
 /**
  * Career-entry persistence with replace-by-identity reconciliation.
@@ -102,7 +102,7 @@ async function reconcileAndInsert(
   importId: string,
   entries: TypedEntry[],
 ): Promise<string[]> {
-  const { persistDurationSeconds } = await import('./metrics.js');
+  const { persistDurationSeconds } = await import('../metrics.js');
 
   // 1. Retry idempotency: a re-run of this import starts from a clean slate.
   const stopRetry = persistDurationSeconds().startTimer({ op: 'reconcile_career' });

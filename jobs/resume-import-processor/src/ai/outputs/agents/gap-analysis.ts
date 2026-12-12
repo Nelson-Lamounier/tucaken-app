@@ -16,7 +16,7 @@ import { z } from 'zod';
 import { BedrockGroundingVerifier, jobLogger, runAgent } from '@tucaken/ai-shared';
 import type { GroundingResult, AgentConfig, BasePipelineContext } from '@tucaken/ai-shared';
 import type { ResumeExperience } from './extract-career.js';
-import type { SearchResult } from '../tools/tavily.js';
+import type { SearchResult } from '../../../tools/tavily.js';
 
 /**
  * Typed failure for gap analysis. Fail-fast: a malformed report must never be
@@ -253,7 +253,7 @@ async function invokeOnce(
     cumulativeCostUsd: 0,
   };
 
-  const { bedrockDurationSeconds } = await import('../metrics.js');
+  const { bedrockDurationSeconds } = await import('../../../metrics.js');
   const stop = bedrockDurationSeconds().startTimer({ purpose: 'gap_analysis' });
   try {
     const result = await runAgent<GapAnalysisReport>({

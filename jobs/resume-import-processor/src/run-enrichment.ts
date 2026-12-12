@@ -32,8 +32,8 @@ import { trace, context, SpanStatusCode } from '@opentelemetry/api';
 import { parseEnrichmentEnv } from './env.js';
 import { TavilySearchTool, NoOpSearchTool } from './tools/tavily.js';
 import { CachedSearchTool } from './tools/tavily-cache.js';
-import { enrichAndEmbedRole } from './enrichment.js';
-import type { ResumeExperience } from './bedrock/extract-career.js';
+import { enrichAndEmbedRole } from './controllers/enrich-role.controller.js';
+import type { ResumeExperience } from './ai/outputs/agents/extract-career.js';
 
 const piiScrubber = new PiiScrubber();
 

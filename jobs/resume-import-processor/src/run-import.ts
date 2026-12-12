@@ -29,14 +29,14 @@ import { trace, context, SpanStatusCode } from '@opentelemetry/api';
 import { parseEnv } from './env.js';
 import { extractTextFromPdf } from './parsers/pdf.js';
 import { extractTextFromDocx } from './parsers/docx.js';
-import { extractCareerData } from './bedrock/extract-career.js';
-import type { ExtractedCareerData } from './bedrock/extract-career.js';
+import { extractCareerData } from './ai/outputs/agents/extract-career.js';
+import type { ExtractedCareerData } from './ai/outputs/agents/extract-career.js';
 import { TavilySearchTool, NoOpSearchTool } from './tools/tavily.js';
 import { CachedSearchTool } from './tools/tavily-cache.js';
 import { fanOutRoleSearches, type FanoutRole } from './tools/tavily-fanout.js';
-import { generateGapAnalysis, type GapAnalysisRole } from './bedrock/gap-analysis.js';
-import { embedBaselineEntries } from './baseline-embed.js';
-import { persistCareerEntries } from './career-persist.js';
+import { generateGapAnalysis, type GapAnalysisRole } from './ai/outputs/agents/gap-analysis.js';
+import { embedBaselineEntries } from './ai/inputs/baseline-embed.js';
+import { persistCareerEntries } from './views/career-entries.js';
 
 const piiScrubber = new PiiScrubber();
 

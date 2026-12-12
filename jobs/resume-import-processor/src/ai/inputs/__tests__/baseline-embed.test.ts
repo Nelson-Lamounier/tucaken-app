@@ -19,7 +19,7 @@ jest.mock('@tucaken/ai-shared', () => ({
 }));
 
 import { embedBaselineEntries } from '../baseline-embed.js';
-import type { ResumeExperience } from '../bedrock/extract-career.js';
+import type { ResumeExperience } from '../../outputs/agents/extract-career.js';
 
 // ── fixtures ──────────────────────────────────────────────────────────────────
 

@@ -16,12 +16,12 @@ import type { Pool } from 'pg';
 import type { Logger } from 'pino';
 import { trace, SpanStatusCode } from '@opentelemetry/api';
 import { recordBedrockCost } from '@tucaken/ai-shared';
-import { enrichRole } from './bedrock/enrich-role.js';
-import type { EnrichedRoleData } from './bedrock/enrich-role.js';
-import type { ResumeExperience } from './bedrock/extract-career.js';
-import { embedAndPersistEntry } from './embed.js';
-import type { WebSearchTool } from './tools/tavily.js';
-import { freeTierCappedTotal } from './metrics.js';
+import { enrichRole } from '../ai/outputs/agents/enrich-role.js';
+import type { EnrichedRoleData } from '../ai/outputs/agents/enrich-role.js';
+import type { ResumeExperience } from '../ai/outputs/agents/extract-career.js';
+import { embedAndPersistEntry } from '../ai/inputs/embed.js';
+import type { WebSearchTool } from '../tools/tavily.js';
+import { freeTierCappedTotal } from '../metrics.js';
 
 export const FREE_TIER_ENRICHMENT_CAP = 5;
 

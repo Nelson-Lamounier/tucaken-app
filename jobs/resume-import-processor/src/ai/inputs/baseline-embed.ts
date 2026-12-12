@@ -20,7 +20,7 @@
  * bootstrapping the full pipeline module (observability, prom-client, etc.).
  */
 import type { Pool } from 'pg';
-import type { ExtractedCareerData } from './bedrock/extract-career.js';
+import type { ExtractedCareerData } from '../outputs/agents/extract-career.js';
 import { jobLogger } from '@tucaken/ai-shared';
 
 const log = jobLogger();

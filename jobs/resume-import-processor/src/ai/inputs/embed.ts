@@ -20,8 +20,8 @@ import {
   InvokeModelCommand,
 } from '@aws-sdk/client-bedrock-runtime';
 import type { Pool } from 'pg';
-import type { ResumeExperience } from './bedrock/extract-career.js';
-import type { EnrichedRoleData } from './bedrock/enrich-role.js';
+import type { ResumeExperience } from '../outputs/agents/extract-career.js';
+import type { EnrichedRoleData } from '../outputs/agents/enrich-role.js';
 import { recordBedrockCost, PiiScrubber, jobLogger } from '@tucaken/ai-shared';
 
 const piiScrubber = new PiiScrubber();
@@ -123,7 +123,7 @@ export async function embedAndPersistEntry(
   enriched: EnrichedRoleData | null,
   importId: string,
 ): Promise<number> {
-  const { embedDurationSeconds, persistDurationSeconds } = await import('./metrics.js');
+  const { embedDurationSeconds, persistDurationSeconds } = await import('../../metrics.js');
   const client = new BedrockRuntimeClient({ region: bedrockRegion });
   const chunks = buildChunks(experience, enriched);
   let inserted = 0;

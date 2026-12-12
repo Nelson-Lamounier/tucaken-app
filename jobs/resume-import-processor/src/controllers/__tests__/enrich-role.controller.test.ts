@@ -4,12 +4,12 @@ const mockEnrichRole         = jest.fn();
 const mockEmbedAndPersist    = jest.fn();
 const mockRecordBedrockCost  = jest.fn();
 
-jest.mock('../bedrock/enrich-role.js', () => ({ enrichRole: mockEnrichRole }));
-jest.mock('../embed.js', () => ({ embedAndPersistEntry: mockEmbedAndPersist }));
+jest.mock('../../ai/outputs/agents/enrich-role.js', () => ({ enrichRole: mockEnrichRole }));
+jest.mock('../../ai/inputs/embed.js', () => ({ embedAndPersistEntry: mockEmbedAndPersist }));
 jest.mock('@tucaken/ai-shared', () => ({ recordBedrockCost: mockRecordBedrockCost }));
 
-import { enrichAndEmbedRole, countEnrichedEntries } from '../enrichment.js';
-import type { ResumeExperience } from '../bedrock/extract-career.js';
+import { enrichAndEmbedRole, countEnrichedEntries } from '../enrich-role.controller.js';
+import type { ResumeExperience } from '../../ai/outputs/agents/extract-career.js';
 
 const EXP: ResumeExperience = {
   company: 'TechCorp',
