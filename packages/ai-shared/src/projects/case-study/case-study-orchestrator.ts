@@ -25,7 +25,7 @@ import { createHash } from 'node:crypto';
 
 import type { Pool } from 'pg';
 
-import type { BasePipelineContext } from '../../base-agent.js';
+import type { BasePipelineContext } from '@tucaken/ai';
 import type { ISemanticCache } from '@tucaken/platform';
 import type { WorkflowTrace } from '@tucaken/platform';
 

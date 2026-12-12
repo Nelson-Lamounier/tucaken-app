@@ -11,7 +11,9 @@ jest.mock('@tucaken/platform', () => ({
     emitEmfMetric: (...a: unknown[]) => emitMock(...a),
 }));
 const recordCostMock = jest.fn(async () => {});
-jest.mock('../rds/bedrock-cost.js', () => ({ recordBedrockCost: recordCostMock }));
+jest.mock('../../../telemetry/usage-ledger.js', () => ({ bookUsage: recordCostMock }));
+
+import type { UsageLedger } from '../../../telemetry/usage-ledger.js';
 
 import { BedrockProseLinter } from './bedrock-prose-linter.js';
 import type { ProseQualityInput } from './prose-quality-types.js';
@@ -50,10 +52,9 @@ describe('BedrockProseLinter', () => {
 
     it('records Bedrock cost as prose-lint when a costCtx is supplied', async () => {
         sendMock.mockResolvedValueOnce(toolReply(goodVerdict, { inputTokens: 800, outputTokens: 40 }));
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const pool = {} as any;
-        await new BedrockProseLinter({ mode: 'flag' }).lint(input, { pool, userId: 'u-1' });
-        expect(recordCostMock).toHaveBeenCalledWith(pool, expect.objectContaining({
+        const usage = {} as UsageLedger;
+        await new BedrockProseLinter({ mode: 'flag' }).lint(input, { usage, userId: 'u-1' });
+        expect(recordCostMock).toHaveBeenCalledWith(usage, expect.objectContaining({
             userId: 'u-1', pipeline: 'prose-lint', inputTokens: 800, outputTokens: 40,
         }));
     });
@@ -106,9 +107,8 @@ describe('BedrockProseLinter', () => {
     it('does not record cost when costCtx has no userId', async () => {
         recordCostMock.mockClear();
         sendMock.mockResolvedValueOnce(toolReply(goodVerdict));
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const pool = {} as any;
-        await new BedrockProseLinter({ mode: 'flag' }).lint(input, { pool, userId: '' });
+        const usage = {} as UsageLedger;
+        await new BedrockProseLinter({ mode: 'flag' }).lint(input, { usage, userId: '' });
         expect(recordCostMock).not.toHaveBeenCalled();
     });
 });

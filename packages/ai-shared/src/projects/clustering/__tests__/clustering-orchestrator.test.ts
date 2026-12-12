@@ -23,7 +23,7 @@ import {
     computeClusteringInputHash,
     runClusteringOrchestration,
 } from '../clustering-orchestrator.js';
-import type { BasePipelineContext } from '../../../base-agent.js';
+import type { BasePipelineContext } from '@tucaken/ai';
 import type { WorkflowTrace } from '@tucaken/platform';
 import type {
     ClusteringResult,

@@ -20,7 +20,7 @@ import { log } from '@tucaken/ai-shared';
 import type { TokenUsage } from '@tucaken/ai-shared';
 
 // Re-export types for the monolith
-export type { QaValidationResult, QaRecommendation, QaIssue, IssueSeverity, DimensionResult } from '../../../../packages/ai-shared/src/types.js';
+export type { QaValidationResult, QaRecommendation, QaIssue, IssueSeverity, DimensionResult } from '@tucaken/ai-shared';
 
 // =============================================================================
 // CONFIGURATION
@@ -99,7 +99,7 @@ interface StageTimer {
 // LEGACY FUNCTION
 // =============================================================================
 
-import type { QaValidationResult } from '../../../../packages/ai-shared/src/types.js';
+import type { QaValidationResult } from '@tucaken/ai-shared';
 
 const bedrockClient = new BedrockRuntimeClient({});
 

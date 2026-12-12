@@ -19,9 +19,9 @@
 
 import { z } from 'zod';
 
-import { runAgent } from '../../agent-runner.js';
-import type { AgentConfig } from '../../types.js';
-import type { BasePipelineContext } from '../../base-agent.js';
+import { runAgent } from '@tucaken/ai';
+import type { AgentConfig } from '@tucaken/ai';
+import type { BasePipelineContext } from '@tucaken/ai';
 import type { ChangeImpactReport } from './change-metrics.js';
 import { isGrounded } from './change-impact-grounding.js';
 

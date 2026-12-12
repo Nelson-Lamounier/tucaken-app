@@ -14,7 +14,7 @@
  * Functions payload limit.
  */
 
-import type { AgentResult, AgentInvocationLog } from './types.js';
+import type { AgentResult, AgentInvocationLog } from '@tucaken/ai';
 import type { SkillTransferEntry } from './stage-prep/skill-transfer-types.js';
 import type { SystemDesignWalkthroughCard, ConcernCoverage, BarRaiserPrinciple, BarRaiserCoverage, FinalPrep } from './stage-prep/index.js';
 

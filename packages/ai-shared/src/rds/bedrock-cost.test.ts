@@ -1,5 +1,5 @@
 import { recordBedrockCost, recordInvocationToRds } from './bedrock-cost';
-import type { AgentInvocationLog } from '../types.js';
+import type { AgentInvocationLog } from '@tucaken/ai';
 
 describe('recordInvocationToRds', () => {
   const baseLog: AgentInvocationLog = {

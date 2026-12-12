@@ -20,7 +20,7 @@
  */
 import { createHash } from 'node:crypto';
 
-import type { BasePipelineContext } from '../../base-agent.js';
+import type { BasePipelineContext } from '@tucaken/ai';
 import type { ISemanticCache } from '@tucaken/platform';
 
 import type { CaseStudy } from '../case-study/case-study-types.js';

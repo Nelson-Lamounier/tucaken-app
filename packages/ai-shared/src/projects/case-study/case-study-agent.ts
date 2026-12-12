@@ -22,10 +22,10 @@
  */
 import { createHash } from 'node:crypto';
 
-import { runAgent, parseJsonResponse } from '../../agent-runner.js';
+import { runAgent, parseJsonResponse } from '@tucaken/ai';
 import { clampOversizedFields, coerceArchitectureString } from './case-study-schema-repair.js';
-import type { BasePipelineContext } from '../../base-agent.js';
-import type { AgentConfig, AgentResult } from '../../types.js';
+import type { BasePipelineContext } from '@tucaken/ai';
+import type { AgentConfig, AgentResult } from '@tucaken/ai';
 
 import {
     CaseStudySchema,

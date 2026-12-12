@@ -23,9 +23,9 @@
  * `CaseStudyAgent`-style interface so tests can inject a mock without
  * spinning up Bedrock.
  */
-import { runAgent, parseJsonResponse } from '../../agent-runner.js';
-import type { BasePipelineContext } from '../../base-agent.js';
-import type { AgentConfig, AgentResult } from '../../types.js';
+import { runAgent, parseJsonResponse } from '@tucaken/ai';
+import type { BasePipelineContext } from '@tucaken/ai';
+import type { AgentConfig, AgentResult } from '@tucaken/ai';
 
 import {
     SystemTourSchema,

@@ -11,7 +11,7 @@ import { describe, it, expect, jest } from '@jest/globals';
 import { runSystemTour } from '../system-tour-orchestrator.js';
 import type { CaseStudy } from '../../case-study/case-study-types.js';
 import type { SystemTour } from '../system-tour-types.js';
-import type { BasePipelineContext } from '../../../base-agent.js';
+import type { BasePipelineContext } from '@tucaken/ai';
 
 const caseStudy: CaseStudy = {
     tagline: 'A tagline',

@@ -14,7 +14,7 @@
  */
 import { createHash } from 'node:crypto';
 
-import type { GroundingResult } from '../../grounding/grounding-types.js';
+import type { GroundingResult } from '@tucaken/ai';
 
 import type { SourceSignal } from './case-study-types.js';
 

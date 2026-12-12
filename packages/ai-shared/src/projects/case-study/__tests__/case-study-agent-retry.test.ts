@@ -5,15 +5,15 @@ import { describe, it, expect, jest, beforeEach } from '@jest/globals';
 // `mock`-prefixed name is allowed inside the hoisted factory; requireActual keeps
 // AgentExecutionError + parseJsonResponse real.
 const mockRunAgent = jest.fn<(opts: unknown) => Promise<unknown>>();
-jest.mock('../../../agent-runner.js', () => ({
-    ...(jest.requireActual('../../../agent-runner.js') as object),
+jest.mock('@tucaken/ai', () => ({
+    ...(jest.requireActual('@tucaken/ai') as object),
     runAgent: mockRunAgent,
 }));
 
 import { bedrockCaseStudyAgent, CaseStudySchemaError } from '../case-study-agent.js';
-import { AgentExecutionError } from '../../../agent-runner.js';
+import { AgentExecutionError } from '@tucaken/ai';
 import type { CaseStudyContext } from '../case-study-types.js';
-import type { BasePipelineContext } from '../../../base-agent.js';
+import type { BasePipelineContext } from '@tucaken/ai';
 
 const ctx = {
     pipelineId: 'pl', environment: 'development',

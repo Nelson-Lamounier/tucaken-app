@@ -10,12 +10,11 @@ jest.mock('@tucaken/platform', () => ({
     emitEmfMetric: (...a: unknown[]) => emitMock(...a),
 }));
 const recordCostMock = jest.fn(async () => {});
-jest.mock('../rds/bedrock-cost.js', () => ({
-    ...jest.requireActual('../rds/bedrock-cost.js'),
-    recordBedrockCost: recordCostMock,
-}));
+jest.mock('../../../telemetry/usage-ledger.js', () => ({ bookUsage: recordCostMock }));
 
-import { computeCostCents } from '../rds/bedrock-cost.js';
+import type { UsageLedger } from '../../../telemetry/usage-ledger.js';
+
+import { computeCostCents } from '../../../models/usage-pricing.js';
 import { BedrockGroundingVerifier } from './bedrock-grounding-verifier.js';
 import type { ConverseCommandOutput } from '@aws-sdk/client-bedrock-runtime';
 
@@ -41,11 +40,10 @@ describe('BedrockGroundingVerifier', () => {
     it('records Bedrock cost as grounding-verify when a costCtx is supplied', async () => {
         recordCostMock.mockClear();
         sendMock.mockResolvedValueOnce(modelReply('GROUNDED\nReason: ok', { inputTokens: 320, outputTokens: 12 }));
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const pool = {} as any;
-        await new BedrockGroundingVerifier({ mode: 'flag' }).verify(input, { pool, userId: 'user-9' });
+        const usage = {} as UsageLedger;
+        await new BedrockGroundingVerifier({ mode: 'flag' }).verify(input, { usage, userId: 'user-9' });
         expect(recordCostMock).toHaveBeenCalledTimes(1);
-        expect(recordCostMock).toHaveBeenCalledWith(pool, expect.objectContaining({
+        expect(recordCostMock).toHaveBeenCalledWith(usage, expect.objectContaining({
             userId: 'user-9', pipeline: 'grounding-verify', agent: 'grounding-verifier', inputTokens: 320, outputTokens: 12,
         }));
     });
@@ -54,13 +52,12 @@ describe('BedrockGroundingVerifier', () => {
         recordCostMock.mockClear();
         const onUsage = jest.fn();
         sendMock.mockResolvedValueOnce(modelReply('GROUNDED\nReason: ok', { inputTokens: 320, outputTokens: 12 }));
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const pool = {} as any;
+        const usage = {} as UsageLedger;
 
         await new BedrockGroundingVerifier({
             mode: 'flag',
             costContext: {
-                pool,
+                usage,
                 userId: 'user-9',
                 projectId: '00000000-0000-4000-8000-000000000001',
                 traceId: '0123456789abcdef0123456789abcdef',
@@ -68,7 +65,7 @@ describe('BedrockGroundingVerifier', () => {
             onUsage,
         }).verify(input);
 
-        expect(recordCostMock).toHaveBeenCalledWith(pool, expect.objectContaining({
+        expect(recordCostMock).toHaveBeenCalledWith(usage, expect.objectContaining({
             pipeline: 'grounding-verify',
             agent: 'grounding-verifier',
             projectId: '00000000-0000-4000-8000-000000000001',

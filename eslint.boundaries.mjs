@@ -34,6 +34,7 @@ export const boundaryConfigs = [
           { name: '@tucaken/db', message: '@tucaken/ai may only use `import type` from @tucaken/db/contracts.' },
           { name: '@tucaken/db/contracts', allowTypeImports: true, message: 'Contracts are types only: use `import type`.' },
           { name: '@tucaken/ai-shared', message: '@tucaken/ai must not depend on the ai-shared facade.' },
+          { name: '@tucaken/ai', message: 'Inside @tucaken/ai, import with a relative path: a self-import resolves through dist.' },
         ],
         patterns: [
           { group: ['@tucaken/ai-shared/*', '**/db/src/**', '**/packages/ai-shared/**'], message: 'Cross-package deep imports bypass the boundary.' },

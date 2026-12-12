@@ -21,14 +21,14 @@ export {
     setDefaultAgentInvocationSink,
     parseJsonResponse,
     AgentExecutionError,
-} from './agent-runner.js';
+} from '@tucaken/ai';
 
-export type { RunAgentOptions } from './agent-runner.js';
+export type { RunAgentOptions } from '@tucaken/ai';
 
 // ─── Base Agent Class ────────────────────────────────────────────────────────
-export { BaseAgent } from './base-agent.js';
+export { BaseAgent } from '@tucaken/ai';
 
-export type { BasePipelineContext } from './base-agent.js';
+export type { BasePipelineContext } from '@tucaken/ai';
 
 // ─── Observability (K8s + Lambda) ────────────────────────────────────────────
 // Lazily-loaded so Lambdas don't pay for K8s-only deps (prom-client, pino,
@@ -118,7 +118,7 @@ export type {
     WriterHandlerInput,
     QaHandlerInput,
     PipelineOutput,
-} from './types.js';
+} from '@tucaken/ai';
 
 // ─── Structured Logger ───────────────────────────────────────────────────────
 export { log, createLogger } from '@tucaken/platform';
@@ -444,24 +444,23 @@ export { buildChatContext, expandQuery, CHATBOT_SYSTEM_PROMPT, recordZeroResultR
 export type { Metric, ChatbotResponse, ZeroResultRetrievalParams } from './chatbot/index.js';
 
 // ─── Grounding (Answer Self-Correction / Verification) ───────────────────────
-export { BedrockGroundingVerifier, DEFAULT_GROUNDING_FALLBACK } from './grounding/index.js';
+export { DEFAULT_GROUNDING_FALLBACK } from '@tucaken/ai';
+export { BedrockGroundingVerifier, BedrockProseLinter } from './shims/verifiers.js';
+export type { BedrockGroundingVerifierConfig, GroundingCostContext, ProseLinterCostContext } from './shims/verifiers.js';
 export type {
-    BedrockGroundingVerifierConfig,
     GroundingInput,
     GroundingMode,
     GroundingResult,
     IGroundingVerifier,
-} from './grounding/index.js';
+} from '@tucaken/ai';
 
 // ─── Prose Quality (stop-slop linter, flag mode) ─────────────────────────────
 export {
-    BedrockProseLinter,
     PROSE_PASS_THRESHOLD,
     normalizeProse,
-} from './prose-quality/index.js';
+} from '@tucaken/ai';
 export type {
     BedrockProseLinterConfig,
-    ProseLinterCostContext,
     IProseLinter,
     ProseIssue,
     ProseLinterMode,
@@ -470,7 +469,7 @@ export type {
     ProseRegister,
     ProseScore,
     ProseSection,
-} from './prose-quality/index.js';
+} from '@tucaken/ai';
 
 // ─── Cache (Semantic Response Cache + Redis Read Cache) ──────────────────────
 export { PgSemanticCache } from './cache/index.js';

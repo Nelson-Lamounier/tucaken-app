@@ -3,7 +3,7 @@ import type { Pool } from 'pg';
 import { bookUsage, computeCostCents, type CostRecord } from '@tucaken/ai';
 import { PgUsageRepository } from '@tucaken/db';
 
-import type { AgentInvocationLog } from '../types.js';
+import type { AgentInvocationLog } from '@tucaken/ai';
 
 export { computeCostCents, type CostRecord };
 

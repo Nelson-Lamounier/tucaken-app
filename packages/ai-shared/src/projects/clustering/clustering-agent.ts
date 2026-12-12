@@ -18,12 +18,12 @@
 
 import type { SystemContentBlock } from '@aws-sdk/client-bedrock-runtime';
 
-import { runAgent, parseJsonResponse } from '../../agent-runner.js';
-import type { BasePipelineContext } from '../../base-agent.js';
+import { runAgent, parseJsonResponse } from '@tucaken/ai';
+import type { BasePipelineContext } from '@tucaken/ai';
 import type {
     AgentConfig,
     AgentResult,
-} from '../../types.js';
+} from '@tucaken/ai';
 
 import {
     ClusteringResultSchema,

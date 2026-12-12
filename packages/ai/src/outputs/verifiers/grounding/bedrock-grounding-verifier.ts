@@ -12,13 +12,10 @@ import {
     ConverseCommand,
     type ConverseCommandOutput,
 } from '@aws-sdk/client-bedrock-runtime';
-import type { Pool } from 'pg';
 
 import { emitEmfMetric } from '@tucaken/platform';
-import {
-    computeCostCents,
-    recordBedrockCost,
-} from '../rds/bedrock-cost.js';
+import { computeCostCents } from '../../../models/usage-pricing.js';
+import { bookUsage, type UsageLedger } from '../../../telemetry/usage-ledger.js';
 import {
     DEFAULT_GROUNDING_FALLBACK,
     type GroundingInput,
@@ -33,7 +30,7 @@ const METRIC_NAMESPACE = 'BedrockSharedSafety';
  *  prompt_invocations. Optional — when omitted (or userId absent) the call is
  *  still made but not recorded. */
 export interface GroundingCostContext {
-    pool:   Pool;
+    usage:  UsageLedger;
     userId: string;
     projectId?: string;
     traceId?: string;
@@ -141,7 +138,7 @@ export class BedrockGroundingVerifier implements IGroundingVerifier {
         costContext?: GroundingCostContext,
     ): Promise<void> {
         if (!costContext?.userId) return;
-        await recordBedrockCost(costContext.pool, {
+        await bookUsage(costContext.usage, {
             userId:       costContext.userId,
             modelId:      this.modelId,
             pipeline:     'grounding-verify',

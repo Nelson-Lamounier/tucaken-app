@@ -13,10 +13,9 @@ import {
     type ConverseCommandOutput,
 } from '@aws-sdk/client-bedrock-runtime';
 import type { DocumentType as __DocumentType } from '@smithy/types';
-import type { Pool } from 'pg';
 
 import { emitEmfMetric } from '@tucaken/platform';
-import { recordBedrockCost } from '../rds/bedrock-cost.js';
+import { bookUsage, type UsageLedger } from '../../../telemetry/usage-ledger.js';
 import { assembleProseLinterSystemPrompt } from './prompt/system-prompt.js';
 import { PROSE_QUALITY_TOOL } from './prompt/tool-schema.js';
 import type {
@@ -31,7 +30,7 @@ const METRIC_NAMESPACE = 'BedrockSharedSafety';
 
 /** Per-call context for booking the linter's Sonnet spend. Optional. */
 export interface ProseLinterCostContext {
-    pool:   Pool;
+    usage:  UsageLedger;
     userId: string;
 }
 
@@ -155,7 +154,7 @@ export class BedrockProseLinter implements IProseLinter {
             // returns, else a short-lived pool (run-coach) can close before the dangling
             // query runs ("Cannot use a pool after calling end on the pool"). Stays
             // fail-open via .catch.
-            await recordBedrockCost(costCtx.pool, {
+            await bookUsage(costCtx.usage, {
                 userId:       costCtx.userId,
                 modelId:      this.modelId,
                 pipeline:     'prose-lint',

@@ -1,4 +1,4 @@
-import type * as Ai from '@tucaken/ai';
+import type * as Metrics from '../../models/metrics.js';
 import type * as Platform from '@tucaken/platform';
 /**
  * @format
@@ -21,7 +21,7 @@ import type * as Platform from '@tucaken/platform';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import type { AgentConfig, PipelineContext } from './types';
+import type { AgentConfig, PipelineContext } from './types.js';
 
 // =============================================================================
 // MOCKS — Must be declared BEFORE imports that use them
@@ -34,8 +34,8 @@ jest.mock('@aws-sdk/client-bedrock-runtime', () => ({
     ConverseCommand: jest.fn((params: unknown) => ({ input: params })),
 }));
 
-jest.mock('@tucaken/ai', () => ({
-    ...jest.requireActual<typeof Ai>('@tucaken/ai'),
+jest.mock('../../models/metrics.js', () => ({
+    ...jest.requireActual<typeof Metrics>('../../models/metrics.js'),
     estimateInvocationCost: jest.fn(() => 0.001),
 }));
 
@@ -47,7 +47,7 @@ jest.mock('@tucaken/platform', () => ({
 }));
 
 // Import AFTER mocks are set up
-import { setDefaultAgentInvocationSink, runAgent, parseJsonResponse, AgentExecutionError } from './agent-runner';
+import { setDefaultAgentInvocationSink, runAgent, parseJsonResponse, AgentExecutionError } from './agent-runner.js';
 
 // =============================================================================
 // TEST CONSTANTS

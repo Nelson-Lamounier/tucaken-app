@@ -14,9 +14,9 @@
  * by `judgeCombinedOverview` (an injectable LLM judge), kept out of the
  * deterministic CI path.
  */
-import { runAgent, parseJsonResponse } from '../../agent-runner.js';
-import type { BasePipelineContext } from '../../base-agent.js';
-import type { AgentConfig } from '../../types.js';
+import { runAgent, parseJsonResponse } from '@tucaken/ai';
+import type { BasePipelineContext } from '@tucaken/ai';
+import type { AgentConfig } from '@tucaken/ai';
 import { TECH_TOKENS, words } from './case-study-product-grader.js';
 import type { CaseStudy, SourceSignal } from './case-study-types.js';
 
