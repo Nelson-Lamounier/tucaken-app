@@ -1,0 +1,23 @@
+# Dependabot: security updates only, grouped into one pull request.
+#
+# Without this file GitHub opens one PR per security alert, each against
+# the root yarn.lock, so they conflict with each other and go stale. This
+# groups every npm security fix into a single weekly PR and turns version
+# (non-security) updates off; upgrades are done deliberately instead.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    # One yarn.lock at the repo root covers every workspace.
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # 0 disables version updates; security updates are not affected.
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
