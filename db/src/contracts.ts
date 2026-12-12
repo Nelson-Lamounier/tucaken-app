@@ -26,6 +26,7 @@ export type * from './contracts/outputs/ontology-gap';
 export type * from './contracts/outputs/story-candidates';
 export type * from './contracts/outputs/system-tour';
 export type * from './contracts/outputs/semantic-cache';
+export type * from './contracts/outputs/resume-import';
 export type * from './contracts/outputs/usage';
 export type * from './contracts/scoped-repository';
 
