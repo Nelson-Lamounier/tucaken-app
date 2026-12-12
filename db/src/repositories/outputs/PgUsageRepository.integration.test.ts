@@ -107,4 +107,28 @@ describe('PgUsageRepository (integration)', () => {
 
         expect(await repo.getOrCreateBudget(user.id)).toEqual({ monthlyLimitCents: 900, alertThresholdPct: 80 });
     });
+
+    it('lists the strategist-summary calls for one application in call order', async () => {
+        const { rows: [app] } = await pool.query<{ id: string }>(
+            `INSERT INTO job_applications (user_id, company, role, job_description)
+             VALUES ($1, 'Acme', 'Engineer', 'jd') RETURNING id`,
+            [user.id],
+        );
+        const insert = (agent: string, cost: number, offsetSeconds: number) => pool.query(
+            `INSERT INTO prompt_invocations (pipeline, agent, model_id, system_prompt_hash, total_cost_cents,
+                                             latency_ms, user_id, application_id, system_prompt_tokens,
+                                             user_message_tokens, output_tokens, invoked_at)
+             VALUES ('job-strategist', $1, 'm', 'h', $2, 7000, $3, $4, 100, 15000, 250,
+                     now() - make_interval(secs => $5))`,
+            [agent, cost, user.id, app?.id, offsetSeconds],
+        );
+        await insert('strategist-summary-rewrite', 5.2, 10);
+        await insert('strategist-summary', 5.0046, 20);
+        await insert('strategist-research', 9, 30);
+
+        expect(await repo.listSummaryPasses(app?.id ?? '')).toEqual([
+            { agent: 'strategist-summary', model: 'm', inputTokens: 15100, outputTokens: 250, costCents: 5.0046, latencyMs: 7000 },
+            { agent: 'strategist-summary-rewrite', model: 'm', inputTokens: 15100, outputTokens: 250, costCents: 5.2, latencyMs: 7000 },
+        ]);
+    });
 });

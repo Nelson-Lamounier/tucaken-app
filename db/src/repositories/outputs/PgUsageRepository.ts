@@ -1,12 +1,12 @@
 /**
  * @format
  * Postgres implementation of `IUsageSink` + `IUsageReader` (SQL moved
- * verbatim from ai-shared `rds/bedrock-cost.ts`). Pricing and the
+ * verbatim from ai-shared `rds/bedrock-cost.ts` and `rds/summary-cost.ts`). Pricing and the
  * budget-alert decision stay with the caller.
  */
 import type { Pool } from 'pg';
 
-import type { IUsageReader, IUsageSink, UsageEntry, UserBudget } from '../../contracts/outputs/usage';
+import type { IUsageReader, IUsageSink, SummaryCostPass, UsageEntry, UserBudget } from '../../contracts/outputs/usage';
 
 /** Fallbacks when a budget row is missing (match the column defaults). */
 const DEFAULT_MONTHLY_LIMIT_CENTS = 500;
@@ -76,5 +76,29 @@ export class PgUsageRepository implements IUsageSink, IUsageReader {
             monthlyLimitCents: row?.monthly_limit_cents ?? DEFAULT_MONTHLY_LIMIT_CENTS,
             alertThresholdPct: row?.alert_threshold_pct ?? DEFAULT_ALERT_THRESHOLD_PCT,
         };
+    }
+
+    async listSummaryPasses(applicationId: string): Promise<SummaryCostPass[]> {
+        const res = await this.pool.query<{
+            agent: string; model_id: string; input_tokens: string;
+            output_tokens: string; total_cost_cents: string; latency_ms: string;
+        }>(
+            `SELECT agent, model_id,
+                    (system_prompt_tokens + user_message_tokens) AS input_tokens,
+                    output_tokens, total_cost_cents, latency_ms
+               FROM prompt_invocations
+              WHERE application_id = $1::uuid
+                AND agent LIKE 'strategist-summary%'
+              ORDER BY invoked_at`,
+            [applicationId],
+        );
+        return res.rows.map((r) => ({
+            agent: r.agent,
+            model: r.model_id,
+            inputTokens: Number(r.input_tokens),
+            outputTokens: Number(r.output_tokens),
+            costCents: Number(r.total_cost_cents),
+            latencyMs: Number(r.latency_ms),
+        }));
     }
 }

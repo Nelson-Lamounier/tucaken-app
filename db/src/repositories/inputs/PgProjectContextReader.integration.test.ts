@@ -181,4 +181,38 @@ describe('PgProjectContextReader (integration)', () => {
             file_class_counts: { docs: 1, source: 1 },
         })]);
     });
+
+    it('reads the case-study header and its sections in order', async () => {
+        expect(await reader.getCaseStudyHeader(projectId)).toEqual({ tagline: 'pipeline', pitch: null, case_study_generated_at: null });
+        expect(await reader.getCaseStudyHeader(randomUUID())).toBeNull();
+
+        await pool.query(
+            `INSERT INTO project_decisions (user_id, project_id, title, confidence, order_index)
+             VALUES ($1, $2, 'second', 'high', 1), ($1, $2, 'first', 'low', 0)`,
+            [user.id, projectId],
+        );
+        await pool.query(
+            `INSERT INTO project_stack_items (user_id, project_id, category, name, order_index)
+             VALUES ($1, $2, 'database', 'postgres', 0)`,
+            [user.id, projectId],
+        );
+
+        const sections = await reader.listCaseStudySections(projectId);
+
+        expect(sections.decisions.map((d) => d.title)).toEqual(['first', 'second']);
+        expect(sections.stack).toEqual([{ category: 'database', name: 'postgres', justification: null, source_signals: expect.anything() }]);
+        expect(sections.highlights).toEqual([]);
+        expect(sections.challenges).toEqual([]);
+    });
+
+    it('maps the user\'s repo full names to github_repo_id text', async () => {
+        const { rows: [repo] } = await pool.query<{ id: string }>(
+            `SELECT github_repo_id::text AS id FROM repositories WHERE id = $1`, [repositoryId],
+        );
+
+        expect(await reader.listGithubRepoIds(user.id, [repoName, 'nobody/nothing'])).toEqual([
+            { full_name: repoName, github_repo_id: repo?.id },
+        ]);
+        expect(await reader.listGithubRepoIds(randomUUID(), [repoName])).toEqual([]);
+    });
 });

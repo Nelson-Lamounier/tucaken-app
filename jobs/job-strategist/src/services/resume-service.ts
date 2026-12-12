@@ -12,7 +12,7 @@
 import type {
     StructuredResumeData,
     ResumeSkillCategory,
-} from '../../../../packages/ai-shared/src/strategist-types.js';
+} from '@tucaken/ai-shared';
 
 // =============================================================================
 // PUBLIC API

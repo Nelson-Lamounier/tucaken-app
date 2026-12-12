@@ -22,6 +22,7 @@
     "@aws-sdk/lib-dynamodb": "^3.1001.0",
     "@opentelemetry/api": "^1.9.0",
     "@opentelemetry/core": "^2.7.1",
+    "@tucaken/ai": "workspace:*",
     "@tucaken/db": "workspace:*",
     "@tucaken/platform": "workspace:*",
     "@types/aws-lambda": "^8.10.159",

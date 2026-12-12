@@ -7,6 +7,7 @@
  */
 export { createPool, poolConfigFromEnv, type PoolConfigInput } from './client/create-pool';
 export { withUserRls } from './client/with-user-rls';
+export { scopedRepository } from './client/scoped-repository';
 export {
     withDbConnectRetry,
     isConnectionError,
@@ -45,6 +46,8 @@ export * from './repositories/inputs/RdsSystemDesignConcernRepository';
 export * from './repositories/inputs/RdsVectorStore';
 export * from './repositories/inputs/RepoFactsReadRepository';
 export * from './repositories/inputs/RoleOntologyRepository';
+export * from './repositories/inputs/PgSkillVectorRepository';
+export * from './repositories/inputs/PgVectorSearchRepository';
 export * from './repositories/inputs/SkillOntologyRepository';
 export * from './repositories/inputs/SkillOntologyWriteRepository';
 export * from './repositories/inputs/TechSkillMapRepository';
@@ -60,6 +63,10 @@ export * from './repositories/outputs/PgConfirmedProjectRepository';
 export * from './repositories/outputs/PgEvidenceStampRepository';
 export * from './repositories/outputs/PgSemanticCacheStore';
 export * from './repositories/outputs/PgUsageRepository';
+export * from './repositories/outputs/PgResumeImportRepository';
+export * from './repositories/outputs/PgCareerEntryRepository';
+export * from './repositories/outputs/PgExperienceEmbeddingRepository';
+export * from './repositories/outputs/PgSearchCacheStore';
 export * from './repositories/outputs/RdsStoryCandidateRepository';
 export * from './repositories/outputs/RdsSystemTourRepository';
 export * from './repositories/outputs/RdsUserProfileRollupRepository';
@@ -68,15 +75,21 @@ export type * from './contracts/inputs/IDiagnosticInputsReadRepository';
 export type * from './contracts/inputs/IOAuthConnectionsRepository';
 export type * from './contracts/inputs/ISyncStateRepository';
 export type * from './contracts/inputs/project-context';
+export type * from './contracts/inputs/project-ontology';
 export type * from './contracts/inputs/stage-prep-evidence';
 export type * from './contracts/inputs/stage-prep-topics';
 export type * from './contracts/inputs/IVectorStore';
+export type * from './contracts/inputs/skill-vector';
+export type * from './contracts/inputs/vector-search';
 export type * from './contracts/outputs/IUserProfileRollupRepository';
+export type * from './contracts/outputs/article-topic-candidates';
 export type * from './contracts/outputs/case-study';
 export type * from './contracts/outputs/clustering';
 export type * from './contracts/outputs/confirmed-project';
 export type * from './contracts/outputs/evidence-stamp';
+export type * from './contracts/outputs/ontology-gap';
 export type * from './contracts/outputs/semantic-cache';
+export type * from './contracts/outputs/resume-import';
 export type * from './contracts/outputs/story-candidates';
 export type * from './contracts/outputs/system-tour';
 export type * from './contracts/outputs/usage';

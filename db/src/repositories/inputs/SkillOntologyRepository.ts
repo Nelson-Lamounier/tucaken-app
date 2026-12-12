@@ -1,6 +1,8 @@
 /** @format */
 import type { Pool } from 'pg';
 
+import type { ISkillEmbeddingBackfillStore } from '../../contracts/inputs/skill-vector';
+
 /**
  * One aggregated `concept_evidence` row (migration 123): a JD-evidenced
  * "concept" (CI/CD, observability, distributed systems, ...) detected in one
@@ -28,7 +30,7 @@ export interface RepoConceptRow {
  * against rather than bloating the tech-only repository. Built once per Job
  * and handed to the generic OntologyResolver (Map<alias,id>).
  */
-export class SkillOntologyRepository {
+export class SkillOntologyRepository implements ISkillEmbeddingBackfillStore {
     constructor(private readonly pool: Pool) {}
 
     /** Load the full alias -> skill_id map (one query per Job). */

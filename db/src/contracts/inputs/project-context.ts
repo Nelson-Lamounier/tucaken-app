@@ -19,6 +19,24 @@ export interface ContextProjectRow {
     shape:               string;
 }
 
+export interface CaseStudyHeaderRow {
+    tagline:                 string | null;
+    pitch:                   string | null;
+    case_study_generated_at: Date | string | null;
+}
+
+export interface CaseStudySectionRows {
+    decisions:  { title: string; context: string | null; decision: string | null; consequences: string | null; confidence: string | null; source_signals: unknown }[];
+    highlights: { title: string; description: string | null; source_signals: unknown }[];
+    challenges: { problem: string; solution: string | null; source_signals: unknown }[];
+    stack:      { category: string; name: string; justification: string | null; source_signals: unknown }[];
+}
+
+export interface GithubRepoIdRow {
+    full_name:      string;
+    github_repo_id: string;
+}
+
 export interface ContextComponentRow {
     id:   string;
     name: string;
@@ -162,4 +180,10 @@ export interface IProjectContextReader {
     listRepoDigests(userId: string): Promise<RepoDigestRow[]>;
     listDescriptionEmbeddings(userId: string): Promise<DescriptionEmbeddingRow[]>;
     listRoleSignalRows(userId: string): Promise<RoleSignalsRow[]>;
+    /** The project's case-study header; null when the project does not exist. */
+    getCaseStudyHeader(projectId: string): Promise<CaseStudyHeaderRow | null>;
+    /** The project's stored case-study sections, each in `order_index` order. */
+    listCaseStudySections(projectId: string): Promise<CaseStudySectionRows>;
+    /** github_repo_id (as text) for the user's repos among `fullNames`; repos without one are omitted. */
+    listGithubRepoIds(userId: string, fullNames: readonly string[]): Promise<GithubRepoIdRow[]>;
 }

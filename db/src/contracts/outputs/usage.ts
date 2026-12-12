@@ -40,9 +40,21 @@ export interface IUsageSink {
     record(entry: UsageEntry): Promise<void>;
 }
 
+/** One model call booked against a job application, in call order. */
+export interface SummaryCostPass {
+    readonly agent: string;
+    readonly model: string;
+    readonly inputTokens: number;
+    readonly outputTokens: number;
+    readonly costCents: number;
+    readonly latencyMs: number;
+}
+
 export interface IUsageReader {
     /** Spend since the start of the current calendar month; 0 when none. */
     monthToDateCents(userId: string): Promise<number>;
     /** The user's budget, creating the default row on first use. */
     getOrCreateBudget(userId: string): Promise<UserBudget>;
+    /** The `strategist-summary*` calls for one application, oldest first. */
+    listSummaryPasses(applicationId: string): Promise<SummaryCostPass[]>;
 }
