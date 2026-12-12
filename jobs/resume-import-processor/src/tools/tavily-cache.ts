@@ -13,11 +13,12 @@
  *
  * Decorator pattern — wraps an inner WebSearchTool and is itself a
  * WebSearchTool, so callers swap `new TavilySearchTool(key)` for
- * `new CachedSearchTool(new TavilySearchTool(key), pool)` with no other change.
+ * `new CachedSearchTool(new TavilySearchTool(key), store)` with no other change.
+ * The SQL lives in `@tucaken/db` `PgSearchCacheStore`.
  */
 import crypto from 'node:crypto';
-import type { Pool } from 'pg';
-import { PiiScrubber } from '@tucaken/ai-shared';
+import type { ISearchCacheStore } from '@tucaken/db/contracts';
+import { PiiScrubber } from '@tucaken/platform';
 import type { SearchResult, WebSearchTool } from './tavily.js';
 
 const piiScrubber = new PiiScrubber();
@@ -40,7 +41,7 @@ function cacheKey(query: string, maxResults: number): string {
 export class CachedSearchTool implements WebSearchTool {
   constructor(
     private readonly inner: WebSearchTool,
-    private readonly pool: Pool,
+    private readonly store: ISearchCacheStore<SearchResult>,
   ) {}
 
   async search(query: string, maxResults = 5, signal?: AbortSignal): Promise<SearchResult[]> {
@@ -48,20 +49,13 @@ export class CachedSearchTool implements WebSearchTool {
     const q = piiScrubber.scrub(query).redacted;
     const key = cacheKey(q, maxResults);
 
-    const cached = await this.pool.query<{ results: SearchResult[] }>(
-      `SELECT results FROM tavily_cache
-        WHERE query_hash = $1
-          AND fetched_at > NOW() - ($2 || ' days')::interval`,
-      [key, String(TTL_DAYS)],
-    );
+    const cached = await this.store.getFresh(key, TTL_DAYS);
 
-    if (cached.rows[0]) {
+    if (cached) {
       tavilyCacheTotal().inc({ result: 'hit' });
       // Fire-and-forget hit accounting — must not add latency or fail the search.
-      this.pool
-        .query(`UPDATE tavily_cache SET hit_count = hit_count + 1 WHERE query_hash = $1`, [key])
-        .catch(() => {});
-      return cached.rows[0].results;
+      this.store.recordHit(key).catch(() => {});
+      return cached;
     }
 
     tavilyCacheTotal().inc({ result: 'miss' });
@@ -70,16 +64,7 @@ export class CachedSearchTool implements WebSearchTool {
     // Only cache non-empty result sets. Empty stays uncached so a retry or
     // future query-fallback can recover. UPSERT refreshes a stale row in place.
     if (results.length > 0) {
-      await this.pool.query(
-        `INSERT INTO tavily_cache (query_hash, query_text, max_results, results, fetched_at, hit_count)
-         VALUES ($1, $2, $3, $4::jsonb, NOW(), 0)
-         ON CONFLICT (query_hash) DO UPDATE
-            SET results    = EXCLUDED.results,
-                query_text = EXCLUDED.query_text,
-                fetched_at = NOW(),
-                hit_count  = 0`,
-        [key, normaliseQuery(q), maxResults, JSON.stringify(results)],
-      );
+      await this.store.upsert(key, normaliseQuery(q), maxResults, results);
     }
 
     return results;

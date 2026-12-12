@@ -13,7 +13,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { parseJsonResponse } from '../../../../../../packages/ai-shared/src/agent-runner';
+import { parseJsonResponse } from '@tucaken/ai-shared';
 
 // =============================================================================
 // TEST CONSTANTS

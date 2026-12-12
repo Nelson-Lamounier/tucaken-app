@@ -22,6 +22,52 @@ const restrictDynamic = (re, message) => [
   { selector: `ImportExpression[source.value=${re}]`, message },
 ];
 
+/**
+ * Jobs repointed off the ai-shared facade (Phase 4). Each one: no model SDKs
+ * and no facade anywhere; `pg` only in its `src/run-*.ts` composition roots.
+ * Add a job here as it is repointed.
+ */
+const REPOINTED_JOBS = ['resume-import-processor'];
+
+const MODEL_SDK = 'Model SDKs belong in @tucaken/ai only; take an AI client from @tucaken/ai.';
+const JOB_FACADE = 'This job is repointed: import from @tucaken/ai, @tucaken/db or @tucaken/platform.';
+const JOB_PG = '`pg` is allowed only in src/run-*.ts composition roots; take a repository from @tucaken/db.';
+
+const jobModelRules = {
+  paths: [
+    { name: '@anthropic-ai/sdk', message: MODEL_SDK },
+    { name: '@google-cloud/vertexai', message: MODEL_SDK },
+    { name: '@tucaken/ai-shared', message: JOB_FACADE },
+  ],
+  patterns: [
+    { group: ['@aws-sdk/client-bedrock*'], message: MODEL_SDK },
+    { group: ['@tucaken/ai-shared/*', '**/packages/ai-shared/**', '**/packages/ai/src/**', '**/db/src/**'], message: JOB_FACADE },
+  ],
+};
+
+/** @type {import('typescript-eslint').ConfigArray} */
+const jobConfigs = REPOINTED_JOBS.flatMap((job) => [
+  {
+    files: [`jobs/${job}/**/*.ts`],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': ['error', {
+        ...jobModelRules,
+        paths: [...jobModelRules.paths, { name: 'pg', message: JOB_PG }],
+      }],
+      'no-restricted-syntax': ['error',
+        ...restrictDynamic(String.raw`/^(pg|@tucaken\/ai-shared|@anthropic-ai\/sdk|@google-cloud\/vertexai|@aws-sdk\/client-bedrock)(\/|-|$)/`, MODEL_SDK),
+      ],
+    },
+  },
+  {
+    // Composition roots may build the pool's driver types.
+    files: [`jobs/${job}/src/run-*.ts`],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': ['error', jobModelRules],
+    },
+  },
+]);
+
 /** @type {import('typescript-eslint').ConfigArray} */
 export const boundaryConfigs = [
   {
@@ -34,6 +80,7 @@ export const boundaryConfigs = [
           { name: '@tucaken/db', message: '@tucaken/ai may only use `import type` from @tucaken/db/contracts.' },
           { name: '@tucaken/db/contracts', allowTypeImports: true, message: 'Contracts are types only: use `import type`.' },
           { name: '@tucaken/ai-shared', message: '@tucaken/ai must not depend on the ai-shared facade.' },
+          { name: '@tucaken/ai', message: 'Inside @tucaken/ai, import with a relative path: a self-import resolves through dist.' },
         ],
         patterns: [
           { group: ['@tucaken/ai-shared/*', '**/db/src/**', '**/packages/ai-shared/**'], message: 'Cross-package deep imports bypass the boundary.' },
@@ -87,4 +134,5 @@ export const boundaryConfigs = [
       ],
     },
   },
+  ...jobConfigs,
 ];
