@@ -1,3 +1,4 @@
+import type * as Ai from '@tucaken/ai';
 import type * as Platform from '@tucaken/platform';
 /**
  * @format
@@ -33,7 +34,8 @@ jest.mock('@aws-sdk/client-bedrock-runtime', () => ({
     ConverseCommand: jest.fn((params: unknown) => ({ input: params })),
 }));
 
-jest.mock('./metrics.js', () => ({
+jest.mock('@tucaken/ai', () => ({
+    ...jest.requireActual<typeof Ai>('@tucaken/ai'),
     estimateInvocationCost: jest.fn(() => 0.001),
 }));
 

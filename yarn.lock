@@ -12204,6 +12204,7 @@ __metadata:
     "@opentelemetry/core": "npm:^2.7.1"
     "@opentelemetry/sdk-trace-base": "npm:^2.7.1"
     "@opentelemetry/sdk-trace-node": "npm:^2.7.1"
+    "@tucaken/ai": "workspace:*"
     "@tucaken/db": "workspace:*"
     "@tucaken/platform": "workspace:*"
     "@types/aws-lambda": "npm:^8.10.159"
@@ -12220,7 +12221,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@tucaken/ai@workspace:packages/ai":
+"@tucaken/ai@workspace:*, @tucaken/ai@workspace:packages/ai":
   version: 0.0.0-use.local
   resolution: "@tucaken/ai@workspace:packages/ai"
   dependencies:

@@ -15,9 +15,9 @@ import {
 } from '@aws-sdk/client-bedrock-runtime';
 
 import { QA_PERSONA_SYSTEM_PROMPT } from '../prompts/qa-persona.js';
-import { estimateInvocationCost } from '../../../../packages/ai-shared/src/metrics.js';
+import { estimateInvocationCost } from '@tucaken/ai-shared';
 import { log } from '@tucaken/ai-shared';
-import type { TokenUsage } from '../../../../packages/ai-shared/src/metrics.js';
+import type { TokenUsage } from '@tucaken/ai-shared';
 
 // Re-export types for the monolith
 export type { QaValidationResult, QaRecommendation, QaIssue, IssueSeverity, DimensionResult } from '../../../../packages/ai-shared/src/types.js';

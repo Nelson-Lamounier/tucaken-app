@@ -35,8 +35,8 @@ import {
 } from '@aws-sdk/client-bedrock-runtime';
 import type { DocumentType as __DocumentType } from '@smithy/types';
 
-import { estimateInvocationCost } from './metrics.js';
-import type { TokenUsage } from './metrics.js';
+import { estimateInvocationCost } from '@tucaken/ai';
+import type { TokenUsage } from '@tucaken/ai';
 import { recordBedrockUsage } from './observability/bedrock.js';
 import { recordGenAiInvocationSpan } from './observability/genai.js';
 import { currentTraceContext } from '@tucaken/platform';

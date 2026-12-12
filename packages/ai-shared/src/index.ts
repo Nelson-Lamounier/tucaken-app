@@ -61,7 +61,7 @@ export {
     StageTimer,
     emitPipelineMetrics,
     emitFailureMetrics,
-} from './metrics.js';
+} from '@tucaken/ai';
 
 export type {
     TokenUsage,
@@ -69,7 +69,7 @@ export type {
     StageDurations,
     FailureMetricsContext,
     FailureStage,
-} from './metrics.js';
+} from '@tucaken/ai';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 export type {

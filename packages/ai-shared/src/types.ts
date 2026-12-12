@@ -16,7 +16,7 @@
  */
 
 import type { SystemContentBlock } from '@aws-sdk/client-bedrock-runtime';
-import type { TokenUsage } from './metrics.js';
+import type { TokenUsage } from '@tucaken/ai';
 
 // =============================================================================
 // PIPELINE CONTEXT
