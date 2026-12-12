@@ -13,6 +13,7 @@ export type * from './contracts/inputs/project-ontology';
 export type * from './contracts/inputs/repo-activity';
 export type * from './contracts/inputs/stage-prep-evidence';
 export type * from './contracts/inputs/stage-prep-topics';
+export type * from './contracts/inputs/ontology-maintenance';
 export type * from './contracts/inputs/IVectorStore';
 export type * from './contracts/inputs/skill-vector';
 export type * from './contracts/inputs/vector-search';
