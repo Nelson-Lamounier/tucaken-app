@@ -9,11 +9,23 @@
     ]
   },
   "references": [
-    { "path": "../../packages/ai-shared" }
+    {
+      "path": "../../packages/platform"
+    },
+    {
+      "path": "../../packages/ai-shared"
+    },
+    {
+      "path": "../../db"
+    }
   ],
   "include": [
     "src/**/*.ts",
     "src/**/*.json"
   ],
-  "exclude": ["node_modules", "dist", "**/*.test.ts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts"
+  ]
 }

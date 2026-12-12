@@ -100,11 +100,11 @@ stack-up:
 
 # Stop the local stack, keeping its data
 stack-down:
-    {{stack_compose}} down
+    {{stack_compose}} --profile tools down
 
 # Stop the local stack, DELETE its data (db, buckets, auth accounts), restart
 stack-reset:
-    {{stack_compose}} down -v
+    {{stack_compose}} --profile tools down -v
     just stack-up
 
 # Re-run the migrations against the local database
@@ -114,6 +114,20 @@ stack-migrate:
 # psql into the local database
 stack-psql:
     {{stack_compose}} exec postgres psql -U postgres -d tucaken
+
+# Open the local database in the browser (pgweb, read-only; login tucaken / tucaken-local)
+stack-db-ui:
+    {{stack_compose}} --profile tools up -d db-ui
+    open http://localhost:8081
+
+# Open pgAdmin 4 in the browser (login admin@tucaken.dev / tucaken-local)
+stack-pgadmin:
+    {{stack_compose}} --profile tools up -d pgadmin
+    open http://localhost:5050
+
+# Run @tucaken/db integration tests against the local stack (needs stack-up)
+db-it:
+    yarn workspace @tucaken/db test:integration
 
 # Follow logs from every local-stack service
 stack-logs:

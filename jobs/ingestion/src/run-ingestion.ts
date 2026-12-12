@@ -980,14 +980,6 @@ async function main(): Promise<void> {
         unifiedIngestion: unified,
     }, 'starting');
 
-    const rdsConfig = {
-        host:     env.pg.host,
-        port:     env.pg.port,
-        database: env.pg.database,
-        user:     env.pg.user,
-        password: env.pg.password,
-    };
-
     const pgPool = new Pool({
         host:     env.pg.host,
         port:     env.pg.port,
@@ -1003,7 +995,11 @@ async function main(): Promise<void> {
         // ~46% failed this way (db_errors=0 — not the server, the client pool). Sized
         // to concurrency + headroom for the cost/cache writes; one ingestion Job runs
         // at a time, well under the instance max_connections.
-        max:      16,
+        // 26 = the previous 16 + the two 5-connection pools RdsSyncStateRepository and
+        // RdsVectorStore used to build for themselves: they now share this pool, so the
+        // job keeps the same connection capacity in ONE pool with one owner. Re-size it
+        // against the Cloud SQL connection budget, not here.
+        max:      26,
     });
 
     // Classify the run for sync/resync metrics: 'initial' (repo never embedded),
@@ -1030,7 +1026,7 @@ async function main(): Promise<void> {
     // with the chunk line ranges). Fail-safe: a resolve error leaves it null
     // and chunks persist without the stamp — never blocks ingestion.
     const commitSha = await repoAdapter.getHeadCommitSha(env.repoFullName).catch(() => null);
-    const syncState    = new RdsSyncStateRepository(rdsConfig, githubRepoId);
+    const syncState    = new RdsSyncStateRepository(pgPool, githubRepoId);
 
     // Rename self-heal — BEFORE any object captures repoFullName and before the
     // first GitHub fetch. If the dispatcher supplied GITHUB_REPO_ID and the repo
@@ -1130,7 +1126,7 @@ async function main(): Promise<void> {
         embedding_dim:   embedder.dimension,
         ...(enricher ? { enrichment_model: enricher.modelId } : {}),
     };
-    const vectorStore = new RdsVectorStore(rdsConfig, undefined, githubRepoId, commitSha, lineage);
+    const vectorStore = new RdsVectorStore(pgPool, githubRepoId, commitSha, lineage);
 
     // In defer mode the pipeline gets no inline enricher; `enricher` above is
     // reused by the post-completion re-enrich pass.
@@ -1459,7 +1455,7 @@ async function main(): Promise<void> {
         // Flush buffered ontology-gap control data on the same shared pool, before close.
         await withTimeout(enricher?.flushGaps?.() ?? Promise.resolve(), 5_000, 'gap-flush').catch(() => { /* non-fatal */ });
         await withTimeout(
-            Promise.allSettled([vectorStore.end(), syncState.end(), pgPool.end()]),
+            Promise.allSettled([pgPool.end()]),
             10_000, 'db-pools',
         );
         // Group by repoFullName so dashboards show "last run per repo".

@@ -16,7 +16,7 @@ import {
   GetDocumentTextDetectionCommand,
   type Block,
 } from '@aws-sdk/client-textract';
-import { jobLogger } from '@tucaken/ai-shared';
+import { jobLogger } from '@tucaken/platform';
 
 const log = jobLogger();
 

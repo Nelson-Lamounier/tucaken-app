@@ -3,6 +3,8 @@ import eslint from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import globals from 'globals';
 
+import { boundaryConfigs } from './eslint.boundaries.mjs';
+
 export default tseslint.config(
   {
     ignores: [
@@ -18,6 +20,9 @@ export default tseslint.config(
       // root lints applications/** + bin/** only to avoid double-linting and
       // cross-config "unknown rule" errors on per-file disable comments.
       'infra/**',
+      // Boundary fixtures are deliberately invalid; scripts/check-boundaries.sh
+      // lints them on purpose with --no-ignore.
+      '**/lint-fixtures/**',
     ],
   },
   eslint.configs.recommended,
@@ -34,6 +39,9 @@ export default tseslint.config(
       'no-unused-vars':                              'off',
     },
   },
+  // Package boundaries (platform / db / ai); also enforced on their own,
+  // blocking, by scripts/check-boundaries.sh.
+  ...boundaryConfigs,
   // CommonJS config files (jest, etc.) legitimately use require() and are not ESM.
   {
     files: ['**/*.cjs', '**/jest.config.js', '**/jest.config.cjs'],

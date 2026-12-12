@@ -4,7 +4,7 @@
  *
  * Why a separate module:
  *  - Counters/Histograms are needed in multiple files (run-import.ts,
- *    parsers/pdf.ts, bedrock/enrich-role.ts). Defining them at the
+ *    parsers/pdf.ts, ai/outputs/agents/enrich-role.ts). Defining them at the
  *    top-level of run-import.ts means imported modules can't reach them.
  *  - Lazy accessors resolve the bootstrap registry from globalThis at
  *    first call site, so modules that import this file before

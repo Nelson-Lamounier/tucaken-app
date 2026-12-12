@@ -21,6 +21,21 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "paths": {
+      "@tucaken/platform": [
+        "./packages/platform/src/index.ts"
+      ],
+      "@tucaken/db": [
+        "./db/src/index.ts"
+      ],
+      "@tucaken/db/contracts": [
+        "./db/src/contracts.ts"
+      ],
+      "@tucaken/db/domain/*": [
+        "./db/src/domain/*"
+      ],
+      "@tucaken/ai": [
+        "./packages/ai/src/index.ts"
+      ],
       "@tucaken/ai-shared": [
         "./packages/ai-shared/src/index.ts"
       ]
@@ -28,6 +43,15 @@
   },
   "files": [],
   "references": [
+    {
+      "path": "packages/platform"
+    },
+    {
+      "path": "db"
+    },
+    {
+      "path": "packages/ai"
+    },
     {
       "path": "packages/ai-shared"
     },

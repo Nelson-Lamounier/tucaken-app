@@ -94,6 +94,9 @@ jobs:
               - 'tsconfig.workers.json'
               - 'tsconfig.workers.base.json'
               - 'eslint.workers.config.mjs'
+              - 'eslint.boundaries.mjs'
+              - 'eslint.boundaries.config.mjs'
+              - 'scripts/check-boundaries.sh'
               - 'jest.config.base.cjs'
               - 'deploy/local/**'
             portfolio:
@@ -276,6 +279,8 @@ jobs:
       - run: yarn build:workers
       - run: yarn workspace @tucaken/public-api typecheck
       - run: yarn workspace @tucaken/db typecheck
+      - name: Package boundaries (platform / db / ai)
+        run: bash scripts/check-boundaries.sh
 
   workers-test:
     name: Workers Tests (${{ matrix.workspace }})
@@ -287,6 +292,8 @@ jobs:
       fail-fast: false
       matrix:
         workspace:
+          - platform
+          - ai
           - ai-shared
           - job-strategist
           - ingestion
@@ -388,12 +395,20 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
       - name: Smoke test shared-package resolution
-        if: matrix.image != 'db'
         env:
           IMAGE: tucaken/${{ matrix.image }}:ci
+          DOCKERFILE: ${{ matrix.dockerfile }}
+        # Every workspace package the image ships must resolve at runtime; a
+        # missing COPY of packages/<name> only fails here, not at build. The
+        # list is derived from the runtime stage's package.json COPYs, so it
+        # follows each image as jobs drop @tucaken/ai-shared.
         run: |
-          docker run --rm --entrypoint node "$IMAGE" \
-            -e "import('@tucaken/ai-shared').then(() => console.log('ai-shared resolved'))"
+          MODULES=$(grep -oE 'COPY --from=builder .*/app/(packages/[a-z0-9-]+|db)/package\.json' "$DOCKERFILE" \
+            | grep -oE '(packages/[a-z0-9-]+|db)/package\.json' | sort -u \
+            | xargs -I{} jq -r .name {} | tr '\n' ' ' | sed 's/ $//')
+          test -n "$MODULES" || { echo "no workspace packages found in $DOCKERFILE"; exit 1; }
+          docker run --rm --entrypoint node -e MODULES="$MODULES" "$IMAGE" \
+            -e "Promise.all(process.env.MODULES.split(' ').map((m) => import(m))).then(() => console.log('resolved:', process.env.MODULES))"
 
   # ── Portfolio: apps/portfolio (Next.js) ──────────────────────────────────
   portfolio:
