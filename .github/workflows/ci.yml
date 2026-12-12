@@ -397,10 +397,16 @@ jobs:
       - name: Smoke test shared-package resolution
         env:
           IMAGE: tucaken/${{ matrix.image }}:ci
-          # Every workspace package the image ships must resolve at runtime;
-          # a missing COPY of packages/<name> only fails here, not at build.
-          MODULES: ${{ matrix.image == 'db' && '@tucaken/platform @tucaken/db' || '@tucaken/platform @tucaken/db @tucaken/ai @tucaken/ai-shared' }}
+          DOCKERFILE: ${{ matrix.dockerfile }}
+        # Every workspace package the image ships must resolve at runtime; a
+        # missing COPY of packages/<name> only fails here, not at build. The
+        # list is derived from the runtime stage's package.json COPYs, so it
+        # follows each image as jobs drop @tucaken/ai-shared.
         run: |
+          MODULES=$(grep -oE 'COPY --from=builder .*/app/(packages/[a-z0-9-]+|db)/package\.json' "$DOCKERFILE" \
+            | grep -oE '(packages/[a-z0-9-]+|db)/package\.json' | sort -u \
+            | xargs -I{} jq -r .name {} | tr '\n' ' ' | sed 's/ $//')
+          test -n "$MODULES" || { echo "no workspace packages found in $DOCKERFILE"; exit 1; }
           docker run --rm --entrypoint node -e MODULES="$MODULES" "$IMAGE" \
             -e "Promise.all(process.env.MODULES.split(' ').map((m) => import(m))).then(() => console.log('resolved:', process.env.MODULES))"
 

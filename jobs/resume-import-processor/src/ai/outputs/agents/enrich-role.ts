@@ -18,9 +18,10 @@
  */
 import { z } from 'zod';
 import type { Logger } from 'pino';
-import { PiiScrubber, jobLogger, runAgent } from '@tucaken/ai-shared';
-import type { AgentConfig, BasePipelineContext } from '@tucaken/ai-shared';
-import type { WebSearchTool } from '../tools/tavily.js';
+import { runAgent } from '@tucaken/ai';
+import type { AgentConfig, BasePipelineContext } from '@tucaken/ai';
+import { PiiScrubber, jobLogger } from '@tucaken/platform';
+import type { WebSearchTool } from '../../../tools/tavily.js';
 import type { ResumeExperience } from './extract-career.js';
 
 const piiScrubber = new PiiScrubber();
@@ -100,7 +101,7 @@ export async function enrichRole(
   // one JSON object per line so Loki's `| json` pipeline never drops these.
   const log = logger ?? jobLogger();
 
-  const { tavilyDurationSeconds, bedrockDurationSeconds } = await import('../metrics.js');
+  const { tavilyDurationSeconds, bedrockDurationSeconds } = await import('../../../metrics.js');
   const t = piiScrubber.scrub(experience.title).redacted;
   const c = piiScrubber.scrub(experience.company).redacted;
   const query = `${t} responsibilities ${c} job description`;

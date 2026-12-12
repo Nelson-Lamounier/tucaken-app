@@ -21,8 +21,8 @@ const mockRunAgent = jest.fn(async (opts: any) => {
 
 const groundingVerifyMock = jest.fn<(...args: unknown[]) => Promise<unknown>>();
 
-jest.mock('@tucaken/ai-shared', () => ({
-  ...jest.requireActual<object>('@tucaken/ai-shared'),
+jest.mock('@tucaken/ai', () => ({
+  ...jest.requireActual<object>('@tucaken/ai'),
   runAgent: (opts: unknown) => mockRunAgent(opts),
   BedrockGroundingVerifier: jest.fn().mockImplementation(() => ({
     verify: groundingVerifyMock,

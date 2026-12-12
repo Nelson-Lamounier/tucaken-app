@@ -15,38 +15,20 @@
  *   achievement              — one chunk per highlights[] bullet
  */
 import crypto from 'node:crypto';
-import {
-  BedrockRuntimeClient,
-  InvokeModelCommand,
-} from '@aws-sdk/client-bedrock-runtime';
-import type { Pool } from 'pg';
-import type { ResumeExperience } from './bedrock/extract-career.js';
-import type { EnrichedRoleData } from './bedrock/enrich-role.js';
-import { recordBedrockCost, PiiScrubber, jobLogger } from '@tucaken/ai-shared';
+import { bookUsage, TITAN_TEXT_EMBED_MODEL_ID, type TextEmbedder, type UsageLedger } from '@tucaken/ai';
+import type { IExperienceEmbeddingRepository } from '@tucaken/db/contracts';
+import { PiiScrubber, jobLogger } from '@tucaken/platform';
+import type { ResumeExperience } from '../outputs/agents/extract-career.js';
+import type { EnrichedRoleData } from '../outputs/agents/enrich-role.js';
 
 const piiScrubber = new PiiScrubber();
 const log = jobLogger();
 
-const TITAN_MODEL_ID = 'amazon.titan-embed-text-v2:0';
-const EMBEDDING_DIM  = parseInt(process.env['EMBEDDING_DIMENSION'] ?? '1024', 10);
-
-async function embedText(client: BedrockRuntimeClient, text: string): Promise<{ embedding: number[]; inputTokens: number }> {
-  const command = new InvokeModelCommand({
-    modelId:     TITAN_MODEL_ID,
-    contentType: 'application/json',
-    accept:      'application/json',
-    body: Buffer.from(JSON.stringify({
-      inputText:  text,
-      dimensions: EMBEDDING_DIM,
-      normalize:  true,
-    })),
-  });
-  const response = await client.send(command);
-  const parsed   = JSON.parse(Buffer.from(response.body).toString('utf-8'));
-  return {
-    embedding:   parsed.embedding as number[],
-    inputTokens: parsed.inputTextTokenCount ?? 0,
-  };
+/** What writing an entry's embeddings needs: the store, the usage ledger, the embedder. */
+export interface EmbedDeps {
+  readonly embeddings: IExperienceEmbeddingRepository;
+  readonly usage:      UsageLedger;
+  readonly embedText:  TextEmbedder;
 }
 
 interface EmbedChunk {
@@ -115,16 +97,14 @@ function buildChunks(
  * Returns the number of rows inserted.
  */
 export async function embedAndPersistEntry(
-  pool: Pool,
-  bedrockRegion: string,
+  deps: EmbedDeps,
   userId: string,
   careerEntryId: string,
   experience: ResumeExperience,
   enriched: EnrichedRoleData | null,
   importId: string,
 ): Promise<number> {
-  const { embedDurationSeconds, persistDurationSeconds } = await import('./metrics.js');
-  const client = new BedrockRuntimeClient({ region: bedrockRegion });
+  const { embedDurationSeconds, persistDurationSeconds } = await import('../../metrics.js');
   const chunks = buildChunks(experience, enriched);
   let inserted = 0;
 
@@ -132,20 +112,15 @@ export async function embedAndPersistEntry(
     const contentHash = crypto.createHash('sha256').update(chunk.content).digest('hex');
 
     // Skip if identical chunk already exists (idempotent re-runs)
-    const exists = await pool.query<{ id: string }>(
-      `SELECT id FROM experience_embeddings
-        WHERE career_entry_id = $1::uuid AND content_hash = $2`,
-      [careerEntryId, contentHash],
-    );
-    if (exists.rows[0]) continue;
+    if (await deps.embeddings.hasChunk(careerEntryId, contentHash)) continue;
 
     const stopEmbed = embedDurationSeconds().startTimer();
-    const { embedding, inputTokens } = await embedText(client, chunk.content);
+    const { embedding, inputTokens } = await deps.embedText(chunk.content);
     stopEmbed();
 
-    await recordBedrockCost(pool, {
+    await bookUsage(deps.usage, {
       userId,
-      modelId:      TITAN_MODEL_ID,
+      modelId:      TITAN_TEXT_EMBED_MODEL_ID,
       pipeline:     'resume-import',
       inputTokens,
       outputTokens: 0,
@@ -154,20 +129,15 @@ export async function embedAndPersistEntry(
       'cost record failed (non-fatal)'));
 
     const stopInsert = persistDurationSeconds().startTimer({ op: 'insert_embedding' });
-    await pool.query(
-      `INSERT INTO experience_embeddings
-             (user_id, career_entry_id, chunk_type, content, content_hash, embedding, metadata)
-       VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6::vector, $7)`,
-      [
-        userId,
-        careerEntryId,
-        chunk.chunkType,
-        chunk.content,
-        contentHash,
-        JSON.stringify(embedding),
-        JSON.stringify(chunk.metadata),
-      ],
-    );
+    await deps.embeddings.insert({
+      userId,
+      careerEntryId,
+      chunkType: chunk.chunkType,
+      content:   chunk.content,
+      contentHash,
+      embedding,
+      metadata:  chunk.metadata,
+    });
     stopInsert();
     inserted++;
   }

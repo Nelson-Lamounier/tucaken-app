@@ -20,6 +20,7 @@ export * from './inputs/chunking/tier1-skill-rules';
 export * from './inputs/diagnostic/computeUserDiagnostic';
 export * from './inputs/embedding/IEmbeddingProvider';
 export * from './inputs/embedding/TitanEmbeddingProvider';
+export * from './inputs/embedding/titan-text-embedder';
 export * from './inputs/enrichment/BedrockBatchEnrich';
 export * from './inputs/enrichment/BedrockChunkEnricher';
 export * from './inputs/enrichment/canonicalVocabExtraction';
