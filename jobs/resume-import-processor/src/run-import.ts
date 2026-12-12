@@ -13,30 +13,21 @@
  *   Step 4 — Persist career entries → mark import 'ready_for_review'
  *             (admin-api status polling returns success here; the pod exits)
  *
+ * This file is the composition root: env, pool, repositories, observability.
+ * The pipeline itself is `runImportResume` (controllers/import-resume.controller.ts).
+ *
  * Exit codes:
  *   0 — extraction succeeded, status is ready_for_review
  *   1 — fatal error before any data was written
  */
 import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
-import { Pool } from 'pg';
 import { Counter, Histogram } from 'prom-client';
-import { bootstrapK8sObservability, pushFinalMetrics, recordBedrockCost, PiiScrubber } from '@tucaken/ai-shared';
-import {
-  careerEntriesTotal,
-  seedZeroSeries as seedSubStepSeries,
-} from './metrics.js';
+import { bootstrapK8sObservability, pushFinalMetrics, PiiScrubber } from '@tucaken/platform';
+import { seedZeroSeries as seedSubStepSeries } from './metrics.js';
 import { trace, context, SpanStatusCode } from '@opentelemetry/api';
 import { parseEnv } from './env.js';
-import { extractTextFromPdf } from './parsers/pdf.js';
-import { extractTextFromDocx } from './parsers/docx.js';
-import { extractCareerData } from './ai/outputs/agents/extract-career.js';
-import type { ExtractedCareerData } from './ai/outputs/agents/extract-career.js';
-import { TavilySearchTool, NoOpSearchTool } from './tools/tavily.js';
-import { CachedSearchTool } from './tools/tavily-cache.js';
-import { fanOutRoleSearches, type FanoutRole } from './tools/tavily-fanout.js';
-import { generateGapAnalysis, type GapAnalysisRole } from './ai/outputs/agents/gap-analysis.js';
-import { embedBaselineEntries } from './ai/inputs/baseline-embed.js';
-import { persistCareerEntries } from './views/career-entries.js';
+import { buildJobDeps, createJobPool } from './composition.js';
+import { runImportResume } from './controllers/import-resume.controller.js';
 
 const piiScrubber = new PiiScrubber();
 
@@ -99,56 +90,6 @@ async function fetchFileFromS3(
   return Buffer.concat(chunks);
 }
 
-async function updateImportStatus(
-  pool: Pool,
-  importId: string,
-  status: string,
-  currentStep: string,
-  extras?: Record<string, unknown>,
-): Promise<void> {
-  const setParts = ['status = $1', 'current_step = $2', 'updated_at = NOW()'];
-  const values: unknown[] = [status, currentStep];
-  let idx = 3;
-
-  if (extras?.rawExtractedText !== undefined) {
-    setParts.push(`raw_extracted_text = $${idx++}`);
-    values.push(extras.rawExtractedText);
-  }
-  if (extras?.extractionMethod !== undefined) {
-    setParts.push(`extraction_method = $${idx++}`);
-    values.push(extras.extractionMethod);
-  }
-  if (extras?.careerEntriesCreated !== undefined) {
-    setParts.push(`career_entries_created = $${idx++}`);
-    values.push(extras.careerEntriesCreated);
-  }
-  if (extras?.embeddingsCreatedCount !== undefined) {
-    setParts.push(`embeddings_created_count = $${idx++}`);
-    values.push(extras.embeddingsCreatedCount);
-  }
-  if (extras?.completedAt !== undefined) {
-    setParts.push(`completed_at = $${idx++}`);
-    values.push(extras.completedAt);
-  }
-  if (extras?.errorCode !== undefined) {
-    setParts.push(`error_code = $${idx++}`);
-    values.push(extras.errorCode);
-  }
-  if (extras?.errorDetails !== undefined) {
-    setParts.push(`error_details = $${idx++}`);
-    values.push(piiScrubber.scrub(JSON.stringify(extras.errorDetails)).redacted);
-  }
-
-  values.push(importId);
-  const { persistDurationSeconds } = await import('./metrics.js');
-  const stop = persistDurationSeconds().startTimer({ op: 'update_status' });
-  await pool.query(
-    `UPDATE resume_imports SET ${setParts.join(', ')} WHERE id = $${idx}::uuid`,
-    values,
-  );
-  stop();
-}
-
 async function main(): Promise<void> {
   const env = parseEnv();
   const jobStart = process.hrtime.bigint();
@@ -162,17 +103,12 @@ async function main(): Promise<void> {
     contentType: env.contentType,
   }, 'starting');
 
-  const pool = new Pool({
-    host:               env.pg.host,
-    port:               env.pg.port,
-    database:           env.pg.database,
-    user:               env.pg.user,
-    password:           env.pg.password,
-    max:                5,
-    idleTimeoutMillis:  30_000,
-    ssl:                false,
+  const pool = createJobPool(env.pg, 'resume-import-processor');
+  const deps = buildJobDeps(pool, {
+    // Baseline embeddings use the job's Bedrock region, as before.
+    embedRegion:  process.env['AWS_REGION'] ?? process.env['BEDROCK_REGION'] ?? 'eu-west-1',
+    tavilyApiKey: env.tavilyApiKey,
   });
-
   const s3 = new S3Client({ region: env.awsRegion });
 
   const rootSpan = tracer.startSpan('resume_import.pipeline', {
@@ -184,174 +120,19 @@ async function main(): Promise<void> {
 
   try {
     await context.with(trace.setSpan(obs.parentContext, rootSpan), async () => {
-
-      // ── Step 1: fetch file from S3 ────────────────────────────────────────
-      let fileBuffer!: Buffer;
-      await tracer.startActiveSpan('resume_import.fetch', async (span) => {
-        try {
-          await updateImportStatus(pool, env.importId, 'parsing', 'Downloading resume file');
-          fileBuffer = await fetchFileFromS3(s3, env.assetsBucketName, env.s3Key);
-          span.setAttribute('s3.key', env.s3Key);
-        } catch (err) {
-          span.recordException(err instanceof Error ? err : new Error(String(err)));
-          span.setStatus({ code: SpanStatusCode.ERROR, message: String(err) });
-          throw err;
-        } finally { span.end(); }
+      await runImportResume({
+        ...deps,
+        fetchResume: () => fetchFileFromS3(s3, env.assetsBucketName, env.s3Key),
+        stepTimer:   (step) => stepDurationSeconds.startTimer({ step }),
+        log,
+      }, {
+        importId:         env.importId,
+        userId:           env.userId,
+        s3Key:            env.s3Key,
+        contentType:      env.contentType,
+        assetsBucketName: env.assetsBucketName,
+        awsRegion:        env.awsRegion,
       });
-
-      // ── Step 2: parse text ────────────────────────────────────────────────
-      let rawText = '';
-      let extractionMethod = '';
-      await tracer.startActiveSpan('resume_import.parse', async (span) => {
-        const stopStep = stepDurationSeconds.startTimer({ step: 'parse' });
-        try {
-          if (env.contentType === 'application/pdf') {
-            const result     = await extractTextFromPdf(fileBuffer, env.s3Key, env.assetsBucketName, env.awsRegion);
-            rawText          = result.text;
-            extractionMethod = result.method;
-          } else {
-            rawText          = await extractTextFromDocx(fileBuffer);
-            extractionMethod = 'mammoth';
-          }
-          span.setAttributes({ 'parse.chars': rawText.length, 'parse.method': extractionMethod });
-        } catch (err) {
-          span.recordException(err instanceof Error ? err : new Error(String(err)));
-          span.setStatus({ code: SpanStatusCode.ERROR, message: String(err) });
-          throw err;
-        } finally { stopStep(); span.end(); }
-      });
-
-      // ── Step 3: Bedrock structured extraction ─────────────────────────────
-      let extracted!: ExtractedCareerData;
-      await tracer.startActiveSpan('resume_import.extract_roles', async (span) => {
-        const stopStep = stepDurationSeconds.startTimer({ step: 'extract' });
-        try {
-          await updateImportStatus(pool, env.importId, 'extracting_career', 'Extracting career data', {
-            rawExtractedText: rawText,
-            extractionMethod,
-          });
-          const extractionResult = await extractCareerData(rawText, env.awsRegion);
-          extracted = extractionResult.data;
-          await recordBedrockCost(pool, {
-            userId:      env.userId,
-            modelId:     process.env['EXTRACTION_MODEL_ID'] ?? 'eu.anthropic.claude-haiku-4-5-20251001-v1:0',
-            pipeline:    'resume-import',
-            inputTokens:  extractionResult.inputTokens,
-            outputTokens: extractionResult.outputTokens,
-            importId:    env.importId,
-          }).catch((err) => log.warn({ err }, '[cost] extract-career cost record failed (non-fatal)'));
-          span.setAttributes({
-            'roles.count':     extracted.experience.length,
-            'education.count': extracted.education.length,
-          });
-          careerEntriesTotal().inc({ type: 'experience' }, extracted.experience.length);
-          careerEntriesTotal().inc({ type: 'education' },  extracted.education.length);
-        } catch (err) {
-          span.recordException(err instanceof Error ? err : new Error(String(err)));
-          span.setStatus({ code: SpanStatusCode.ERROR, message: String(err) });
-          throw err;
-        } finally { stopStep(); span.end(); }
-      });
-
-      // ── Step 4: persist career entries ───────────────────────────────────
-      let experienceIds!: string[];
-      await tracer.startActiveSpan('resume_import.save_entries', async (span) => {
-        const stopStep = stepDurationSeconds.startTimer({ step: 'persist' });
-        try {
-          experienceIds = await persistCareerEntries(pool, env.userId, env.importId, extracted);
-          await updateImportStatus(pool, env.importId, 'analyzing', 'Analyzing your experience', {
-            careerEntriesCreated: experienceIds,
-          });
-          span.setAttribute('entries.saved', experienceIds.length);
-        } catch (err) {
-          span.recordException(err instanceof Error ? err : new Error(String(err)));
-          span.setStatus({ code: SpanStatusCode.ERROR, message: String(err) });
-          throw err;
-        } finally { stopStep(); span.end(); }
-      });
-
-      // ── Step 4b: baseline embeddings ─────────────────────────────────────
-      // Career data is retrievable immediately after import, not only once the
-      // user confirms enrichment. Non-fatal — a failed embed must not prevent
-      // the import reaching ready_for_review.
-      await tracer.startActiveSpan('resume_import.baseline_embed', async (span) => {
-        try {
-          const region = process.env['AWS_REGION'] ?? process.env['BEDROCK_REGION'] ?? 'eu-west-1';
-          const baseEmbeds = await embedBaselineEntries(
-            pool, region, env.userId, env.importId, experienceIds, extracted.experience,
-          );
-          span.setAttribute('baseline_embeds.count', baseEmbeds);
-        } catch (err) {
-          // embedBaselineEntries already logs per-entry failures; this catches
-          // any unexpected throw from the helper itself.
-          span.recordException(err instanceof Error ? err : new Error(String(err)));
-          span.setStatus({ code: SpanStatusCode.ERROR, message: String(err) });
-          log.warn({ err }, 'baseline embed step failed (non-fatal)');
-        } finally { span.end(); }
-      });
-
-      // ── Step 5: gap analysis (fan-out → Bedrock → persist report) ────────
-      // Non-fatal: any failure here leaves gap_report NULL and the import
-      // still reaches ready_for_review — the review screen must work without
-      // a report. The fan-out caps to the most-recent roles; the count of
-      // skipped roles is surfaced in the report's freeTierLimit.
-      await tracer.startActiveSpan('resume_import.gap_analysis', async (span) => {
-        try {
-          const searchTool = env.tavilyApiKey
-            ? new CachedSearchTool(new TavilySearchTool(env.tavilyApiKey), pool)
-            : new NoOpSearchTool();
-
-          const fanoutRoles: FanoutRole[] = extracted.experience.map((exp, i) => ({
-            roleId:  experienceIds[i]!,
-            company: exp.company,
-            title:   exp.title,
-            period:  exp.period,
-          }));
-
-          const { outcomes } = await fanOutRoleSearches(fanoutRoles, searchTool, log);
-          const ctxByRole = new Map(
-            outcomes.map((o) => [o.roleId, o.status === 'ok' ? o.results : null]),
-          );
-          const rolesSkipped = outcomes.filter((o) => o.status === 'skipped_budget').length;
-
-          const gapRoles: GapAnalysisRole[] = extracted.experience.map((exp, i) => ({
-            roleId:        experienceIds[i]!,
-            experience:    exp,
-            publicContext: ctxByRole.get(experienceIds[i]!) ?? null,
-          }));
-
-          const gap = await generateGapAnalysis(gapRoles, rolesSkipped, env.awsRegion);
-          await recordBedrockCost(pool, {
-            userId:       env.userId,
-            modelId:      process.env['GAP_ANALYSIS_MODEL_ID'] ?? 'eu.anthropic.claude-haiku-4-5-20251001-v1:0',
-            pipeline:     'resume-import',
-            inputTokens:  gap.inputTokens,
-            outputTokens: gap.outputTokens,
-            importId:     env.importId,
-          }).catch((err) => log.warn({ err }, '[cost] gap-analysis cost record failed (non-fatal)'));
-
-          await pool.query(
-            `UPDATE resume_imports
-                SET gap_report = $1::jsonb,
-                    gap_report_generated_at = NOW(),
-                    updated_at = NOW()
-              WHERE id = $2::uuid`,
-            [JSON.stringify({ report: gap.data, groundingMetadata: gap.groundingMetadata ?? [], verifiedAt: new Date().toISOString() }), env.importId],
-          );
-          span.setAttribute('gap.roles', gap.data.perRole.length);
-        } catch (err) {
-          // Non-fatal — log and continue to ready_for_review without a report.
-          span.recordException(err instanceof Error ? err : new Error(String(err)));
-          span.setStatus({ code: SpanStatusCode.ERROR, message: String(err) });
-          log.warn({ err }, 'gap analysis failed (non-fatal) — review will render without a report');
-        } finally { span.end(); }
-      });
-
-      // Pipeline ends here. Enrichment + embeddings are deferred to the
-      // resume-enrichment Job, dispatched by admin-api only after the user
-      // reviews and confirms their extracted career history.
-      await updateImportStatus(pool, env.importId, 'ready_for_review', 'Career data extracted');
-      log.info({ entries: experienceIds.length }, 'ready_for_review');
       outcome = 'success';
 
       await pool.end();
@@ -362,14 +143,10 @@ async function main(): Promise<void> {
     rootSpan.recordException(err instanceof Error ? err : new Error(String(err)));
     rootSpan.setStatus({ code: SpanStatusCode.ERROR, message: String(err) });
     log.error({ err }, 'fatal error');
-    await pool.query(
-      `UPDATE resume_imports
-          SET status = 'failed',
-              error_code = 'PIPELINE_ERROR',
-              error_details = $1,
-              completed_at = NOW()
-        WHERE id = $2::uuid`,
-      [JSON.stringify({ message: piiScrubber.scrub((err as Error).message).redacted }), env.importId],
+    await deps.imports.markFailed(
+      env.importId,
+      'PIPELINE_ERROR',
+      JSON.stringify({ message: piiScrubber.scrub((err as Error).message).redacted }),
     ).catch(() => {}); // best-effort — don't mask the original error
     await pool.end().catch(() => {});
   } finally {

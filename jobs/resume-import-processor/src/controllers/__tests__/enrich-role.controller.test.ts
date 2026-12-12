@@ -2,13 +2,13 @@ import { describe, it, expect, jest, beforeEach } from '@jest/globals';
 
 const mockEnrichRole         = jest.fn();
 const mockEmbedAndPersist    = jest.fn();
-const mockRecordBedrockCost  = jest.fn();
+const mockBookUsage          = jest.fn();
 
 jest.mock('../../ai/outputs/agents/enrich-role.js', () => ({ enrichRole: mockEnrichRole }));
 jest.mock('../../ai/inputs/embed.js', () => ({ embedAndPersistEntry: mockEmbedAndPersist }));
-jest.mock('@tucaken/ai-shared', () => ({ recordBedrockCost: mockRecordBedrockCost }));
+jest.mock('@tucaken/ai', () => ({ bookUsage: mockBookUsage }));
 
-import { enrichAndEmbedRole, countEnrichedEntries } from '../enrich-role.controller.js';
+import { enrichAndEmbedRole } from '../enrich-role.controller.js';
 import type { ResumeExperience } from '../../ai/outputs/agents/extract-career.js';
 
 const EXP: ResumeExperience = {
@@ -28,38 +28,30 @@ const ENRICHED = {
   careerLevel: 'senior' as const,
 };
 
-interface FakePool {
-  query: jest.Mock;
-}
-
-function makePool(countValue = '0'): FakePool {
-  const query = jest.fn(async (sql: unknown) => {
-    if (String(sql).includes('COUNT(*)')) return { rows: [{ count: countValue }] };
-    return { rows: [] };
-  }) as jest.Mock;
-  return { query };
-}
-
 const log = { info: jest.fn(), warn: jest.fn() };
 
-function statusWrites(pool: FakePool): string[] {
-  return pool.query.mock.calls
-    .map((c) => String(c[0]))
-    // UPDATE-only: the free-tier COUNT query also contains
-    // "enrichment_status = 'complete'" in its WHERE and must not be counted.
-    .filter((s) => s.includes('UPDATE user_career_history') && s.includes('SET enrichment_status ='))
-    .map((s) => {
-      if (s.includes("'failed'"))   return 'failed';
-      if (s.includes("'complete'")) return 'complete';
-      if (s.includes("'enriching'")) return 'enriching';
-      if (s.includes('free_tier_limit')) return 'skipped:free_tier';
-      if (s.includes('no_search_results')) return 'skipped:no_results';
-      return 'other';
-    });
+/** Fake career repository that records each enrichment status write in order. */
+function makeCareers(enrichedCount = 0) {
+  const writes: string[] = [];
+  const careers = {
+    countEnrichedExperience: jest.fn(async () => enrichedCount),
+    markEnrichmentSkipped:   jest.fn(async (_id: string, reason: string) => {
+      writes.push(reason === 'free_tier_limit' ? 'skipped:free_tier' : 'skipped:no_results');
+    }),
+    markEnriching:          jest.fn(async () => { writes.push('enriching'); }),
+    markEnrichmentFailed:   jest.fn(async () => { writes.push('failed'); }),
+    markEnrichmentComplete: jest.fn(async () => { writes.push('complete'); }),
+  };
+  return { careers, writes };
 }
 
-const baseArgs = (pool: FakePool) => ({
-  pool: pool as never,
+const USAGE = {} as never;
+const EMBED = { tag: 'embed-deps' } as never;
+
+const baseArgs = (careers: ReturnType<typeof makeCareers>['careers']) => ({
+  careers: careers as never,
+  usage: USAGE,
+  embed: EMBED,
   region: 'eu-west-1',
   userId: 'u1',
   importId: 'imp1',
@@ -70,77 +62,64 @@ const baseArgs = (pool: FakePool) => ({
   roleIndex: 0,
 });
 
-describe('countEnrichedEntries', () => {
-  it('parses the COUNT result', async () => {
-    const pool = makePool('7');
-    expect(await countEnrichedEntries(pool as never, 'u1')).toBe(7);
-  });
-  it('defaults to 0 when no row', async () => {
-    const pool = { query: jest.fn(async () => ({ rows: [] })) } as FakePool;
-    expect(await countEnrichedEntries(pool as never, 'u1')).toBe(0);
-  });
-});
-
 describe('enrichAndEmbedRole', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockEmbedAndPersist.mockResolvedValue(3 as never);
-    // enrichment.ts calls recordBedrockCost(...).catch(...) — the mock must
+    // the controller calls bookUsage(...).catch(...) — the mock must
     // return a promise or the .catch() throws synchronously.
-    mockRecordBedrockCost.mockResolvedValue(undefined as never);
+    mockBookUsage.mockResolvedValue(undefined as never);
   });
 
   it('skips enrichment when the free-tier cap is reached, still embeds', async () => {
-    const pool = makePool('5'); // >= FREE_TIER_ENRICHMENT_CAP
-    const res = await enrichAndEmbedRole(baseArgs(pool));
+    const { careers, writes } = makeCareers(5); // >= FREE_TIER_ENRICHMENT_CAP
+    const res = await enrichAndEmbedRole(baseArgs(careers));
 
     expect(res.outcome).toBe('skipped');
     expect(res.embeddings).toBe(3);
     expect(mockEnrichRole).not.toHaveBeenCalled();
-    expect(statusWrites(pool)).toContain('skipped:free_tier');
+    expect(writes).toContain('skipped:free_tier');
     // embed called with null enrichment
     expect(mockEmbedAndPersist).toHaveBeenCalledWith(
-      pool, 'eu-west-1', 'u1', 'ce1', EXP, null, 'imp1',
+      EMBED, 'u1', 'ce1', EXP, null, 'imp1',
     );
   });
 
   it('marks complete and embeds enriched data on success', async () => {
-    const pool = makePool('0');
+    const { careers, writes } = makeCareers(0);
     mockEnrichRole.mockResolvedValue({ data: ENRICHED, inputTokens: 100, outputTokens: 50 } as never);
 
-    const res = await enrichAndEmbedRole(baseArgs(pool));
+    const res = await enrichAndEmbedRole(baseArgs(careers));
 
     expect(res.outcome).toBe('success');
     expect(res.embeddings).toBe(3);
-    const writes = statusWrites(pool);
-    expect(writes).toContain('enriching');
+        expect(writes).toContain('enriching');
     expect(writes).toContain('complete');
-    expect(mockRecordBedrockCost).toHaveBeenCalled();
+    expect(mockBookUsage).toHaveBeenCalled();
     expect(mockEmbedAndPersist).toHaveBeenCalledWith(
-      pool, 'eu-west-1', 'u1', 'ce1', EXP, ENRICHED, 'imp1',
+      EMBED, 'u1', 'ce1', EXP, ENRICHED, 'imp1',
     );
   });
 
   it('marks skipped:no_results when enrichRole returns null data', async () => {
-    const pool = makePool('0');
+    const { careers, writes } = makeCareers(0);
     mockEnrichRole.mockResolvedValue({ data: null, inputTokens: 0, outputTokens: 0 } as never);
 
-    const res = await enrichAndEmbedRole(baseArgs(pool));
+    const res = await enrichAndEmbedRole(baseArgs(careers));
 
     expect(res.outcome).toBe('skipped');
-    expect(statusWrites(pool)).toContain('skipped:no_results');
-    expect(mockRecordBedrockCost).not.toHaveBeenCalled();
+    expect(writes).toContain('skipped:no_results');
+    expect(mockBookUsage).not.toHaveBeenCalled();
   });
 
   it('marks failed without a double status write when enrichRole throws', async () => {
-    const pool = makePool('0');
+    const { careers, writes } = makeCareers(0);
     mockEnrichRole.mockRejectedValue(new Error('bedrock 500') as never);
 
-    const res = await enrichAndEmbedRole(baseArgs(pool));
+    const res = await enrichAndEmbedRole(baseArgs(careers));
 
     expect(res.outcome).toBe('failed');
-    const writes = statusWrites(pool);
-    expect(writes).toContain('failed');
+        expect(writes).toContain('failed');
     // The bug this guards: 'failed' must NOT be followed by a skipped/complete write
     expect(writes.filter((w) => w.startsWith('skipped') || w === 'complete')).toHaveLength(0);
     // Embeddings still run so basic retrieval works without enrichment

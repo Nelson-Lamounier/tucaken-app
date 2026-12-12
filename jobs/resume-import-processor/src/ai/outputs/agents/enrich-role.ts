@@ -18,8 +18,9 @@
  */
 import { z } from 'zod';
 import type { Logger } from 'pino';
-import { PiiScrubber, jobLogger, runAgent } from '@tucaken/ai-shared';
-import type { AgentConfig, BasePipelineContext } from '@tucaken/ai-shared';
+import { runAgent } from '@tucaken/ai';
+import type { AgentConfig, BasePipelineContext } from '@tucaken/ai';
+import { PiiScrubber, jobLogger } from '@tucaken/platform';
 import type { WebSearchTool } from '../../../tools/tavily.js';
 import type { ResumeExperience } from './extract-career.js';
 

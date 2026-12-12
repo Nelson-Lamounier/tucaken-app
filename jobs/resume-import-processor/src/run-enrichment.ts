@@ -20,20 +20,17 @@
  *
  * Partial failure (enrichment fails for one role) does not fail the Job —
  * the entry is marked enrichment_status='failed' and the rest continue.
+ *
+ * This file is the composition root: env, pool, repositories, observability.
+ * The use case itself is `runEnrichImport` (controllers/enrich-import.controller.ts).
  */
-import { Pool } from 'pg';
 import { Counter, Histogram } from 'prom-client';
-import { bootstrapK8sObservability, pushFinalMetrics, PiiScrubber } from '@tucaken/ai-shared';
-import {
-  embeddingsCreatedTotal,
-  seedZeroSeries as seedSubStepSeries,
-} from './metrics.js';
+import { bootstrapK8sObservability, pushFinalMetrics, PiiScrubber } from '@tucaken/platform';
+import { seedZeroSeries as seedSubStepSeries } from './metrics.js';
 import { trace, context, SpanStatusCode } from '@opentelemetry/api';
 import { parseEnrichmentEnv } from './env.js';
-import { TavilySearchTool, NoOpSearchTool } from './tools/tavily.js';
-import { CachedSearchTool } from './tools/tavily-cache.js';
-import { enrichAndEmbedRole } from './controllers/enrich-role.controller.js';
-import type { ResumeExperience } from './ai/outputs/agents/extract-career.js';
+import { buildJobDeps, createJobPool } from './composition.js';
+import { runEnrichImport } from './controllers/enrich-import.controller.js';
 
 const piiScrubber = new PiiScrubber();
 
@@ -73,57 +70,6 @@ seedSubStepSeries();
 
 const tracer = trace.getTracer('resume-import-processor');
 
-interface ExperienceRow {
-  id:       string;
-  raw_data: ResumeExperience;
-}
-
-async function loadExperienceEntries(
-  pool: Pool,
-  importId: string,
-  userId: string,
-): Promise<ExperienceRow[]> {
-  const result = await pool.query<ExperienceRow>(
-    `SELECT id, raw_data
-       FROM user_career_history
-      WHERE import_id = $1::uuid
-        AND user_id   = $2::uuid
-        AND entry_type = 'experience'
-      ORDER BY display_order, created_at`,
-    [importId, userId],
-  );
-  return result.rows;
-}
-
-async function updateImportStatus(
-  pool: Pool,
-  importId: string,
-  status: string,
-  currentStep: string,
-  extras?: { embeddingsCreatedCount?: number; completedAt?: Date; errorDetails?: unknown },
-): Promise<void> {
-  const setParts = ['status = $1', 'current_step = $2', 'updated_at = NOW()'];
-  const values: unknown[] = [status, currentStep];
-  let idx = 3;
-  if (extras?.embeddingsCreatedCount !== undefined) {
-    setParts.push(`embeddings_created_count = $${idx++}`);
-    values.push(extras.embeddingsCreatedCount);
-  }
-  if (extras?.completedAt !== undefined) {
-    setParts.push(`completed_at = $${idx++}`);
-    values.push(extras.completedAt);
-  }
-  if (extras?.errorDetails !== undefined) {
-    setParts.push(`error_details = $${idx++}`);
-    values.push(piiScrubber.scrub(JSON.stringify(extras.errorDetails)).redacted);
-  }
-  values.push(importId);
-  await pool.query(
-    `UPDATE resume_imports SET ${setParts.join(', ')} WHERE id = $${idx}::uuid`,
-    values,
-  );
-}
-
 async function main(): Promise<void> {
   const env = parseEnrichmentEnv();
   const jobStart = process.hrtime.bigint();
@@ -132,22 +78,8 @@ async function main(): Promise<void> {
 
   log.info({ importId: env.importId, userId: env.userId }, 'starting enrichment');
 
-  const pool = new Pool({
-    host:              env.pg.host,
-    port:              env.pg.port,
-    database:          env.pg.database,
-    user:              env.pg.user,
-    password:          env.pg.password,
-    max:               5,
-    idleTimeoutMillis: 30_000,
-    ssl:               false,
-  });
-
-  // NoOp returns [] (never cached) so wrapping it adds nothing; only wrap
-  // the live Tavily tool in the Postgres cache (migration 017).
-  const searchTool = env.tavilyApiKey
-    ? new CachedSearchTool(new TavilySearchTool(env.tavilyApiKey), pool)
-    : new NoOpSearchTool();
+  const pool = createJobPool(env.pg, 'resume-enrichment-processor');
+  const deps = buildJobDeps(pool, { embedRegion: env.awsRegion, tavilyApiKey: env.tavilyApiKey });
 
   if (!env.tavilyApiKey) {
     log.info({}, 'TAVILY_API_KEY absent — roles will be embedded without enrichment');
@@ -159,36 +91,15 @@ async function main(): Promise<void> {
 
   try {
     await context.with(trace.setSpan(obs.parentContext, rootSpan), async () => {
-      await updateImportStatus(pool, env.importId, 'enriching', 'Researching roles');
-
-      const entries = await loadExperienceEntries(pool, env.importId, env.userId);
-      rootSpan.setAttribute('entries.count', entries.length);
-
-      let totalEmbeddings = 0;
-      for (let i = 0; i < entries.length; i++) {
-        const row = entries[i];
-        if (!row) continue;
-        const { embeddings, outcome: roleOutcome } = await enrichAndEmbedRole({
-          pool,
-          region:        env.awsRegion,
-          userId:        env.userId,
-          importId:      env.importId,
-          searchTool,
-          log,
-          exp:           row.raw_data,
-          careerEntryId: row.id,
-          roleIndex:     i,
-        });
-        totalEmbeddings += embeddings;
-        enrichmentEntriesTotal.inc({ outcome: roleOutcome });
-      }
-
-      await updateImportStatus(pool, env.importId, 'completed', 'Enrichment complete', {
-        embeddingsCreatedCount: totalEmbeddings,
-        completedAt:            new Date(),
-      });
-      embeddingsCreatedTotal().inc(totalEmbeddings);
-      log.info({ totalEmbeddings, entries: entries.length }, 'completed');
+      await runEnrichImport({
+        ...deps,
+        log,
+        onRoleOutcome: (roleOutcome) => enrichmentEntriesTotal.inc({ outcome: roleOutcome }),
+      }, {
+        importId:  env.importId,
+        userId:    env.userId,
+        awsRegion: env.awsRegion,
+      }, rootSpan);
       outcome = 'success';
       await pool.end();
     });
@@ -197,15 +108,11 @@ async function main(): Promise<void> {
     rootSpan.recordException(err instanceof Error ? err : new Error(String(err)));
     rootSpan.setStatus({ code: SpanStatusCode.ERROR, message: String(err) });
     log.error({ err }, 'fatal error');
-    await pool
-      .query(
-        `UPDATE resume_imports
-            SET status = 'failed',
-                error_code = 'ENRICHMENT_ERROR',
-                error_details = $1,
-                completed_at = NOW()
-          WHERE id = $2::uuid`,
-        [JSON.stringify({ message: piiScrubber.scrub((err as Error).message).redacted }), env.importId],
+    await deps.imports
+      .markFailed(
+        env.importId,
+        'ENRICHMENT_ERROR',
+        JSON.stringify({ message: piiScrubber.scrub((err as Error).message).redacted }),
       )
       .catch(() => {});
     await pool.end().catch(() => {});

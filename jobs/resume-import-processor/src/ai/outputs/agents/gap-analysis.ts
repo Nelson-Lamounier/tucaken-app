@@ -13,8 +13,9 @@
  * overallScore taken from the first batch, which sees the most-recent roles).
  */
 import { z } from 'zod';
-import { BedrockGroundingVerifier, jobLogger, runAgent } from '@tucaken/ai-shared';
-import type { GroundingResult, AgentConfig, BasePipelineContext } from '@tucaken/ai-shared';
+import { BedrockGroundingVerifier, runAgent } from '@tucaken/ai';
+import type { GroundingResult, AgentConfig, BasePipelineContext } from '@tucaken/ai';
+import { jobLogger } from '@tucaken/platform';
 import type { ResumeExperience } from './extract-career.js';
 import type { SearchResult } from '../../../tools/tavily.js';
 

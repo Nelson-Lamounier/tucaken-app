@@ -19,15 +19,14 @@
  * Exported separately from run-import.ts to allow unit testing without
  * bootstrapping the full pipeline module (observability, prom-client, etc.).
  */
-import type { Pool } from 'pg';
+import { jobLogger } from '@tucaken/platform';
 import type { ExtractedCareerData } from '../outputs/agents/extract-career.js';
-import { jobLogger } from '@tucaken/ai-shared';
+import type { EmbedDeps } from './embed.js';
 
 const log = jobLogger();
 
 export async function embedBaselineEntries(
-  pool: Pool,
-  region: string,
+  deps: EmbedDeps,
   userId: string,
   importId: string,
   experienceIds: string[],
@@ -38,7 +37,7 @@ export async function embedBaselineEntries(
   for (let i = 0; i < experienceIds.length; i++) {
     try {
       baseEmbeds += await embedAndPersistEntry(
-        pool, region, userId, experienceIds[i]!,
+        deps, userId, experienceIds[i]!,
         experiences[i]!, null, importId,
       );
     } catch (err) {
