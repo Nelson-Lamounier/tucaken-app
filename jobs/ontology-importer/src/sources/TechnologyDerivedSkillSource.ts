@@ -1,5 +1,5 @@
 /** @format */
-import type { RawImportEntry } from '@tucaken/ai-shared';
+import type { RawImportEntry } from '@tucaken/db/domain/ontology-import';
 import type { SkillSource } from './SkillSource.js';
 import { mapTechCategoryToSkillCategory } from '../categorization/skill-patterns.js';
 
@@ -7,7 +7,7 @@ import { mapTechCategoryToSkillCategory } from '../categorization/skill-patterns
 export interface TechOntologyRow {
     readonly canonical_name: string;
     readonly category: string;
-    readonly aliases: string[];
+    readonly aliases: readonly string[];
 }
 
 /**

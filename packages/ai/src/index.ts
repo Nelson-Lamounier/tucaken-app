@@ -42,6 +42,8 @@ export * from './inputs/retrieval/VectorRetriever';
 
 // ─── outputs ─────────────────────────────────────────────────────────────────
 export * from './outputs/llm/agent-runner';
+export * from './outputs/llm/bedrock-batch-jobs';
+export * from './outputs/llm/bedrock-converse';
 export * from './outputs/llm/base-agent';
 export * from './outputs/llm/types';
 export * from './outputs/verifiers/grounding/bedrock-grounding-verifier';

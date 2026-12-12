@@ -1,8 +1,7 @@
 /** @format */
-import { BedrockClient, CreateModelInvocationJobCommand, GetModelInvocationJobCommand, StopModelInvocationJobCommand } from '@aws-sdk/client-bedrock';
 import { S3Client, PutObjectCommand, GetObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
-import type { RawImportEntry, OntologyCategory, CategorizationResult } from '@tucaken/ai-shared';
-import { ONTOLOGY_CATEGORIES } from '@tucaken/ai-shared';
+import type { BedrockBatchJobs } from '@tucaken/ai';
+import { ONTOLOGY_CATEGORIES, type RawImportEntry, type OntologyCategory, type CategorizationResult } from '@tucaken/db/domain/ontology-import';
 
 export const MODEL_ID_DEFAULT = 'anthropic.claude-haiku-4-5-20251001-v1:0';
 
@@ -116,12 +115,11 @@ export interface BedrockBatchConfig {
     modelId: string;
 }
 
-/** Thin AWS shell (mocked in tests; pure functions above carry the logic). */
+/** Thin AWS shell: S3 for the JSONL in/out, the batch-job transport for Bedrock
+ *  (mocked in tests; pure functions above carry the logic). */
 export class BedrockBatchClassifier {
-    private readonly bedrock: BedrockClient;
     private readonly s3: S3Client;
-    constructor(private readonly cfg: BedrockBatchConfig) {
-        this.bedrock = new BedrockClient({ region: cfg.region });
+    constructor(private readonly cfg: BedrockBatchConfig, private readonly jobs: BedrockBatchJobs) {
         this.s3 = new S3Client({ region: cfg.region });
     }
 
@@ -130,24 +128,21 @@ export class BedrockBatchClassifier {
         const inputKey = `${this.cfg.prefix}/input/${runKey}.jsonl`;
         const body = records.map((r) => JSON.stringify(r)).join('\n') + '\n';
         await this.s3.send(new PutObjectCommand({ Bucket: this.cfg.bucket, Key: inputKey, Body: body, ContentType: 'application/jsonl' }));
-        const res = await this.bedrock.send(new CreateModelInvocationJobCommand({
+        return this.jobs.create({
             jobName: sanitizeJobName(`ontology-importer-${runKey}`),
             roleArn: this.cfg.roleArn,
             modelId: this.cfg.modelId,
-            inputDataConfig: { s3InputDataConfig: { s3Uri: `s3://${this.cfg.bucket}/${inputKey}`, s3InputFormat: 'JSONL' } },
-            outputDataConfig: { s3OutputDataConfig: { s3Uri: `s3://${this.cfg.bucket}/${this.cfg.prefix}/output/${runKey}/` } },
-        }));
-        if (!res.jobArn) throw new Error('CreateModelInvocationJob returned no jobArn');
-        return res.jobArn;
+            inputS3Uri: `s3://${this.cfg.bucket}/${inputKey}`,
+            outputS3Uri: `s3://${this.cfg.bucket}/${this.cfg.prefix}/output/${runKey}/`,
+        });
     }
 
     async retrieve(jobArn: string): Promise<{ status: string }> {
-        const res = await this.bedrock.send(new GetModelInvocationJobCommand({ jobIdentifier: jobArn }));
-        return { status: res.status ?? 'Unknown' };
+        return { status: await this.jobs.status(jobArn) };
     }
 
     async stop(jobArn: string): Promise<void> {
-        await this.bedrock.send(new StopModelInvocationJobCommand({ jobIdentifier: jobArn }));
+        await this.jobs.stop(jobArn);
     }
 
     /** Read + parse the output JSONL(s) for a completed job under prefix/output/<runKey>/. */

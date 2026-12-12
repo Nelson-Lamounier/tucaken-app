@@ -1,5 +1,5 @@
 /** @format */
-import type { RawImportEntry } from '@tucaken/ai-shared';
+import type { RawImportEntry } from '@tucaken/db/domain/ontology-import';
 
 /** Candidate aliases (lowercased, deduped). Collisions filtered separately. */
 export function generateAliases(entry: RawImportEntry, ecosystem: string): string[] {

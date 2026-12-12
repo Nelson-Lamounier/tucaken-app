@@ -17,7 +17,7 @@ cd "$(dirname "$0")/.."
 ESLINT=(yarn eslint -c eslint.boundaries.config.mjs --max-warnings=0)
 status=0
 
-if ! "${ESLINT[@]}" packages/platform/src packages/ai/src db/src jobs/resume-import-processor/src; then
+if ! "${ESLINT[@]}" packages/platform/src packages/ai/src db/src jobs/resume-import-processor/src jobs/ontology-importer/src; then
   echo "boundaries: package sources cross a package boundary" >&2
   status=1
 fi

@@ -4,7 +4,7 @@ import { writeFile, mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CuratedSkillSource } from './CuratedSkillSource.js';
-import type { RawImportEntry } from '@tucaken/ai-shared';
+import type { RawImportEntry } from '@tucaken/db/domain/ontology-import';
 
 async function collect(src: CuratedSkillSource): Promise<RawImportEntry[]> {
     const out: RawImportEntry[] = [];

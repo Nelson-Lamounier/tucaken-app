@@ -1,5 +1,5 @@
 /** @format */
-import { BedrockRuntimeClient, ConverseCommand } from '@aws-sdk/client-bedrock-runtime';
+import type { ConverseCall, ConverseToolRequest, ConverseToolResponse } from '@tucaken/ai';
 
 /**
  * Bootstrap tagger for technology_aliases.prose_safe.
@@ -104,12 +104,7 @@ const TOOL = {
 };
 
 /** Pure: build the Converse request body for a single alias. */
-export function buildConverseRequest(item: AliasItem): {
-    system: Array<{ text: string }>;
-    messages: Array<{ role: 'user'; content: Array<{ text: string }> }>;
-    toolConfig: { tools: Array<{ toolSpec: { name: string; description: string; inputSchema: { json: unknown } } }>; toolChoice: { tool: { name: string } } };
-    inferenceConfig: { maxTokens: number; temperature: number };
-} {
+export function buildConverseRequest(item: AliasItem): ConverseToolRequest {
     const userText =
         `Alias: ${item.alias}\n` +
         `Canonical: ${item.canonical}\n` +
@@ -132,9 +127,7 @@ export function buildConverseRequest(item: AliasItem): {
 }
 
 /** Pure: extract the tag_alias tool input from a Converse response. */
-export function parseConverseResponse(resp: {
-    output?: { message?: { content?: Array<{ toolUse?: { name?: string; input?: unknown } }> } };
-}): ProseSafeResult {
+export function parseConverseResponse(resp: ConverseToolResponse): ProseSafeResult {
     const blocks = resp.output?.message?.content ?? [];
     const tu = blocks.find((b) => b.toolUse?.name === 'tag_alias');
     if (!tu?.toolUse?.input) return { verdict: 'maybe', reasoning: 'no tool_use returned' };
@@ -151,23 +144,12 @@ export function verdictToProseSafe(v: ProseSafeVerdict): boolean | null {
     return null;
 }
 
-/** Thin SDK shell: calls Bedrock Converse, returns the parsed verdict.
+/** Thin shell over the Converse transport: build, call, parse.
  *  Mocked in tests via the pure functions above. */
 export class ProseSafeTagger {
-    private readonly client: BedrockRuntimeClient;
-    constructor(private readonly cfg: { region: string; modelId: string }) {
-        this.client = new BedrockRuntimeClient({ region: cfg.region });
-    }
+    constructor(private readonly cfg: { modelId: string }, private readonly converse: ConverseCall) {}
 
     async tag(item: AliasItem): Promise<ProseSafeResult> {
-        const body = buildConverseRequest(item);
-        const resp = await this.client.send(new ConverseCommand({
-            modelId: this.cfg.modelId,
-            system: body.system,
-            messages: body.messages,
-            toolConfig: body.toolConfig as never,
-            inferenceConfig: body.inferenceConfig,
-        }));
-        return parseConverseResponse(resp as never);
+        return parseConverseResponse(await this.converse(this.cfg.modelId, buildConverseRequest(item)));
     }
 }

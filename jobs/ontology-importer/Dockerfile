@@ -19,17 +19,16 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 RUN corepack enable && corepack prepare yarn@4.12.0 --activate
 COPY --from=manifests /out/ ./
-RUN yarn workspaces focus @tucaken/platform @tucaken/db @tucaken/ai @tucaken/ai-shared @tucaken/ontology-importer
+RUN yarn workspaces focus @tucaken/platform @tucaken/db @tucaken/ai @tucaken/ontology-importer
 COPY tsconfig.workers.json ./
 COPY packages/platform ./packages/platform
 COPY db ./db
 COPY packages/ai ./packages/ai
-COPY packages/ai-shared ./packages/ai-shared
 COPY jobs/ontology-importer ./jobs/ontology-importer
-# Project references build platform and ai-shared first; fail the image if the entrypoint
+# Project references build platform, db and ai first; fail the image if the entrypoint
 # was not emitted.
 RUN node_modules/.bin/tsc -b jobs/ontology-importer && test -f jobs/ontology-importer/dist/run-import.js
-RUN yarn workspaces focus @tucaken/platform @tucaken/db @tucaken/ai @tucaken/ai-shared @tucaken/ontology-importer --production
+RUN yarn workspaces focus @tucaken/platform @tucaken/db @tucaken/ai @tucaken/ontology-importer --production
 
 # botocore service models: source data for the AWS SDK call-pattern ontology.
 FROM alpine/git AS botocore
@@ -46,8 +45,6 @@ COPY --from=builder --chown=appuser:appgroup /app/db/package.json ./db/
 COPY --from=builder --chown=appuser:appgroup /app/db/dist ./db/dist
 COPY --from=builder --chown=appuser:appgroup /app/packages/ai/package.json ./packages/ai/
 COPY --from=builder --chown=appuser:appgroup /app/packages/ai/dist ./packages/ai/dist
-COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/package.json ./packages/ai-shared/
-COPY --from=builder --chown=appuser:appgroup /app/packages/ai-shared/dist ./packages/ai-shared/dist
 COPY --from=builder --chown=appuser:appgroup /app/jobs/ontology-importer/package.json ./jobs/ontology-importer/
 COPY --from=builder --chown=appuser:appgroup /app/jobs/ontology-importer/dist ./jobs/ontology-importer/dist
 COPY --from=builder --chown=appuser:appgroup /app/jobs/ontology-importer/data ./jobs/ontology-importer/data

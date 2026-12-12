@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
 import { formatRunSummary, toMetrics } from './ImportRunSummary.js';
-import type { ImportRunCounts } from '@tucaken/ai-shared';
+import type { ImportRunCounts } from '@tucaken/db/domain/ontology-import';
 
 const counts: ImportRunCounts = {
     entriesFetched: 100,
