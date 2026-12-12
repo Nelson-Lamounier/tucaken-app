@@ -125,6 +125,10 @@ stack-pgadmin:
     {{stack_compose}} --profile tools up -d pgadmin
     open http://localhost:5050
 
+# Run @tucaken/db integration tests against the local stack (needs stack-up)
+db-it:
+    yarn workspace @tucaken/db test:integration
+
 # Follow logs from every local-stack service
 stack-logs:
     {{stack_compose}} logs -f

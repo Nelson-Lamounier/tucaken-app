@@ -21,14 +21,14 @@ export {
     setDefaultAgentInvocationSink,
     parseJsonResponse,
     AgentExecutionError,
-} from './agent-runner.js';
+} from '@tucaken/ai';
 
-export type { RunAgentOptions } from './agent-runner.js';
+export type { RunAgentOptions } from '@tucaken/ai';
 
 // ─── Base Agent Class ────────────────────────────────────────────────────────
-export { BaseAgent } from './base-agent.js';
+export { BaseAgent } from '@tucaken/ai';
 
-export type { BasePipelineContext } from './base-agent.js';
+export type { BasePipelineContext } from '@tucaken/ai';
 
 // ─── Observability (K8s + Lambda) ────────────────────────────────────────────
 // Lazily-loaded so Lambdas don't pay for K8s-only deps (prom-client, pino,
@@ -44,7 +44,7 @@ export {
     captureAwsClient,
     recordBedrockUsage,
     setBedrockMetricsRegistry,
-} from './observability/index.js';
+} from './shims/observability/index.js';
 
 export type {
     ObservabilityHandle,
@@ -53,7 +53,7 @@ export type {
     WorkflowTrace,
     BedrockUsage,
     RecordBedrockUsageArgs,
-} from './observability/index.js';
+} from './shims/observability/index.js';
 
 // ─── Metrics & Cost Estimation ───────────────────────────────────────────────
 export {
@@ -61,7 +61,7 @@ export {
     StageTimer,
     emitPipelineMetrics,
     emitFailureMetrics,
-} from './metrics.js';
+} from '@tucaken/ai';
 
 export type {
     TokenUsage,
@@ -69,7 +69,7 @@ export type {
     StageDurations,
     FailureMetricsContext,
     FailureStage,
-} from './metrics.js';
+} from '@tucaken/ai';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 export type {
@@ -118,7 +118,7 @@ export type {
     WriterHandlerInput,
     QaHandlerInput,
     PipelineOutput,
-} from './types.js';
+} from '@tucaken/ai';
 
 // ─── Structured Logger ───────────────────────────────────────────────────────
 export { log, createLogger } from '@tucaken/platform';
@@ -224,10 +224,10 @@ export type {
 
     // Union output
     StrategistPipelineOutput,
-} from './strategist-types.js';
+} from '@tucaken/ai';
 
 // ─── Repo Entities + GitHub Errors (contract shared outside ingestion) ──────
-export * from './repo-entities.js';
+export * from '@tucaken/db/domain/repo-entities';
 export { RepoNotFoundError, GitHubResponseShapeError } from '@tucaken/platform';
 
 // ─── RDS pgvector (Vector Store) ─────────────────────────────────────────────
@@ -290,7 +290,7 @@ export type {
     ComponentSubScore,
     DiagnosticComputed,
     DiagnosticComputeInput,
-} from './rds/index.js';
+} from './shims/rds/index.js';
 
 export {
     RdsVectorStore,
@@ -317,78 +317,78 @@ export {
     RdsRepoActivityStore,
     RdsRepoFileStateRepository,
     reconcileRepoName,
-} from './rds/index.js';
+} from './shims/rds/index.js';
 
-export type { CostRecord, TitanCostContext } from './rds/index.js';
-export { summarizeSummaryCost } from './rds/summary-cost.js';
-export type { SummaryCostPass, SummaryCostSummary } from './rds/summary-cost.js';
+export type { CostRecord, TitanCostContext } from './shims/rds/index.js';
+export { summarizeSummaryCost } from './shims/rds/summary-cost.js';
+export type { SummaryCostPass, SummaryCostSummary } from './shims/rds/summary-cost.js';
 export type {
     IOAuthConnectionsRepository,
     OAuthConnection,
     NewOAuthConnection,
-} from './rds/index.js';
+} from './shims/rds/index.js';
 
 // Technology graph (Layer 1)
-export { OntologyResolver, normalizeAlias } from './rds/index.js';
-export { SkillEmbeddingResolver, DEFAULT_SKILL_MATCH_THRESHOLD } from './rds/index.js';
-export type { SkillMatch } from './rds/index.js';
-export { PhraseSkillResolver } from './rds/index.js';
-export { canonicaliseSkills } from './rds/index.js';
-export { RdsOntologyGapRecorder, NullOntologyGapRecorder } from './rds/index.js';
-export type { IOntologyGapRecorder, OntologyGap, OntologyGapContext } from './rds/index.js';
-export { dedupeSkillCanonicals } from './rds/index.js';
-export { groupChunksByFile, assignSkillsToChunks } from './rds/index.js';
-export { tier1SkillsFromTech, TechSkillMapRepository } from './rds/index.js';
-export { packChunks } from './rds/index.js';
-export type { PackItem, ChunkPack } from './rds/index.js';
-export { buildCanonicalExtractionBody, parseCanonicalSkills } from './rds/index.js';
-export type { CanonicalSplit } from './rds/index.js';
-export type { FileEnrichUnit, SkillAssignment, SkillEvidence } from './rds/index.js';
-export type { DedupCandidate, DedupAction, DedupOptions } from './rds/index.js';
-export { SkillOntologyWriteRepository } from './rds/index.js';
-export { scoreSkillResolution } from './rds/index.js';
-export type { ResolutionOutcome, ResolutionScore } from './rds/index.js';
-export { backfillSkillEmbeddings } from './rds/index.js';
-export type { BackfillSkillEmbeddingsOptions } from './rds/index.js';
-export { TechnologyOntologyRepository }     from './rds/index.js';
-export type { TechTransferGroup, TransferTier } from './rds/index.js';
-export { SkillOntologyRepository }          from './rds/index.js';
-export type { RepoConceptRow }              from './rds/index.js';
-export { RepoFactsReadRepository }          from './rds/index.js';
+export { OntologyResolver, normalizeAlias } from './shims/rds/index.js';
+export { SkillEmbeddingResolver, DEFAULT_SKILL_MATCH_THRESHOLD } from './shims/rds/index.js';
+export type { SkillMatch } from './shims/rds/index.js';
+export { PhraseSkillResolver } from './shims/rds/index.js';
+export { canonicaliseSkills } from './shims/rds/index.js';
+export { RdsOntologyGapRecorder, NullOntologyGapRecorder } from './shims/rds/index.js';
+export type { IOntologyGapRecorder, OntologyGap, OntologyGapContext } from './shims/rds/index.js';
+export { dedupeSkillCanonicals } from './shims/rds/index.js';
+export { groupChunksByFile, assignSkillsToChunks } from './shims/rds/index.js';
+export { tier1SkillsFromTech, TechSkillMapRepository } from './shims/rds/index.js';
+export { packChunks } from './shims/rds/index.js';
+export type { PackItem, ChunkPack } from './shims/rds/index.js';
+export { buildCanonicalExtractionBody, parseCanonicalSkills } from './shims/rds/index.js';
+export type { CanonicalSplit } from './shims/rds/index.js';
+export type { FileEnrichUnit, SkillAssignment, SkillEvidence } from './shims/rds/index.js';
+export type { DedupCandidate, DedupAction, DedupOptions } from './shims/rds/index.js';
+export { SkillOntologyWriteRepository } from './shims/rds/index.js';
+export { scoreSkillResolution } from './shims/rds/index.js';
+export type { ResolutionOutcome, ResolutionScore } from './shims/rds/index.js';
+export { backfillSkillEmbeddings } from './shims/rds/index.js';
+export type { BackfillSkillEmbeddingsOptions } from './shims/rds/index.js';
+export { TechnologyOntologyRepository }     from './shims/rds/index.js';
+export type { TechTransferGroup, TransferTier } from './shims/rds/index.js';
+export { SkillOntologyRepository }          from './shims/rds/index.js';
+export type { RepoConceptRow }              from './shims/rds/index.js';
+export { RepoFactsReadRepository }          from './shims/rds/index.js';
 export type {
     RepoFactRow, RepoFactsPayload, RepoFactEntry, RepoFactConceptEntry,
-} from './rds/index.js';
-export { TechnologyEvidenceRepository }     from './rds/index.js';
-export { TechnologyCandidateRepository }    from './rds/index.js';
-export { TechnologyParityRunRepository }    from './rds/index.js';
-export { ArticleTopicCandidateRepository }  from './rds/index.js';
-export { CONFIDENCE_BY_LAYER }             from './rds/index.js';
+} from './shims/rds/index.js';
+export { TechnologyEvidenceRepository }     from './shims/rds/index.js';
+export { TechnologyCandidateRepository }    from './shims/rds/index.js';
+export { TechnologyParityRunRepository }    from './shims/rds/index.js';
+export { ArticleTopicCandidateRepository }  from './shims/rds/index.js';
+export { CONFIDENCE_BY_LAYER }             from './shims/rds/index.js';
 
 // Runtime RDS credential hydration (SSM host + Secrets Manager password)
-export { hydrateRdsEnv }                   from './rds/index.js';
+export { hydrateRdsEnv }                   from './shims/rds/index.js';
 export type {
     SourceLayer, RawTechnologyEvidence, TechnologyEvidenceRow,
     OntologyRow, ParityRunRow, CandidateUpsertInput,
-} from './rds/index.js';
+} from './shims/rds/index.js';
 export type {
     ArticleTopicCandidate, ArticleTopicCandidateInput,
     ArticleTopicCandidateStatus, VerifiedMetric, EvidenceRef,
-} from './rds/index.js';
+} from './shims/rds/index.js';
 
 // Ontology import (Tier 2 importer)
 export type {
     RawImportEntry, OntologyCategory, CategorizationResult, ImportRunCounts,
-} from './rds/index.js';
-export { ONTOLOGY_CATEGORIES } from './rds/index.js';
-export { OntologyImportRunRepository }    from './rds/index.js';
-export { OntologyImportSourceRepository } from './rds/index.js';
-export { OntologyWriteRepository }        from './rds/index.js';
-export { OntologyReviewQueueRepository }   from './rds/index.js';
-export { OntologySkippedImportRepository } from './rds/index.js';
+} from './shims/rds/index.js';
+export { ONTOLOGY_CATEGORIES } from './shims/rds/index.js';
+export { OntologyImportRunRepository }    from './shims/rds/index.js';
+export { OntologyImportSourceRepository } from './shims/rds/index.js';
+export { OntologyWriteRepository }        from './shims/rds/index.js';
+export { OntologyReviewQueueRepository }   from './shims/rds/index.js';
+export { OntologySkippedImportRepository } from './shims/rds/index.js';
 export type {
     OntologyReviewQueueInput,
     OntologySkippedImportInput,
-} from './rds/index.js';
+} from './shims/rds/index.js';
 
 // ─── Crypto (KMS Envelope Encryption) ────────────────────────────────────────
 export { createKmsEnvelope, KmsEnvelopeError } from '@tucaken/platform';
@@ -407,9 +407,9 @@ export type {
     BedrockRerankerConfig,
     RetrievedPassage,
     RetrieveOptions,
-} from './retrieval/index.js';
+} from './shims/retrieval/index.js';
 
-export { BedrockReranker, PgVectorRetriever } from './retrieval/index.js';
+export { BedrockReranker, PgVectorRetriever } from './shims/retrieval/index.js';
 
 // ─── Security (Input/Output Sanitisation + PII Scrubbing) ────────────────────
 // Single source of truth — re-export the security barrel rather than
@@ -440,28 +440,27 @@ export type {
 } from '@tucaken/platform';
 
 // ─── Chatbot utilities ────────────────────────────────────────────────────────
-export { buildChatContext, expandQuery, CHATBOT_SYSTEM_PROMPT, recordZeroResultRetrieval } from './chatbot/index.js';
-export type { Metric, ChatbotResponse, ZeroResultRetrievalParams } from './chatbot/index.js';
+export { buildChatContext, expandQuery, CHATBOT_SYSTEM_PROMPT, recordZeroResultRetrieval } from '@tucaken/ai';
+export type { Metric, ChatbotResponse, ZeroResultRetrievalParams } from '@tucaken/ai';
 
 // ─── Grounding (Answer Self-Correction / Verification) ───────────────────────
-export { BedrockGroundingVerifier, DEFAULT_GROUNDING_FALLBACK } from './grounding/index.js';
+export { DEFAULT_GROUNDING_FALLBACK } from '@tucaken/ai';
+export { BedrockGroundingVerifier, BedrockProseLinter } from './shims/verifiers.js';
+export type { BedrockGroundingVerifierConfig, GroundingCostContext, ProseLinterCostContext } from './shims/verifiers.js';
 export type {
-    BedrockGroundingVerifierConfig,
     GroundingInput,
     GroundingMode,
     GroundingResult,
     IGroundingVerifier,
-} from './grounding/index.js';
+} from '@tucaken/ai';
 
 // ─── Prose Quality (stop-slop linter, flag mode) ─────────────────────────────
 export {
-    BedrockProseLinter,
     PROSE_PASS_THRESHOLD,
     normalizeProse,
-} from './prose-quality/index.js';
+} from '@tucaken/ai';
 export type {
     BedrockProseLinterConfig,
-    ProseLinterCostContext,
     IProseLinter,
     ProseIssue,
     ProseLinterMode,
@@ -470,11 +469,11 @@ export type {
     ProseRegister,
     ProseScore,
     ProseSection,
-} from './prose-quality/index.js';
+} from '@tucaken/ai';
 
 // ─── Cache (Semantic Response Cache + Redis Read Cache) ──────────────────────
-export { PgSemanticCache } from './cache/index.js';
-export { RedisExactCache } from './cache/index.js';
+export { PgSemanticCache } from './shims/cache/index.js';
+export { RedisExactCache } from './shims/cache/index.js';
 export type {
     ISemanticCache,
     SemanticCacheConfig,
@@ -483,7 +482,7 @@ export type {
     SemanticCachePutInput,
     SemanticCacheInvalidateInput,
     RedisExactCacheOptions,
-} from './cache/index.js';
+} from './shims/cache/index.js';
 
 export {
     RedisReadCache,
@@ -491,15 +490,15 @@ export {
     createRedisCacheClient,
     projectCaseStudyKey,
     projectOwnerPublicListKey,
-} from './cache/index.js';
-export type { RedisCacheConfig, RedisLike, CacheMetrics } from './cache/index.js';
+} from './shims/cache/index.js';
+export type { RedisCacheConfig, RedisLike, CacheMetrics } from './shims/cache/index.js';
 
 // ─── Feature Flags (app_config-backed) ───────────────────────────────────────
 export {
     isFeatureEnabled,
     clearFeatureFlagCache,
     upsertFeatureFlag,
-} from './config/feature-flags.js';
+} from './shims/config/feature-flags.js';
 
 // ─── Projects domain (multi-repo case-study) ─────────────────────────────────
 export {
@@ -551,7 +550,7 @@ export {
     runSystemTour,
     computeCaseStudyHash,
     semanticTourCache,
-} from './projects/index.js';
+} from './shims/projects/index.js';
 export type {
     ProjectComponentKind,
     ClusteringComponent,
@@ -597,22 +596,22 @@ export type {
     RunSystemTourOutput,
     SystemTourAgentLike,
     SystemTourCache,
-} from './projects/index.js';
-export * from './stage-prep/index.js';
-export { RdsStagePrepOntologyRepository } from './rds/implementations/RdsStagePrepOntologyRepository.js';
-export { RdsSystemDesignConcernRepository } from './rds/implementations/RdsSystemDesignConcernRepository.js';
+} from './shims/projects/index.js';
+export * from './shims/stage-prep/index.js';
+export { RdsStagePrepOntologyRepository } from '@tucaken/db';
+export { RdsSystemDesignConcernRepository } from '@tucaken/db';
 
 // ─── Role Ontology ────────────────────────────────────────────────────────────
-export { RoleOntologyRepository } from './rds/implementations/RoleOntologyRepository.js';
-export type { RoleFamily, RoleClass, RoleCandidateType, RoleLearningCandidate, NewFamily, CompanyType } from './rds/types/role-ontology.js';
+export { RoleOntologyRepository } from '@tucaken/db';
+export type { RoleFamily, RoleClass, RoleCandidateType, RoleLearningCandidate, NewFamily, CompanyType } from '@tucaken/db/domain/role-ontology';
 
 export {
     stampUserEvidenceMetadata,
     buildEvidenceStamp,
     deriveRepoSignals,
     deriveEvidenceTopology,
-} from './projects/index.js';
-export type { EvidenceStamp, RepoSignals } from './projects/index.js';
+} from './shims/projects/index.js';
+export type { EvidenceStamp, RepoSignals } from './shims/projects/index.js';
 
 // Code-grounded project component kinds + confirmed-project refresh.
 export {
@@ -623,15 +622,15 @@ export {
     loadRepoRoleSignals,
     extractRoleSignals,
     recomputeConfirmedProjectComponents,
-} from './projects/index.js';
-export type { RepoRoleSignals, ConfirmedRefreshSummary } from './projects/index.js';
+} from './shims/projects/index.js';
+export type { RepoRoleSignals, ConfirmedRefreshSummary } from './shims/projects/index.js';
 
 // ─── SBOM / supply-chain (CycloneDX 1.6 + Package URL) ──────────────────────
 export { toPurl } from '@tucaken/platform';
 export type { PurlInput } from '@tucaken/platform';
 export { buildCycloneDxBom, technologyEvidenceToComponents, preferSpecificPurls } from '@tucaken/platform';
 export type { SbomComponent, CycloneDxBom, BomMeta, EvidenceComponentInput } from '@tucaken/platform';
-export { buildCroissant } from './rag/croissant.js';
-export type { CroissantDataset, CroissantInput } from './rag/croissant.js';
-export { resolvePortfolioOwnerId } from './rds/index.js';
-export { withUserRls } from './rds/index.js';
+export { buildCroissant } from '@tucaken/db';
+export type { CroissantDataset, CroissantInput } from '@tucaken/db';
+export { resolvePortfolioOwnerId } from './shims/rds/index.js';
+export { withUserRls } from './shims/rds/index.js';

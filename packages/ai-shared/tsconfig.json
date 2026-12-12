@@ -20,6 +20,12 @@
   "references": [
     {
       "path": "../platform"
+    },
+    {
+      "path": "../../db"
+    },
+    {
+      "path": "../ai"
     }
   ]
 }
