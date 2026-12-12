@@ -3571,15 +3571,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hono/node-server@npm:^1.13.7":
-  version: 1.19.14
-  resolution: "@hono/node-server@npm:1.19.14"
-  peerDependencies:
-    hono: ^4
-  checksum: 10c0/41a099bb3705d96aac44b7a8db8805f2a22ce8a0f767a27b6d10b74a9964925df01c5f35d3631e882f8bcdeee3518884c30f40588ac8c960d88bf71048ba0df3
-  languageName: node
-  linkType: hard
-
 "@hono/node-server@npm:^1.14.1":
   version: 1.19.19
   resolution: "@hono/node-server@npm:1.19.19"
@@ -3595,6 +3586,15 @@ __metadata:
   peerDependencies:
     hono: ^4 || ^5.0.0-0
   checksum: 10c0/a9c1f543eb2fefe071192114f1c5ba7deb40235a80524b4c4622c00cb862eefc3453af8e6609bdd18fd715ba594b2afb21b4c357edf238db014298b89922baf1
+  languageName: node
+  linkType: hard
+
+"@hono/node-server@npm:^2.1.6":
+  version: 2.1.6
+  resolution: "@hono/node-server@npm:2.1.6"
+  peerDependencies:
+    hono: ^4 || ^5.0.0-0
+  checksum: 10c0/bb57a4e00f193b37f1e7c8a4b8206914ab3f6073d8e7da7ca4b005f0205d89ef9cd0bdb783a4b59869a4c9211f1567f3e0717f31e92704ed7b1801a33d3252d3
   languageName: node
   linkType: hard
 
@@ -9586,7 +9586,7 @@ __metadata:
     "@aws-sdk/client-cost-explorer": "npm:^3.0.0"
     "@aws-sdk/client-s3": "npm:^3.0.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.0.0"
-    "@hono/node-server": "npm:^1.13.7"
+    "@hono/node-server": "npm:^2.1.6"
     "@hono/zod-validator": "npm:^0.9.0"
     "@kubernetes/client-node": "npm:^1.4.0"
     "@opentelemetry/api": "npm:^1.9.0"
