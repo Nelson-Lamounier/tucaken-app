@@ -30,6 +30,8 @@ function makeFailClient(error: Error): { client: PoolClient; query: jest.Mock; r
 }
 
 // ─── Imports after mock setup ─────────────────────────────────────────────────
+// The Pool-taking shim end to end: VectorRetriever (@tucaken/ai) over the
+// PgVectorSearchRepository SQL (@tucaken/db), against a mocked pool.
 
 import { PgVectorRetriever } from './PgVectorRetriever.js';
 import type { IEmbeddingProvider } from '@tucaken/ai';

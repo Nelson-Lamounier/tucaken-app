@@ -35,3 +35,6 @@ export * from './inputs/ontology/SkillEmbeddingResolver';
 export * from './inputs/profile/computeUserProfileRollup';
 export * from './inputs/quality/computeKbQuality';
 export * from './inputs/quality/retrievalProbe';
+export * from './inputs/rerank/BedrockReranker';
+export * from './inputs/rerank/IReranker';
+export * from './inputs/retrieval/VectorRetriever';

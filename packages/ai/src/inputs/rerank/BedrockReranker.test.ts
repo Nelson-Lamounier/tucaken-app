@@ -4,7 +4,7 @@
  * without hitting Bedrock. The AWS SDK client is replaced with a fake.
  */
 
-import type { IReranker, RerankCandidate } from '../interfaces/IReranker.js';
+import type { IReranker, RerankCandidate } from './IReranker.js';
 
 /**
  * Lightweight stand-in for `BedrockAgentRuntimeClient.send` so the test file

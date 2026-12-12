@@ -12,14 +12,14 @@ export type {
     RerankCandidate,
     RerankResult,
     RerankOptions,
-} from './interfaces/IReranker.js';
+} from '@tucaken/ai';
 
-export { BedrockReranker } from './implementations/BedrockReranker.js';
-export type { BedrockRerankerConfig } from './implementations/BedrockReranker.js';
+export { BedrockReranker } from '@tucaken/ai';
+export type { BedrockRerankerConfig } from '@tucaken/ai';
 
 export type {
     RetrievedPassage,
     RetrieveOptions,
-} from './implementations/PgVectorRetriever.js';
+} from '@tucaken/ai';
 
-export { PgVectorRetriever } from './implementations/PgVectorRetriever.js';
+export { PgVectorRetriever } from '../shims/PgVectorRetriever.js';

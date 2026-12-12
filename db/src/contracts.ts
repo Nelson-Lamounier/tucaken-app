@@ -13,6 +13,7 @@ export type * from './contracts/inputs/stage-prep-evidence';
 export type * from './contracts/inputs/stage-prep-topics';
 export type * from './contracts/inputs/IVectorStore';
 export type * from './contracts/inputs/skill-vector';
+export type * from './contracts/inputs/vector-search';
 export type * from './contracts/outputs/IUserProfileRollupRepository';
 export type * from './contracts/outputs/case-study';
 export type * from './contracts/outputs/clustering';

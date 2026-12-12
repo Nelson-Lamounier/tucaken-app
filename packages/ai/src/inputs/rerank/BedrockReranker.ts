@@ -30,7 +30,7 @@ import type {
     RerankCandidate,
     RerankOptions,
     RerankResult,
-} from '../interfaces/IReranker.js';
+} from './IReranker.js';
 
 // Bedrock rerank models aren't offered in eu-west-1 (the cluster region), so the
 // reranker invokes a US region cross-region. Default = the FIRST-PARTY
