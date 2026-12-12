@@ -1,7 +1,7 @@
 /** @format */
 import type { UserProfileRollup } from '../profile/computeUserProfileRollup.js';
-import type { MirrorJson, RevealJson, DirectionJson, ReconciliationJson } from '@tucaken/db';
-import type { DiagnosticInputs } from '@tucaken/db';
+import type { MirrorJson, RevealJson, DirectionJson, ReconciliationJson } from '@tucaken/db/contracts';
+import type { DiagnosticInputs } from '@tucaken/db/contracts';
 
 export type ComponentKey =
     | 'profileDepth' | 'ragDepth' | 'directionConfidence'

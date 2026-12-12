@@ -1,6 +1,6 @@
 /** @format */
 import { buildEnrichRecords, sanitizeJobName, type BatchEnrichItem } from './BedrockBatchEnrich.js';
-import { buildExtractionBody } from '../rds/implementations/extractionBody.js';
+import { buildExtractionBody } from './extractionBody.js';
 
 function item(id: string, filePath: string, content: string): BatchEnrichItem {
     return { id, filePath, content };

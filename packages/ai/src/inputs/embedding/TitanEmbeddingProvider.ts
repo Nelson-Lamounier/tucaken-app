@@ -17,9 +17,8 @@ import {
     InvokeModelCommand,
 } from '@aws-sdk/client-bedrock-runtime';
 
-import type { IEmbeddingProvider } from '../interfaces/IEmbeddingProvider.js';
-import type { Pool } from 'pg';
-import { recordBedrockCost } from '../bedrock-cost.js';
+import type { IEmbeddingProvider } from './IEmbeddingProvider.js';
+import { bookUsage, type UsageLedger } from '../../telemetry/usage-ledger.js';
 
 const MODEL_ID = 'amazon.titan-embed-text-v2:0';
 
@@ -53,7 +52,7 @@ function parseTokenOverflow(err: unknown): number | null {
 }
 
 export interface TitanCostContext {
-    pool:     Pool;
+    usage:    UsageLedger;
     userId:   string;
     repoName: string;
     // 'initial' | 'full_reindex' | 'incremental' — distinguishes an initial
@@ -139,7 +138,7 @@ export class TitanEmbeddingProvider implements IEmbeddingProvider {
         };
 
         if (this.costCtx) {
-            recordBedrockCost(this.costCtx.pool, {
+            bookUsage(this.costCtx.usage, {
                 userId:       this.costCtx.userId,
                 modelId:      MODEL_ID,
                 pipeline:     'repo-sync',

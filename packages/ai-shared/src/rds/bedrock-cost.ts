@@ -1,6 +1,6 @@
 import type { Pool } from 'pg';
 
-import { checkBudget, computeCostCents, toUsageEntry, type CostRecord } from '@tucaken/ai';
+import { bookUsage, computeCostCents, type CostRecord } from '@tucaken/ai';
 import { PgUsageRepository } from '@tucaken/db';
 
 import type { AgentInvocationLog } from '../types.js';
@@ -8,35 +8,14 @@ import type { AgentInvocationLog } from '../types.js';
 export { computeCostCents, type CostRecord };
 
 /**
- * Book one model call into the usage ledger, then warn when the user's
- * month-to-date spend crosses the alert threshold or the limit. The SQL lives
- * in `@tucaken/db` `PgUsageRepository`.
+ * Book one model call into the usage ledger (`bookUsage` in `@tucaken/ai`,
+ * SQL in `@tucaken/db` `PgUsageRepository`).
  *
  * @deprecated transitional — removed when the pipelines take an `IUsageSink`
  * (Phase 3) and the jobs are repointed (Phase 4).
  */
 export async function recordBedrockCost(pool: Pool, record: CostRecord): Promise<void> {
-  const usage = new PgUsageRepository(pool);
-  await usage.record(toUsageEntry(record));
-
-  const budget = await checkBudget(usage, record.userId);
-
-  if (budget.level === 'exceeded') {
-    console.warn('[bedrock-cost] user exceeded monthly budget', {
-      userId:     record.userId,
-      spendCents: budget.spendCents,
-      limitCents: budget.limitCents,
-    });
-    // NOTE(production): throw BudgetExceededError here to reject job start
-    // when spend >= monthlyLimitCents (pre-flight check, not post-call).
-  } else if (budget.level === 'approaching') {
-    console.warn('[bedrock-cost] user approaching monthly budget', {
-      userId:     record.userId,
-      spendCents: budget.spendCents,
-      limitCents: budget.limitCents,
-      pct: budget.pct,
-    });
-  }
+  await bookUsage(new PgUsageRepository(pool), record);
 }
 
 /**

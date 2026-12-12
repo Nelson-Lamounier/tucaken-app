@@ -1,6 +1,6 @@
 /** @format */
-import type { SkillOntologyRepository } from '@tucaken/db';
-import type { IEmbeddingProvider } from '../interfaces/IEmbeddingProvider.js';
+import type { ISkillEmbeddingBackfillStore } from '@tucaken/db/contracts';
+import type { IEmbeddingProvider } from '../embedding/IEmbeddingProvider.js';
 
 export interface BackfillSkillEmbeddingsOptions {
     /** Rows fetched per batch. Default 100. */
@@ -25,7 +25,7 @@ export interface BackfillSkillEmbeddingsOptions {
  * @returns the number of skills embedded this run.
  */
 export async function backfillSkillEmbeddings(
-    repo: SkillOntologyRepository,
+    repo: ISkillEmbeddingBackfillStore,
     embedder: IEmbeddingProvider,
     opts: BackfillSkillEmbeddingsOptions = {},
 ): Promise<number> {

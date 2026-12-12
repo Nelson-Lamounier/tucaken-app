@@ -12225,6 +12225,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@tucaken/ai@workspace:packages/ai"
   dependencies:
+    "@aws-sdk/client-bedrock": "npm:^3.1001.0"
+    "@aws-sdk/client-bedrock-runtime": "npm:^3.1001.0"
+    "@aws-sdk/client-s3": "npm:^3.1001.0"
     "@opentelemetry/api": "npm:^1.9.0"
     "@tucaken/db": "workspace:*"
     "@tucaken/platform": "workspace:*"

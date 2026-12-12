@@ -1,5 +1,5 @@
 /** @format */
-import type { Pool } from 'pg';
+import type { ISkillVectorSearch } from '@tucaken/db/contracts';
 
 /**
  * Default cosine-similarity floor for accepting a nearest-canonical match.
@@ -28,27 +28,19 @@ export interface SkillMatch {
  * configuration" -> "aws auto scaling") that exact matching cannot.
  *
  * Reference data (skill_ontology) is not user-scoped, so no RLS context needed.
+ * The nearest-neighbour query lives in `@tucaken/db` (`PgSkillVectorRepository`).
  */
 export class SkillEmbeddingResolver {
     constructor(
-        private readonly pool: Pool,
+        private readonly search: ISkillVectorSearch,
         private readonly threshold: number = DEFAULT_SKILL_MATCH_THRESHOLD,
     ) {}
 
     /** @returns the nearest canonical skill above the threshold, or null. */
     async resolveByVector(queryVec: readonly number[]): Promise<SkillMatch | null> {
         if (queryVec.length === 0) return null;
-        const literal = `[${queryVec.join(',')}]`;
-        const { rows } = await this.pool.query<{ canonical_name: string; similarity: number }>(
-            `SELECT canonical_name, 1 - (embedding <=> $1::vector) AS similarity
-               FROM skill_ontology
-              WHERE embedding IS NOT NULL
-              ORDER BY embedding <=> $1::vector
-              LIMIT 1`,
-            [literal],
-        );
-        const top = rows[0];
+        const top = await this.search.nearestCanonical(queryVec);
         if (!top || top.similarity < this.threshold) return null;
-        return { canonical: top.canonical_name, similarity: top.similarity };
+        return { canonical: top.canonical, similarity: top.similarity };
     }
 }

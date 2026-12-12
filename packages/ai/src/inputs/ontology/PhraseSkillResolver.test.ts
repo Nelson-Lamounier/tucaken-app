@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect, jest } from '@jest/globals';
 import { PhraseSkillResolver } from './PhraseSkillResolver.js';
-import type { IEmbeddingProvider } from '../interfaces/IEmbeddingProvider.js';
+import type { IEmbeddingProvider } from '../embedding/IEmbeddingProvider.js';
 import type { SkillEmbeddingResolver, SkillMatch } from './SkillEmbeddingResolver.js';
 
 function fakeEmbedder(): IEmbeddingProvider & { calls: number } {

@@ -13,8 +13,8 @@
 
 import { createHash } from 'node:crypto';
 import type { RawChunk } from '@tucaken/db/domain/rds-types';
-import type { IEmbeddingProvider } from '../interfaces/IEmbeddingProvider.js';
-import type { IVectorStore } from '@tucaken/db';
+import type { IEmbeddingProvider } from '../embedding/IEmbeddingProvider.js';
+import type { IVectorStore } from '@tucaken/db/contracts';
 
 // ===== Contract ==============================================================
 

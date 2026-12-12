@@ -27,16 +27,14 @@ import {
     InvokeModelCommand,
 } from '@aws-sdk/client-bedrock-runtime';
 
-import type { IChunkEnricher, ChunkEnrichment } from '../interfaces/IChunkEnricher.js';
+import type { IChunkEnricher, ChunkEnrichment } from './IChunkEnricher.js';
 import type { RawChunk } from '@tucaken/db/domain/rds-types';
-import type { Pool } from 'pg';
-import { recordBedrockCost } from '../bedrock-cost.js';
+import { bookUsage, type UsageLedger } from '../../telemetry/usage-ledger.js';
 import { canonicaliseSkills } from '../ontology/canonicaliseSkills.js';
-import { NullOntologyGapRecorder } from '@tucaken/db';
-import type { IOntologyGapRecorder } from '@tucaken/db';
+import type { IOntologyGapRecorder } from '@tucaken/db/contracts';
 import { buildExtractionBody, buildPackExtractionBody, parsePackSkills, type PackBodyItem } from './extractionBody.js';
 import { buildCanonicalExtractionBody, buildCanonicalPackExtractionBody, parseCanonicalSkills, parseCanonicalPackSkills, type CanonicalSplit } from './canonicalVocabExtraction.js';
-import { BedrockBatchEnrich, buildEnrichRecords, type BatchEnrichItem } from '../../bedrock/BedrockBatchEnrich.js';
+import { BedrockBatchEnrich, buildEnrichRecords, type BatchEnrichItem } from './BedrockBatchEnrich.js';
 
 const DEFAULT_MODEL_ID = 'anthropic.claude-haiku-4-5-20251001-v1:0';
 
@@ -83,6 +81,12 @@ export interface BedrockChunkEnricherConfig {
     readonly recorder?: IOntologyGapRecorder;
 }
 
+/** No-op gap recorder (the default), as `NullOntologyGapRecorder` in @tucaken/db. */
+const NULL_GAP_RECORDER: IOntologyGapRecorder = {
+    record: () => {},
+    flush: async () => {},
+};
+
 /**
  * Per-job context for recording enrichment spend into `prompt_invocations`.
  * Mirrors {@link TitanCostContext}: without it the enricher silently invokes
@@ -90,7 +94,7 @@ export interface BedrockChunkEnricherConfig {
  * $8 of Haiku invisibly.
  */
 export interface ChunkEnricherCostContext {
-    pool:     Pool;
+    usage:    UsageLedger;
     userId:   string;
     repoName: string;
     // 'initial' | 'full_reindex' | 'incremental' — distinguishes an initial
@@ -129,7 +133,7 @@ export class BedrockChunkEnricher implements IChunkEnricher {
         this.costCtx = costCtx;
         this.aliasToCanonical = config.aliasToCanonical;
         this.resolveSkill = config.resolveSkill;
-        this.recorder = config.recorder ?? new NullOntologyGapRecorder();
+        this.recorder = config.recorder ?? NULL_GAP_RECORDER;
     }
 
     static fromEnvironment(
@@ -155,7 +159,7 @@ export class BedrockChunkEnricher implements IChunkEnricher {
     private bookCost(parsed: AnthropicResponse): void {
         if (!this.costCtx) return;
         this.pendingCosts.push(
-            recordBedrockCost(this.costCtx.pool, {
+            bookUsage(this.costCtx.usage, {
                 userId:       this.costCtx.userId,
                 modelId:      this.modelId,
                 pipeline:     'repo-sync',

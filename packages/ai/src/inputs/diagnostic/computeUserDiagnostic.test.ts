@@ -2,13 +2,13 @@
 import { describe, it, expect } from '@jest/globals';
 import { computeUserDiagnostic, WEIGHTS, KB_SCORE_THRESHOLD } from './computeUserDiagnostic.js';
 import type {
-    UserProfileRollup,
     MirrorJson,
     RevealJson,
     DirectionJson,
     ReconciliationJson,
     DiagnosticInputs,
-} from '@tucaken/ai-shared';
+} from '@tucaken/db/contracts';
+import type { UserProfileRollup } from '@tucaken/db/domain/profile-rollup';
 
 const baseRollup = {
     version: 1,

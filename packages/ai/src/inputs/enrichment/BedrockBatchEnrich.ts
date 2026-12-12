@@ -13,7 +13,7 @@
 import { BedrockClient, CreateModelInvocationJobCommand, GetModelInvocationJobCommand } from '@aws-sdk/client-bedrock';
 import { S3Client, PutObjectCommand, GetObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
 
-import { buildExtractionBody, parseExtractionSkills } from '../rds/implementations/extractionBody.js';
+import { buildExtractionBody, parseExtractionSkills } from './extractionBody.js';
 
 /**
  * One thing to enrich in a batch — granularity-agnostic. `id` is the caller's

@@ -24,7 +24,7 @@ jest.mock('@aws-sdk/client-bedrock-runtime', () => ({
 }));
 
 const mockRecordBedrockCost = jest.fn<() => Promise<void>>(async () => {});
-jest.mock('../bedrock-cost.js', () => ({ recordBedrockCost: mockRecordBedrockCost }));
+jest.mock('../../telemetry/usage-ledger.js', () => ({ bookUsage: mockRecordBedrockCost }));
 
 import { TitanEmbeddingProvider } from './TitanEmbeddingProvider.js';
 

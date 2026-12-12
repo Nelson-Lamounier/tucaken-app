@@ -15,28 +15,9 @@ import type { Pool } from 'pg';
 
 type Queryable = Pick<Pool, 'query'>;
 
-export interface OntologyGap {
-    readonly kind: 'skill' | 'tech';
-    /** Normalised (lowercased, trimmed) phrase that did not canonicalise. */
-    readonly rawPhrase: string;
-    /** 'raw' = no canonical found; 'low_fold' = low-confidence embedding fold (future). */
-    readonly method?: 'raw' | 'low_fold';
-    readonly resolvedCanonical?: string | null;
-    readonly similarity?: number | null;
-}
+import type { IOntologyGapRecorder, OntologyGap, OntologyGapContext } from '../../contracts/outputs/ontology-gap';
 
-/** Run-constant context stamped onto every recorded gap. */
-export interface OntologyGapContext {
-    readonly userId?: string | null;
-    readonly repoFullName?: string | null;
-    readonly modelId?: string | null;
-    readonly ontologyVersion?: number | null;
-}
-
-export interface IOntologyGapRecorder {
-    record(gap: OntologyGap): void;
-    flush(): Promise<void>;
-}
+export type { IOntologyGapRecorder, OntologyGap, OntologyGapContext };
 
 /** No-op recorder — the default, so existing callers/evals are unaffected. */
 export class NullOntologyGapRecorder implements IOntologyGapRecorder {

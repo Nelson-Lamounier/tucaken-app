@@ -1,8 +1,8 @@
 /** @format */
 import { describe, it, expect, jest } from '@jest/globals';
 import { backfillSkillEmbeddings } from './backfillSkillEmbeddings.js';
-import type { SkillOntologyRepository } from '@tucaken/db';
-import type { IEmbeddingProvider } from '../interfaces/IEmbeddingProvider.js';
+import type { ISkillEmbeddingBackfillStore } from '@tucaken/db/contracts';
+import type { IEmbeddingProvider } from '../embedding/IEmbeddingProvider.js';
 
 /** Repo stub that hands out a fixed queue of batches, then empties. */
 function fakeRepo(batches: { id: string; canonicalName: string }[][]) {
@@ -11,7 +11,7 @@ function fakeRepo(batches: { id: string; canonicalName: string }[][]) {
     const repo = {
         loadCanonicalsNeedingEmbedding: jest.fn(async () => batches[call++] ?? []),
         updateEmbedding: jest.fn(async (id: string, vec: readonly number[]) => { updates.push({ id, vec }); }),
-    } as unknown as SkillOntologyRepository;
+    } as unknown as ISkillEmbeddingBackfillStore;
     return { repo, updates };
 }
 

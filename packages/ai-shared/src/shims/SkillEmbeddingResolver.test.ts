@@ -2,6 +2,9 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { SkillEmbeddingResolver } from './SkillEmbeddingResolver.js';
 
+// The Pool-taking shim end to end: the resolver in @tucaken/ai over the
+// PgSkillVectorRepository SQL in @tucaken/db.
+
 function fakePool(rows: unknown[]) {
     const query = jest.fn(async () => ({ rows }));
     return { pool: { query } as never, query };

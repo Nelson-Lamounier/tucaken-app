@@ -22,7 +22,7 @@
  * Stored in `source_signals` JSONB (the designated evidence trail) — additive,
  * no schema migration, mirroring the tech-extractor's metadata-stamp pattern.
  */
-import { normalizeAlias } from '../../rds/ontology/OntologyResolver.js';
+import { normalizeAlias } from '@tucaken/ai';
 import type { SourceSignal } from './case-study-types.js';
 
 /** One `technology_evidence` row (joined to its canonical name) for a project. */

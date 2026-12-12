@@ -31,33 +31,34 @@ export type {
 // Interfaces
 export type { IVectorStore }          from '@tucaken/db';
 export type { ISyncStateRepository }  from '@tucaken/db';
-export type { IEmbeddingProvider }    from './interfaces/IEmbeddingProvider.js';
-export type { IChunkEnricher, ChunkEnrichment } from './interfaces/IChunkEnricher.js';
+export type { IEmbeddingProvider }    from '@tucaken/ai';
+export type { IChunkEnricher, ChunkEnrichment } from '@tucaken/ai';
 
 // Implementations
 export { RdsVectorStore }            from '@tucaken/db';
 export type { RdsClientConfig }      from '@tucaken/db';
 export { RdsExperienceVectorStore }  from '@tucaken/db';
 export { RdsSyncStateRepository }    from '@tucaken/db';
-export { TitanEmbeddingProvider }    from './implementations/TitanEmbeddingProvider.js';
-export type { TitanCostContext }     from './implementations/TitanEmbeddingProvider.js';
-export { BedrockChunkEnricher }      from './implementations/BedrockChunkEnricher.js';
-export type { BedrockChunkEnricherConfig } from './implementations/BedrockChunkEnricher.js';
+export { TitanEmbeddingProvider }    from '../shims/TitanEmbeddingProvider.js';
+export type { TitanCostContext }     from '../shims/TitanEmbeddingProvider.js';
+export { BedrockChunkEnricher }      from '../shims/BedrockChunkEnricher.js';
+export type { ChunkEnricherCostContext } from '../shims/BedrockChunkEnricher.js';
+export type { BedrockChunkEnricherConfig } from '@tucaken/ai';
 
 // Runtime credential hydration — SSM host + Secrets Manager password
 export { hydrateRdsEnv }             from '@tucaken/db';
 
 // Quality
-export { computeKbQuality } from './quality/computeKbQuality.js';
+export { computeKbQuality } from '@tucaken/ai';
 export type {
     KbQualityFactor,
     KbQualityBreakdown,
     KbQualityResult,
     KbQualityInput,
-} from './quality/computeKbQuality.js';
+} from '@tucaken/ai';
 
 // Profile
-export { computeUserProfileRollup } from './profile/computeUserProfileRollup.js';
+export { computeUserProfileRollup } from '@tucaken/ai';
 export type {
     ProfileAggInput,
     LanguageStat,
@@ -65,7 +66,7 @@ export type {
     ActivityArcEntry,
     UserProfileRollup,
     UserProfileRollupResult,
-} from './profile/computeUserProfileRollup.js';
+} from '@tucaken/ai';
 
 export type { IUserProfileRollupRepository, MirrorJson, RevealJson, ArchetypeFit, SeniorityCall, DirectionJson, UnsupportedClaim, UndersoldStrength, ReconciliationJson, DiagnosticJson, RollupRow } from '@tucaken/db';
 export { RdsUserProfileRollupRepository } from '@tucaken/db';
@@ -87,13 +88,13 @@ export { RdsRepoFileStateRepository } from '@tucaken/db';
 export { reconcileRepoName } from '@tucaken/db';
 
 // Diagnostic (pure deterministic formula)
-export { computeUserDiagnostic, WEIGHTS, KB_SCORE_THRESHOLD } from './diagnostic/computeUserDiagnostic.js';
+export { computeUserDiagnostic, WEIGHTS, KB_SCORE_THRESHOLD } from '@tucaken/ai';
 export type {
     ComponentKey,
     ComponentSubScore,
     DiagnosticComputed,
     DiagnosticComputeInput,
-} from './diagnostic/computeUserDiagnostic.js';
+} from '@tucaken/ai';
 
 export type {
     IRetrievalProbe,
@@ -102,43 +103,43 @@ export type {
     RetrievalQuestionResult,
     RetrievalStatus,
     RankCandidate,
-} from './quality/retrievalProbe.js';
+} from '@tucaken/ai';
 export {
     sampleChunks,
     matchRank,
     scoreRetrieval,
     buildRetrievalSuggestions,
-} from './quality/retrievalProbe.js';
+} from '@tucaken/ai';
 
 // Bedrock cost tracking
 export { recordBedrockCost, computeCostCents, recordInvocationToRds } from './bedrock-cost.js';
 export type { CostRecord } from './bedrock-cost.js';
 
 // Technology graph (Layer 1)
-export { OntologyResolver, normalizeAlias } from './ontology/OntologyResolver.js';
-export { SkillEmbeddingResolver, DEFAULT_SKILL_MATCH_THRESHOLD } from './ontology/SkillEmbeddingResolver.js';
-export type { SkillMatch } from './ontology/SkillEmbeddingResolver.js';
-export { PhraseSkillResolver } from './ontology/PhraseSkillResolver.js';
-export { canonicaliseSkills } from './ontology/canonicaliseSkills.js';
+export { OntologyResolver, normalizeAlias } from '@tucaken/ai';
+export { SkillEmbeddingResolver, DEFAULT_SKILL_MATCH_THRESHOLD } from '../shims/SkillEmbeddingResolver.js';
+export type { SkillMatch } from '@tucaken/ai';
+export { PhraseSkillResolver } from '@tucaken/ai';
+export { canonicaliseSkills } from '@tucaken/ai';
 export { RdsOntologyGapRecorder, NullOntologyGapRecorder } from '@tucaken/db';
 export type { IOntologyGapRecorder, OntologyGap, OntologyGapContext } from '@tucaken/db';
-export { dedupeSkillCanonicals } from './ontology/dedupeSkillCanonicals.js';
-export type { DedupCandidate, DedupAction, DedupOptions } from './ontology/dedupeSkillCanonicals.js';
-export { groupChunksByFile } from './enrichment/groupChunksByFile.js';
-export type { FileEnrichUnit } from './enrichment/groupChunksByFile.js';
-export { assignSkillsToChunks } from './enrichment/assignSkillsToChunks.js';
-export type { SkillAssignment, SkillEvidence } from './enrichment/assignSkillsToChunks.js';
-export { tier1SkillsFromTech } from './enrichment/tier1-skill-rules.js';
+export { dedupeSkillCanonicals } from '@tucaken/ai';
+export type { DedupCandidate, DedupAction, DedupOptions } from '@tucaken/ai';
+export { groupChunksByFile } from '@tucaken/ai';
+export type { FileEnrichUnit } from '@tucaken/ai';
+export { assignSkillsToChunks } from '@tucaken/ai';
+export type { SkillAssignment, SkillEvidence } from '@tucaken/ai';
+export { tier1SkillsFromTech } from '@tucaken/ai';
 export { TechSkillMapRepository } from '@tucaken/db';
-export { packChunks } from './enrichment/packChunks.js';
-export type { PackItem, ChunkPack } from './enrichment/packChunks.js';
-export { buildCanonicalExtractionBody, parseCanonicalSkills } from './implementations/canonicalVocabExtraction.js';
-export type { CanonicalSplit } from './implementations/canonicalVocabExtraction.js';
+export { packChunks } from '@tucaken/ai';
+export type { PackItem, ChunkPack } from '@tucaken/ai';
+export { buildCanonicalExtractionBody, parseCanonicalSkills } from '@tucaken/ai';
+export type { CanonicalSplit } from '@tucaken/ai';
 export { SkillOntologyWriteRepository } from '@tucaken/db';
-export { scoreSkillResolution } from './ontology/evaluateSkillResolution.js';
-export type { ResolutionOutcome, ResolutionScore } from './ontology/evaluateSkillResolution.js';
-export { backfillSkillEmbeddings } from './ontology/backfillSkillEmbeddings.js';
-export type { BackfillSkillEmbeddingsOptions } from './ontology/backfillSkillEmbeddings.js';
+export { scoreSkillResolution } from '@tucaken/ai';
+export type { ResolutionOutcome, ResolutionScore } from '@tucaken/ai';
+export { backfillSkillEmbeddings } from '@tucaken/ai';
+export type { BackfillSkillEmbeddingsOptions } from '@tucaken/ai';
 export { TechnologyOntologyRepository }     from '@tucaken/db';
 export type { TechTransferGroup, TransferTier } from '@tucaken/db';
 export { SkillOntologyRepository }          from '@tucaken/db';

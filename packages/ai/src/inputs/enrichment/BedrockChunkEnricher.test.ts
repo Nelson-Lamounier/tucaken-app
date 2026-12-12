@@ -11,11 +11,11 @@ jest.mock('@aws-sdk/client-bedrock-runtime', () => ({
 }));
 
 const mockRecordBedrockCost = jest.fn<() => Promise<void>>(async () => {});
-jest.mock('../bedrock-cost.js', () => ({ recordBedrockCost: mockRecordBedrockCost }));
+jest.mock('../../telemetry/usage-ledger.js', () => ({ bookUsage: mockRecordBedrockCost }));
 
 import { BedrockChunkEnricher } from './BedrockChunkEnricher.js';
 import type { RawChunk } from '@tucaken/db/domain/rds-types';
-import type { Pool } from 'pg';
+import type { UsageLedger } from '../../telemetry/usage-ledger.js';
 
 function chunk(): RawChunk {
     return {
@@ -136,15 +136,15 @@ describe('BedrockChunkEnricher', () => {
 
     it('records bedrock cost from response usage when costCtx is provided', async () => {
         mockSend.mockResolvedValueOnce(bedrockReply({ skills: [], technologies: [] }));
-        const pool = {} as Pool;
+        const usage = {} as UsageLedger;
 
         await new BedrockChunkEnricher(
             { modelId: 'eu.anthropic.claude-haiku-4-5-20251001-v1:0' },
-            { pool, userId: 'user-1', repoName: 'owner/repo' },
+            { usage, userId: 'user-1', repoName: 'owner/repo' },
         ).enrich(chunk());
 
         expect(mockRecordBedrockCost).toHaveBeenCalledTimes(1);
-        expect(mockRecordBedrockCost).toHaveBeenCalledWith(pool, expect.objectContaining({
+        expect(mockRecordBedrockCost).toHaveBeenCalledWith(usage, expect.objectContaining({
             userId:       'user-1',
             pipeline:     'repo-sync',
             repoName:     'owner/repo',
@@ -161,16 +161,16 @@ describe('BedrockChunkEnricher', () => {
                 content: [{ type: 'text', text: 'sorry' }],
             })),
         });
-        const pool = {} as Pool;
+        const usage = {} as UsageLedger;
 
         const result = await new BedrockChunkEnricher(
             {},
-            { pool, userId: 'user-1', repoName: 'owner/repo' },
+            { usage, userId: 'user-1', repoName: 'owner/repo' },
         ).enrich(chunk());
 
         expect(result).toEqual({ skills: [], technologies: [] });
         expect(mockRecordBedrockCost).toHaveBeenCalledTimes(1);
-        expect(mockRecordBedrockCost).toHaveBeenCalledWith(pool, expect.objectContaining({
+        expect(mockRecordBedrockCost).toHaveBeenCalledWith(usage, expect.objectContaining({
             inputTokens: 7, outputTokens: 0,
         }));
     });
@@ -192,7 +192,7 @@ describe('BedrockChunkEnricher', () => {
             })),
         });
 
-        const result = await new BedrockChunkEnricher({}, { pool: {} as Pool, userId: 'u', repoName: 'r' })
+        const result = await new BedrockChunkEnricher({}, { usage: {} as UsageLedger, userId: 'u', repoName: 'r' })
             .enrichPack([{ key: 'a', filePath: 'a.ts', content: 'x' }, { key: 'b', filePath: 'b.ts', content: 'y' }]);
 
         expect(result.get('a')?.skills).toEqual(['kubernetes networking']);
@@ -204,7 +204,7 @@ describe('BedrockChunkEnricher', () => {
     it('enrichTextCanonical: in-vocab terms -> canonical, others -> NEW growth queue', async () => {
         mockSend.mockResolvedValueOnce(bedrockReply({ skills: ['kubernetes', 'NEW: webassembly', 'iac with cdk'] }));
 
-        const result = await new BedrockChunkEnricher({}, { pool: {} as Pool, userId: 'u', repoName: 'r' })
+        const result = await new BedrockChunkEnricher({}, { usage: {} as UsageLedger, userId: 'u', repoName: 'r' })
             .enrichTextCanonical(['kubernetes', 'terraform'], 'a.ts', 'k8s manifest');
 
         expect(result.canonical).toEqual(['kubernetes']);               // only in-vocab kept
@@ -217,7 +217,7 @@ describe('BedrockChunkEnricher', () => {
         mockRecordBedrockCost.mockImplementationOnce(() => new Promise<void>((res) => { setTimeout(() => { settled = true; res(); }, 20); }));
         mockSend.mockResolvedValueOnce(bedrockReply({ skills: ['kubernetes'] }));
 
-        const enricher = new BedrockChunkEnricher({}, { pool: {} as Pool, userId: 'u', repoName: 'r' });
+        const enricher = new BedrockChunkEnricher({}, { usage: {} as UsageLedger, userId: 'u', repoName: 'r' });
         await enricher.enrichTextCanonical(['kubernetes'], 'a.ts', 'k8s');
         expect(settled).toBe(false);   // cost write still in flight right after enrich
 

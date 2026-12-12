@@ -8,10 +8,10 @@ export type { RdsClientConfig } from '@tucaken/db';
 
 export { RdsSyncStateRepository } from '@tucaken/db';
 
-export { TitanEmbeddingProvider } from './TitanEmbeddingProvider.js';
+export { TitanEmbeddingProvider } from '../../shims/TitanEmbeddingProvider.js';
 
-export { BedrockChunkEnricher }   from './BedrockChunkEnricher.js';
-export type { BedrockChunkEnricherConfig } from './BedrockChunkEnricher.js';
+export { BedrockChunkEnricher }   from '../../shims/BedrockChunkEnricher.js';
+export type { BedrockChunkEnricherConfig } from '@tucaken/ai';
 
 export { RdsUserProfileRollupRepository } from '@tucaken/db';
 export { RdsCareerHistoryReadRepository } from '@tucaken/db';

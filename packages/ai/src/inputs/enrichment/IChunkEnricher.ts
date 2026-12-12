@@ -20,8 +20,8 @@
  */
 
 import type { RawChunk } from '@tucaken/db/domain/rds-types';
-import type { BatchEnrichItem } from '../../bedrock/BedrockBatchEnrich.js';
-import type { PackBodyItem } from '../implementations/extractionBody.js';
+import type { BatchEnrichItem } from './BedrockBatchEnrich.js';
+import type { PackBodyItem } from './extractionBody.js';
 
 export interface ChunkEnrichment {
     /** Domain capabilities (e.g. "kubernetes networking"). Lowercased. */

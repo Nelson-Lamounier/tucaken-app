@@ -32,7 +32,7 @@ function makeFailClient(error: Error): { client: PoolClient; query: jest.Mock; r
 // ─── Imports after mock setup ─────────────────────────────────────────────────
 
 import { PgVectorRetriever } from './PgVectorRetriever.js';
-import type { IEmbeddingProvider } from '../../rds/interfaces/IEmbeddingProvider.js';
+import type { IEmbeddingProvider } from '@tucaken/ai';
 
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
 

@@ -1,5 +1,5 @@
 import type { Pool, PoolClient } from 'pg';
-import type { IEmbeddingProvider } from '../../rds/interfaces/IEmbeddingProvider.js';
+import type { IEmbeddingProvider } from '@tucaken/ai';
 
 export interface RetrievedPassage {
     text:      string;

@@ -1,5 +1,5 @@
 /** @format */
-import type { IEmbeddingProvider } from '../interfaces/IEmbeddingProvider.js';
+import type { IEmbeddingProvider } from '../embedding/IEmbeddingProvider.js';
 import type { SkillEmbeddingResolver } from './SkillEmbeddingResolver.js';
 
 /**
