@@ -2,8 +2,8 @@
  * @format
  * Cache hub for the ai-shared facade. The Redis caches (RedisExactCache,
  * RedisReadCache, shared client/config) live in @tucaken/platform;
- * PgSemanticCache (Postgres + pgvector) stays here until it moves to
- * @tucaken/db.
+ * PgSemanticCache keeps the embedding and fail-open policy here; its SQL
+ * lives in @tucaken/db (PgSemanticCacheStore).
  */
 
 export { PgSemanticCache } from './pg-semantic-cache.js';
