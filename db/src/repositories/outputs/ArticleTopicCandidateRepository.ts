@@ -1,56 +1,16 @@
 /** @format */
 import type { Pool, PoolClient } from 'pg';
 
-/** A measured number extracted from repo evidence, safe for the Writer to cite. */
-export interface VerifiedMetric {
-    readonly label: string;
-    readonly value: string;
-    readonly unit?: string;
-    readonly source?: string;
-}
+import type {
+    ArticleTopicCandidate,
+    ArticleTopicCandidateInput,
+    ArticleTopicCandidateStatus,
+    EvidenceRef,
+    IArticleTopicCandidateWriter,
+    VerifiedMetric,
+} from '../../contracts/outputs/article-topic-candidates';
 
-/** A citation to the repo evidence a candidate was derived from. */
-export interface EvidenceRef {
-    readonly type: 'commit' | 'pr' | 'file' | 'readme';
-    readonly ref: string;
-    readonly url?: string;
-}
-
-/** Input to create a topic candidate (github_repo_id is BIGINT — pass as string). */
-export interface ArticleTopicCandidateInput {
-    readonly userId:               string;
-    readonly githubRepoId:         string;
-    readonly repoFullName?:        string;
-    readonly projectId?:           string;
-    readonly sourcePipelineRunId?: string;
-    readonly title:                string;
-    readonly problem:              string;
-    readonly angle?:               string;
-    readonly primaryKeyword?:      string;
-    readonly evidenceRefs?:        readonly EvidenceRef[];
-    readonly verifiedMetrics?:     readonly VerifiedMetric[];
-    readonly skills?:              readonly string[];
-}
-
-export type ArticleTopicCandidateStatus = 'suggested' | 'used' | 'dismissed';
-
-export interface ArticleTopicCandidate {
-    readonly id:               string;
-    readonly userId:           string;
-    readonly githubRepoId:     string;
-    readonly repoFullName:     string | null;
-    readonly title:            string;
-    readonly problem:          string;
-    readonly angle:            string | null;
-    readonly primaryKeyword:   string | null;
-    readonly evidenceRefs:     EvidenceRef[];
-    readonly verifiedMetrics:  VerifiedMetric[];
-    readonly skills:           string[];
-    readonly status:           ArticleTopicCandidateStatus;
-    readonly usedArticleSlug:  string | null;
-    readonly createdAt:        Date;
-    readonly updatedAt:        Date;
-}
+export type { ArticleTopicCandidate, ArticleTopicCandidateInput, ArticleTopicCandidateStatus, EvidenceRef, VerifiedMetric };
 
 function rowToCandidate(row: Record<string, unknown>): ArticleTopicCandidate {
     return {
@@ -79,7 +39,7 @@ function rowToCandidate(row: Record<string, unknown>): ArticleTopicCandidate {
  * survives renames) and scoped by user_id, so a future v2 can open the feature
  * to non-admin users without a schema change.
  */
-export class ArticleTopicCandidateRepository {
+export class ArticleTopicCandidateRepository implements IArticleTopicCandidateWriter {
     constructor(private readonly pool: Pool) {}
 
     /**

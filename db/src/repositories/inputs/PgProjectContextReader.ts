@@ -9,6 +9,8 @@
 import type { Pool } from 'pg';
 
 import type {
+    CaseStudyHeaderRow,
+    CaseStudySectionRows,
     ChangedFileRow,
     CommitSpanRow,
     ContextCommitRow,
@@ -19,6 +21,7 @@ import type {
     DescriptionEmbeddingRow,
     DifficultyAreaRow,
     FileClassCountRow,
+    GithubRepoIdRow,
     IProjectContextReader,
     KbChunkRow,
     ReadmeChunkRow,
@@ -338,6 +341,49 @@ export class PgProjectContextReader implements IProjectContextReader {
              LEFT JOIN repo_sync_state    s  ON s.user_id  = r.user_id AND s.repo_full_name  = r.full_name
              WHERE r.user_id = $1`,
             [userId],
+        )).rows;
+    }
+
+    async getCaseStudyHeader(projectId: string): Promise<CaseStudyHeaderRow | null> {
+        const res = await this.pool.query<CaseStudyHeaderRow>(
+            `SELECT tagline, pitch, case_study_generated_at FROM projects WHERE id = $1`,
+            [projectId],
+        );
+        return res.rows[0] ?? null;
+    }
+
+    async listCaseStudySections(projectId: string): Promise<CaseStudySectionRows> {
+        const [decisions, highlights, challenges, stack] = await Promise.all([
+            this.pool.query<CaseStudySectionRows['decisions'][number]>(
+                `SELECT title, context, decision, consequences, confidence, source_signals
+                   FROM project_decisions WHERE project_id = $1 ORDER BY order_index`,
+                [projectId],
+            ),
+            this.pool.query<CaseStudySectionRows['highlights'][number]>(
+                `SELECT title, description, source_signals
+                   FROM project_highlights WHERE project_id = $1 ORDER BY order_index`,
+                [projectId],
+            ),
+            this.pool.query<CaseStudySectionRows['challenges'][number]>(
+                `SELECT problem, solution, source_signals
+                   FROM project_challenges WHERE project_id = $1 ORDER BY order_index`,
+                [projectId],
+            ),
+            this.pool.query<CaseStudySectionRows['stack'][number]>(
+                `SELECT category, name, justification, source_signals
+                   FROM project_stack_items WHERE project_id = $1 ORDER BY order_index`,
+                [projectId],
+            ),
+        ]);
+        return { decisions: decisions.rows, highlights: highlights.rows, challenges: challenges.rows, stack: stack.rows };
+    }
+
+    async listGithubRepoIds(userId: string, fullNames: readonly string[]): Promise<GithubRepoIdRow[]> {
+        return (await this.pool.query<GithubRepoIdRow>(
+            `SELECT full_name, github_repo_id::text AS github_repo_id
+               FROM repositories
+              WHERE user_id = $1 AND full_name = ANY($2::text[]) AND github_repo_id IS NOT NULL`,
+            [userId, [...fullNames]],
         )).rows;
     }
 }

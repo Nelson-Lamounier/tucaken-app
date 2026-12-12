@@ -7,6 +7,7 @@
  */
 export { createPool, poolConfigFromEnv, type PoolConfigInput } from './client/create-pool';
 export { withUserRls } from './client/with-user-rls';
+export { scopedRepository } from './client/scoped-repository';
 export {
     withDbConnectRetry,
     isConnectionError,
@@ -70,12 +71,14 @@ export type * from './contracts/inputs/IDiagnosticInputsReadRepository';
 export type * from './contracts/inputs/IOAuthConnectionsRepository';
 export type * from './contracts/inputs/ISyncStateRepository';
 export type * from './contracts/inputs/project-context';
+export type * from './contracts/inputs/project-ontology';
 export type * from './contracts/inputs/stage-prep-evidence';
 export type * from './contracts/inputs/stage-prep-topics';
 export type * from './contracts/inputs/IVectorStore';
 export type * from './contracts/inputs/skill-vector';
 export type * from './contracts/inputs/vector-search';
 export type * from './contracts/outputs/IUserProfileRollupRepository';
+export type * from './contracts/outputs/article-topic-candidates';
 export type * from './contracts/outputs/case-study';
 export type * from './contracts/outputs/clustering';
 export type * from './contracts/outputs/confirmed-project';

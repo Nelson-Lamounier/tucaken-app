@@ -1,5 +1,6 @@
 /** @format */
 import type { Pool } from 'pg';
+import type { IProjectOntologyReader } from '../../contracts/inputs/project-ontology';
 import type { ArchetypeDef, StageOverlay, StageId } from '../../domain/archetype-types';
 
 interface ArchetypeRow {
@@ -20,7 +21,7 @@ function toArchetype(r: ArchetypeRow): ArchetypeDef {
         expectedArtifacts: r.expected_artifacts ?? [],
     };
 }
-export class RdsProjectOntologyRepository {
+export class RdsProjectOntologyRepository implements IProjectOntologyReader {
     constructor(private readonly pool: Pool) {}
     async getArchetype(id: string): Promise<ArchetypeDef | null> {
         const r = await this.pool.query<ArchetypeRow>(
