@@ -8,7 +8,7 @@ import {
 import type { ImportRunCounts } from '@tucaken/ai-shared';
 
 import { parseEnv } from './env.js';
-import { BedrockBatchClassifier, parseModelOutput } from './categorization/BedrockBatchClassifier.js';
+import { BedrockBatchClassifier, parseModelOutput } from './ai/outputs/agents/BedrockBatchClassifier.js';
 
 const obs = bootstrapK8sObservability({ serviceName: 'ontology-importer-followup' });
 const log = obs.logger;

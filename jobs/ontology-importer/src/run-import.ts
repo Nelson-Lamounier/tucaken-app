@@ -11,8 +11,8 @@ import { parseEnv } from './env.js';
 import { ALL_SOURCES } from './sources/index.js';
 import { Categorizer } from './categorization/Categorizer.js';
 import { OntologyImporter } from './importer/OntologyImporter.js';
-import { BedrockBatchClassifier, buildJsonlRecords } from './categorization/BedrockBatchClassifier.js';
-import type { PooledItem } from './categorization/BedrockBatchClassifier.js';
+import { BedrockBatchClassifier, buildJsonlRecords } from './ai/outputs/agents/BedrockBatchClassifier.js';
+import type { PooledItem } from './ai/outputs/agents/BedrockBatchClassifier.js';
 import { buildMetrics } from './metrics.js';
 
 const obs = bootstrapK8sObservability({ serviceName: 'ontology-importer' });

@@ -4,7 +4,7 @@ import { OntologyImporter } from '../importer/OntologyImporter.js';
 import type { OntologyWritePort, ImportSourcePort } from '../importer/OntologyImporter.js';
 import { Categorizer } from '../categorization/Categorizer.js';
 import { FakeSource } from '../sources/FakeSource.js';
-import { buildJsonlRecords, parseModelOutput } from '../categorization/BedrockBatchClassifier.js';
+import { buildJsonlRecords, parseModelOutput } from '../ai/outputs/agents/BedrockBatchClassifier.js';
 
 /** In-memory OntologyWritePort backed by JS Maps so runs are idempotent. */
 class InMemoryOntologyWrite implements OntologyWritePort {

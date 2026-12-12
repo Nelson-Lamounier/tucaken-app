@@ -16,7 +16,7 @@ import { parseEnv } from './env.js';
 import {
     ProseSafeTagger, PROSE_SAFE_MODEL_DEFAULT, verdictToProseSafe,
     type AliasItem,
-} from './categorization/ProseSafeTagger.js';
+} from './ai/outputs/agents/ProseSafeTagger.js';
 
 const obs = bootstrapK8sObservability({ serviceName: 'ontology-importer-prose-tagger' });
 const log = obs.logger;
