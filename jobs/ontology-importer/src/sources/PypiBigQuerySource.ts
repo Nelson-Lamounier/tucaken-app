@@ -1,7 +1,7 @@
 /** @format */
 import { request } from 'undici';
 import type { Source, RawImportEntry } from './Source.js';
-import type { OntologyCategory } from '@tucaken/ai-shared';
+import type { OntologyCategory } from '@tucaken/db/domain/ontology-import';
 
 interface PypiDoc { info?: { name?: string; summary?: string; classifiers?: string[]; keywords?: string; project_urls?: Record<string, string> } }
 

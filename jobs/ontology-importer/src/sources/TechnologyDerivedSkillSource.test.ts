@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
 import { TechnologyDerivedSkillSource, type TechOntologyRow } from './TechnologyDerivedSkillSource.js';
-import type { RawImportEntry } from '@tucaken/ai-shared';
+import type { RawImportEntry } from '@tucaken/db/domain/ontology-import';
 
 async function collect(src: TechnologyDerivedSkillSource): Promise<RawImportEntry[]> {
     const out: RawImportEntry[] = [];

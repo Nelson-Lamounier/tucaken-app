@@ -1,5 +1,5 @@
 /** @format */
-import type { ImportRunCounts } from '@tucaken/ai-shared';
+import type { ImportRunCounts } from '@tucaken/db/domain/ontology-import';
 
 /** One-line human summary of a run. */
 export function formatRunSummary(source: string, counts: ImportRunCounts): string {

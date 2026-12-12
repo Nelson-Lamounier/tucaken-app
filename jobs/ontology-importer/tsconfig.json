@@ -10,10 +10,10 @@
       "path": "../../packages/platform"
     },
     {
-      "path": "../../packages/ai-shared"
+      "path": "../../db"
     },
     {
-      "path": "../../db"
+      "path": "../../packages/ai"
     }
   ],
   "include": [

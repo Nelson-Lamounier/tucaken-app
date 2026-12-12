@@ -27,7 +27,7 @@ const restrictDynamic = (re, message) => [
  * and no facade anywhere; `pg` only in its `src/run-*.ts` composition roots.
  * Add a job here as it is repointed.
  */
-const REPOINTED_JOBS = ['resume-import-processor'];
+const REPOINTED_JOBS = ['resume-import-processor', 'ontology-importer'];
 
 const MODEL_SDK = 'Model SDKs belong in @tucaken/ai only; take an AI client from @tucaken/ai.';
 const JOB_FACADE = 'This job is repointed: import from @tucaken/ai, @tucaken/db or @tucaken/platform.';

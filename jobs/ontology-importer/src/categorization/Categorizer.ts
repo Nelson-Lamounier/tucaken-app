@@ -1,6 +1,6 @@
 /** @format */
-import type { OntologyCategory, CategorizationResult, RawImportEntry } from '@tucaken/ai-shared';
-import { ONTOLOGY_CATEGORIES } from '@tucaken/ai-shared';
+import type { OntologyCategory, CategorizationResult, RawImportEntry } from '@tucaken/db/domain/ontology-import';
+import { ONTOLOGY_CATEGORIES } from '@tucaken/db/domain/ontology-import';
 import patterns from './patterns.json';
 import overrides from './overrides.json';
 

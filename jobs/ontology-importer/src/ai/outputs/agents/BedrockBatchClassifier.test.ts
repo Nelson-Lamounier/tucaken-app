@@ -1,7 +1,7 @@
 /** @format */
 import { describe, it, expect } from '@jest/globals';
 import { buildJsonlRecords, parseModelOutput, sanitizeJobName, MODEL_ID_DEFAULT } from './BedrockBatchClassifier.js';
-import type { RawImportEntry } from '@tucaken/ai-shared';
+import type { RawImportEntry } from '@tucaken/db/domain/ontology-import';
 
 const E = (o: Partial<RawImportEntry>): RawImportEntry =>
     ({ source_identifier: '', proposed_canonical_name: '', proposed_display_name: '', source_metadata: {}, ...o });

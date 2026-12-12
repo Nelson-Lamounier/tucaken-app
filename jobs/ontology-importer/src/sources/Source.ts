@@ -1,5 +1,5 @@
 /** @format */
-import type { RawImportEntry } from '@tucaken/ai-shared';
+import type { OntologyCategory, RawImportEntry } from '@tucaken/db/domain/ontology-import';
 
 export type { RawImportEntry };
 
@@ -10,7 +10,7 @@ export interface Source {
     /** Streamed — sources may be large. */
     fetch(): AsyncIterable<RawImportEntry>;
     /** Source-specific category from native metadata (Layer 3), or null. */
-    mapMetadataToCategory?(entry: RawImportEntry): import('@tucaken/ai-shared').OntologyCategory | null;
+    mapMetadataToCategory?(entry: RawImportEntry): OntologyCategory | null;
     /** Source-specific pre-filter: true = keep. */
     keep?(entry: RawImportEntry): boolean;
 }
